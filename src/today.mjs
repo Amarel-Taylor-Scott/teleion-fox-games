@@ -1,0 +1,8 @@
+// A land for today. The date chooses the land, its shape and two changed laws. The same for everybody, new at midnight (UTC).
+export const TWISTS=[
+ {id:'light',title:'Light feet',text:'half the weight',change:{'DimNow.Laws.gravity':.5,'DimNow.Laws.glide':.75}},{id:'gale',title:'Gale',text:'a wind that pushes',change:{'DimNow.Laws.wind':1.8,'DimNow.Laws.jump':1.3}},{id:'small',title:'Small paws',text:'you are half as big',change:{'DimNow.Laws.size':.52,'DimNow.Laws.speed':.82}},
+ {id:'spring',title:'Springs',text:'you jump twice as high',change:{'Fox.Jump.height':5.4}},{id:'swift',title:'Quick',text:'you run half again as fast',change:{'Fox.Move.run':11.8}},{id:'hungry',title:'Hungry',text:'food runs out fast',change:{'Fox.Needs.food':.7}},{id:'thirsty',title:'Dry air',text:'water runs out fast',change:{'Fox.Needs.drink':.8}},
+ {id:'night',title:'Night',text:'the sun does not come up',packs:['night']},{id:'snow',title:'First snow',text:'winter came early',packs:['snowfall']},{id:'giants',title:'Big cousins',text:'the others have grown',packs:['giants']}];
+const LANDS=['FoxValley','StillRiver','Emberwood','FireflyMarsh','CrystalCaverns','Wildlands','Frostspine','SunbeamCanopy'];
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,0x5bd1e995);return(h^h>>>15)>>>0};
+export function today(date=new Date()){const day=date.toISOString().slice(0,10),i=hash(day+'a')%TWISTS.length,j=(i+1+hash(day+'b')%(TWISTS.length-1))%TWISTS.length,T=[TWISTS[i],TWISTS[j]];return{day,land:LANDS[hash(day+'c')%LANDS.length],seed:'day-'+day,twists:T,id:'today',title:'Today',packs:T.flatMap(t=>t.packs??[]),change:Object.assign({},...T.map(t=>t.change??{}))}}

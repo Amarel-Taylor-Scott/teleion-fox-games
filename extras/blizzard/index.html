@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#0b1a2c" />
+<title>Blizzard</title>
+<meta name="description" content="One fox, one long storm. Hunt under the snow, warm up at the hot springs, and stay warm until morning." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23e8752a' d='M1 1l4 3h6l4-3v8l-7 6-7-6z'/%3E%3Cpath fill='%23fff3da' d='M4 9l4 5 4-5-4 2z'/%3E%3C/svg%3E" />
+<style>
+  * { box-sizing:border-box; } [hidden] { display:none !important; }
+  html, body { margin:0; height:100%; overflow:hidden; overscroll-behavior:none; background:#070d16; font:600 17px/1.4 system-ui,'Segoe UI',sans-serif; color:#eef6ff; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  body { --l:max(18px,env(safe-area-inset-left)); --r:max(18px,env(safe-area-inset-right)); --t:max(14px,env(safe-area-inset-top)); --b:max(18px,env(safe-area-inset-bottom)); }
+  canvas { position:fixed; inset:0; display:block; width:100%; height:100%; touch-action:none; outline:none; }
+  button, a.btn { font:inherit; color:inherit; cursor:pointer; min-height:48px; padding:10px 18px; border:1px solid #9fd8ff66; border-radius:12px; background:#0b1a2ce0; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; touch-action:manipulation; }
+  button:hover, a.btn:hover { background:#1b3a58; } button:focus-visible, a.btn:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  .main { min-height:60px; min-width:220px; font-size:22px; font-weight:900; background:linear-gradient(#ff8a35,#e25a17); border:2px solid #ffd9a0; color:#fff8e8; text-shadow:0 2px #8a3208; } .main:hover { background:#ff9a4a; }
+  #frost { position:fixed; inset:0; pointer-events:none; opacity:0; box-shadow:inset 0 0 120px 50px #bfe6ff; }
+  #hud { position:fixed; inset:0; pointer-events:none; text-shadow:0 1px 3px #04101c; } #hud button { pointer-events:auto; text-shadow:none; }
+  #bars { position:absolute; left:var(--l); top:var(--t); width:min(210px,42vw); display:grid; gap:8px; }
+  .meter span { display:flex; justify-content:space-between; font-size:15px; } .bar { height:12px; border-radius:7px; background:#04101cb0; border:1px solid #ffffff40; overflow:hidden; } .bar i { display:block; height:100%; width:100%; border-radius:6px; }
+  #warmBar { background:linear-gradient(90deg,#ff5a3c,#ffb648); } #stamBar { background:linear-gradient(90deg,#2cc4ff,#7dffc0); } #hud.cold #warm { animation:blink .7s infinite alternate; } @keyframes blink { to { opacity:.45; } }
+  #count { position:absolute; left:50%; top:var(--t); transform:translateX(-50%); text-align:center; white-space:nowrap; } #clock { display:block; font-size:26px; font-weight:900; line-height:1.1; } #count small { font-size:15px; }
+  #corner { position:absolute; right:var(--r); top:var(--t); display:flex; gap:8px; } #corner button { width:48px; padding:0; } svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; } [aria-pressed=true] .no, [aria-pressed=false] .yes { display:none; }
+  #say { position:absolute; left:50%; top:24%; transform:translateX(-50%); width:max-content; max-width:88vw; text-align:center; font-size:22px; font-weight:800; opacity:0; transition:opacity .4s; } #say.on { opacity:1; }
+  #way { position:absolute; left:50%; bottom:calc(var(--b) + 48px); transform:translateX(-50%); display:flex; gap:10px; align-items:center; padding:7px 15px; border-radius:20px; background:#04101cb8; white-space:nowrap; } #way i { display:block; width:0; height:0; border:8px solid transparent; border-top:0; border-bottom:17px solid #ffb648; }
+  #tag { position:absolute; left:50%; bottom:var(--b); transform:translateX(-50%); width:max-content; max-width:92vw; text-align:center; font-size:15px; color:#cfe6fa; } kbd { font:inherit; padding:1px 7px; border:1px solid #ffffff66; border-radius:6px; background:#0b1a2ccc; }
+  #touch { display:none; } .fingers #touch { display:block; } .fingers #tag { display:none; } .fingers #way { bottom:calc(var(--b) + 172px); }
+  #stick { position:absolute; left:var(--l); bottom:var(--b); width:140px; height:140px; border-radius:50%; background:#04101c66; border:2px solid #ffffff55; pointer-events:auto; touch-action:none; } #stick i { position:absolute; left:43px; top:43px; width:50px; height:50px; border-radius:50%; background:#ffffff88; }
+  #touch button { position:absolute; border-radius:50%; padding:0; touch-action:none; background:#0b1a2ca8; border:2px solid #ffffff66; } #bPounce { right:var(--r); bottom:var(--b); width:98px; height:98px; } #bRun { right:calc(var(--r) + 104px); bottom:calc(var(--b) + 2px); width:72px; height:72px; } #touch button.on { background:#e8752a; }
+  #card { position:fixed; inset:0; overflow:auto; display:grid; align-items:center; padding:24px max(24px,5.5vw); background:linear-gradient(90deg,#04101cf0 0,#04101cb8 42%,transparent 78%); } #card > div { max-width:540px; }
+  #card h1 { font-size:clamp(46px,8vw,92px); line-height:1; margin:0 0 10px; letter-spacing:-.02em; } #card p { font-size:19px; margin:0 0 18px; color:#dcecfb; } #card .tip { font-size:16px; color:#b9d2e8; margin:18px 0 0; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:0 0 12px; } .seg { display:inline-flex; gap:4px; padding:4px; border-radius:14px; background:#04101cd0; border:1px solid #9fd8ff44; } .seg button { border:0; background:none; min-height:44px; padding:0 15px; } .seg [aria-checked=true] { background:#ffd27a; color:#2a1405; }
+  #facts { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 0 18px; } #facts div { background:#ffffff14; border-radius:10px; padding:10px 12px; font-size:15px; } #facts b { display:block; font-size:24px; }
+  @media (max-width:700px) { #card { align-items:end; padding:20px 20px max(24px,env(safe-area-inset-bottom)); background:linear-gradient(0deg,#04101cf5 0,#04101cd0 55%,transparent 88%); } .main { width:100%; } #card p { font-size:17px; margin-bottom:14px; } #count { top:calc(var(--t) + 92px); } #say { top:29%; font-size:20px; } .seg { width:100%; } .seg button { flex:1; padding:0 6px; } }
+  @media (max-height:480px) { #card h1 { font-size:42px; } #card p { font-size:16px; margin-bottom:8px; } .main { min-height:48px; } #card .tip { margin-top:8px; } .fingers #way { bottom:var(--b); } #stick { width:120px; height:120px; } #stick i { left:33px; top:33px; } }
+  @media (prefers-reduced-motion:reduce) { #hud.cold #warm { animation:none; } #say { transition:none; } }
+</style>
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.js" } }</script>
+</head>
+<body>
+<div id="frost"></div>
+<div id="hud" hidden>
+  <div id="bars"><div class="meter" id="warm"><span>Warmth <b id="warmVal"></b></span><div class="bar"><i id="warmBar"></i></div></div><div class="meter"><span>Breath</span><div class="bar"><i id="stamBar"></i></div></div></div>
+  <div id="count"><span id="clock"></span><small id="score"></small></div>
+  <div id="corner"><button id="sound" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="yes" d="M16 8Q20 12 16 16"/><path class="no" d="M16 10L21 15M16 15L21 10"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 6V18M16 6V18"/></svg></button></div>
+  <div id="say" role="status"></div>
+  <div id="way"><i></i><span></span></div>
+  <div id="tag"></div>
+  <div id="touch"><div id="stick"><i></i></div><button id="bRun">Run</button><button id="bPounce">Pounce</button></div>
+</div>
+<main id="card" hidden></main>
+<noscript>Blizzard needs JavaScript.</noscript>
+<script type="module">
+import * as THREE from 'three';
+import { makeFox } from './fox.mjs';
+const $ = id => document.getElementById(id), qs = new URLSearchParams(location.search), QA = qs.has('qa');
+
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); }
+catch (e) { $('card').hidden = false; $('card').innerHTML = '<div><h1>Blizzard</h1><p>This game draws with WebGL 2. Please switch on graphics acceleration, or try another browser.</p><a class="btn" href="/">All games</a></div>'; throw e; }
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.prepend(renderer.domElement);
+renderer.domElement.setAttribute('aria-label', 'A fox in a snowstorm');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#091322');
+scene.fog = new THREE.FogExp2('#0c1a2e', 0.0155);
+const NIGHT = new THREE.Color('#13263f'), MORNING = new THREE.Color('#d9a98f');
+const camera = new THREE.PerspectiveCamera(54, 1, 0.1, 220);
+
+// Procedural Aurora Borealis Dome (HDR-safe, never clips to white)
+const skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  depthWrite: false,
+  uniforms: { uTime: { value: 0 }, uDawn: { value: 0 } },
+  vertexShader: `varying vec3 vPos; void main(){ vPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader: `
+    uniform float uTime, uDawn; varying vec3 vPos;
+    void main(){
+      vec3 d = normalize(vPos);
+      float h = clamp(d.y * 1.4 + 0.15, 0.0, 1.0);
+      vec3 col = mix(vec3(0.05,0.11,0.20), vec3(0.02,0.04,0.10), h);
+      float w1 = sin(d.x * 7.0 + uTime * 0.45 + sin(d.z * 5.0)) * 0.5 + 0.5;
+      float w2 = sin(d.z * 9.0 - uTime * 0.35 + d.x * 4.0) * 0.5 + 0.5;
+      float band = smoothstep(0.14, 0.48, d.y) * smoothstep(0.88, 0.36, d.y);
+      vec3 aurora = mix(vec3(0.08, 0.82, 0.58), vec3(0.46, 0.25, 0.88), w2) * pow(w1, 2.2) * band * 0.65;
+      col += aurora * (1.0 - uDawn);
+      vec3 morning = mix(vec3(0.95,0.60,0.42), vec3(0.24,0.36,0.62), clamp(d.y * 2.2 + 0.1, 0.0, 1.0));
+      col = mix(col, morning, uDawn);
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `,
+});
+const skyDome = new THREE.Mesh(new THREE.SphereGeometry(140, 32, 20), skyMat);
+scene.add(skyDome);
+
+// Lighting
+const hemi = new THREE.HemisphereLight('#8fd6ff', '#1c2b44', 0.9);
+scene.add(hemi);
+const moonLight = new THREE.DirectionalLight('#ccebff', 1.75);
+moonLight.castShadow = true;
+moonLight.shadow.mapSize.set(1024, 1024);
+Object.assign(moonLight.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 });
+moonLight.shadow.bias = -0.0006; moonLight.shadow.normalBias = 0.04;
+scene.add(moonLight, moonLight.target);
+const rimLight = new THREE.DirectionalLight('#47f0b8', 0.62);
+rimLight.position.set(-25, 16, -30);
+scene.add(rimLight);
+
+// The ground. It is flat around each hot spring, so that the pools lie level.
+const ventPositions = [[0, 0], [18, -14], [-17, 16], [16, 19], [-20, -16]];
+const rough = (x, z) => Math.sin(x * 0.075) * Math.cos(z * 0.075) * 1.35 + Math.sin(x * 0.17 + z * 0.13) * 0.38;
+const smooth = k => k * k * (3 - 2 * k), clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
+function terrainH(x, z) {
+  let h = rough(x, z);
+  for (const [a, b] of ventPositions) { const d = Math.hypot(x - a, z - b); if (d < 7) h = lerp(rough(a, b), h, smooth(clamp((d - 2.6) / 4.4, 0, 1))); }
+  return h;
+}
+// the fox steps over the ring of stones
+const standH = (x, z) => { let h = terrainH(x, z); for (const [a, b] of ventPositions) { const q = (Math.hypot(x - a, z - b) - 1.9) / 0.55; if (Math.abs(q) < 2) h += 0.27 * Math.exp(-q * q); } return h; };
+const terrainGeo = new THREE.PlaneGeometry(200, 200, 200, 200);
+terrainGeo.rotateX(-Math.PI / 2);
+{
+  const p = terrainGeo.attributes.position, c = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i), shade = 0.84 + 0.1 * Math.sin(x * 0.35 + z * 0.28) + 0.05 * Math.sin(x * 1.7 - z * 1.1);
+    p.setY(i, terrainH(x, z)); c[i * 3] = shade * 0.85; c[i * 3 + 1] = shade * 0.93; c[i * 3 + 2] = Math.min(1, shade * 1.04);
+  }
+  terrainGeo.setAttribute('color', new THREE.BufferAttribute(c, 3)); terrainGeo.computeVertexNormals();
+}
+const terrain = new THREE.Mesh(terrainGeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, metalness: 0 }));
+terrain.receiveShadow = true;
+scene.add(terrain);
+
+// Snow pines, always in the same places
+function seeded(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+const trunkMat = new THREE.MeshStandardMaterial({ color: '#4a3324', roughness: 0.92 });
+const foliageMat = new THREE.MeshStandardMaterial({ color: '#2a6353', roughness: 0.78, flatShading: true });
+const snowCapMat = new THREE.MeshStandardMaterial({ color: '#ddefff', roughness: 0.6, flatShading: true });
+const trees = [];
+for (let i = 0; i < 74; i++) {
+  const ang = seeded(i * 3 + 1) * Math.PI * 2, rad = i < 56 ? 28 + seeded(i * 3 + 2) * 32 : 56 + seeded(i * 3 + 2) * 16;
+  const x = Math.cos(ang) * rad, z = Math.sin(ang) * rad, s = 0.8 + seeded(i * 3 + 3) * 0.9;
+  if (ventPositions.some(([a, b]) => Math.hypot(a - x, b - z) < 6)) continue;
+  const g = new THREE.Group(), trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * s, 0.28 * s, 2.2 * s, 7), trunkMat);
+  trunk.position.y = 0.7 * s; trunk.castShadow = true; g.add(trunk);
+  for (let tier = 0; tier < 3; tier++) {
+    const r = (1.65 - tier * 0.42) * s, h = (2.2 - tier * 0.35) * s;
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(r, h, 9), foliageMat);
+    cone.position.y = (1.9 + tier * 1.25) * s; cone.rotation.y = tier + i; cone.castShadow = true; g.add(cone);
+    // snow lies on the cone itself: same slope, a little wider
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(r * 0.62, h * 0.58, 9), snowCapMat);
+    cap.position.y = cone.position.y + h * 0.235; cap.rotation.y = tier + i; g.add(cap);
+  }
+  g.position.set(x, terrainH(x, z) - 0.1, z);
+  scene.add(g);
+  trees.push({ x, z, r: 1.25 * s, group: g });
+}
+
+// Hot springs. Each one gives its heat, then needs time to fill again.
+const steamTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), a = g.createRadialGradient(32, 32, 2, 32, 32, 31); a.addColorStop(0, '#fff'); a.addColorStop(1, '#fff0'); g.fillStyle = a; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const poolTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), a = g.createRadialGradient(128, 128, 10, 128, 128, 128); a.addColorStop(0, '#ffffff'); a.addColorStop(0.55, '#d8b8a0'); a.addColorStop(1, '#6b3a2a'); g.fillStyle = a; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#ffffff50'; for (const r of [34, 62, 92]) { g.lineWidth = 3; g.beginPath(); for (let i = 0; i <= 60; i++) { const t = i / 60 * Math.PI * 2, q = r + Math.sin(t * 5 + r) * 4; g.lineTo(128 + Math.cos(t) * q, 128 + Math.sin(t) * q); } g.stroke(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const COLD_POOL = new THREE.Color('#35505f'), HOT_POOL = new THREE.Color('#ff9a3a');
+const vents = ventPositions.map(([x, z], i) => {
+  const y = terrainH(x, z), g = new THREE.Group();
+  for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2, q = seeded(i * 40 + k), st = new THREE.Mesh(new THREE.DodecahedronGeometry(0.24 + q * 0.12), stone()); st.position.set(Math.cos(a) * 1.9, 0.02, Math.sin(a) * 1.9); st.rotation.set(q * 6, q * 9, 0); st.castShadow = st.receiveShadow = true; g.add(st); }
+  const pool = new THREE.Mesh(new THREE.CircleGeometry(1.86, 28), new THREE.MeshBasicMaterial({ map: poolTex, color: HOT_POOL.clone() }));
+  pool.rotation.x = -Math.PI / 2; pool.position.y = 0.05; g.add(pool);
+  const light = new THREE.PointLight('#ff8f3a', 14, 12); light.position.y = 1.2; g.add(light);
+  const puffs = [0, 1, 2, 3].map(k => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: steamTex, transparent: true, depthWrite: false, color: '#ffe2c4' })); g.add(s); return s; });
+  g.position.set(x, y, z); scene.add(g);
+  return { x, z, y, heat: 1, pool, light, puffs };
+});
+function stone() { return stone.m ??= new THREE.MeshStandardMaterial({ color: '#59616e', roughness: 0.9, flatShading: true }); }
+
+// Articulated 3D Red/Arctic Cross Fox Hero Rig
+function createFoxRig() {
+  const fox = new THREE.Group();
+  const furMain = new THREE.MeshStandardMaterial({ color: '#d85f22', roughness: 0.62, metalness: 0.04 });
+  const furCream = new THREE.MeshStandardMaterial({ color: '#f3eee8', roughness: 0.65 });
+  const furDark = new THREE.MeshStandardMaterial({ color: '#1b1d24', roughness: 0.55 });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: '#ffbe47' });
+
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.36, 0.95, 8, 14), furMain);
+  body.rotation.x = Math.PI / 2; body.position.set(0, 0.62, 0); body.castShadow = true;
+  fox.add(body);
+
+  const chest = new THREE.Mesh(new THREE.SphereGeometry(0.34, 12, 10), furCream);
+  chest.position.set(0, 0.58, 0.42); chest.scale.set(0.95, 0.95, 0.82);
+  fox.add(chest);
+
+  const head = new THREE.Group();
+  head.position.set(0, 0.86, 0.68);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), furMain);
+  skull.scale.set(0.95, 0.88, 1.15); head.add(skull);
+  const snout = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.42, 8), furMain);
+  snout.rotation.x = Math.PI / 2; snout.position.set(0, -0.04, 0.30); head.add(snout);
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), furDark);
+  nose.position.set(0, -0.04, 0.50); head.add(nose);
+  for (const s of [-1, 1]) {
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.30, 6), furMain);
+    ear.position.set(s * 0.16, 0.25, -0.02); ear.rotation.z = -s * 0.22; head.add(ear);
+    const earTip = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.12, 6), furDark);
+    earTip.position.set(s * 0.19, 0.34, -0.02); earTip.rotation.z = -s * 0.22; head.add(earTip);
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.042, 8, 8), eyeMat);
+    eye.position.set(s * 0.13, 0.05, 0.20); head.add(eye);
+  }
+  fox.add(head);
+
+  const tail = new THREE.Group();
+  tail.position.set(0, 0.68, -0.62);
+  const tailBase = new THREE.Mesh(new THREE.CapsuleGeometry(0.18, 0.72, 8, 10), furMain);
+  tailBase.rotation.x = Math.PI / 2.4; tailBase.position.set(0, -0.06, -0.38); tailBase.castShadow = true;
+  tail.add(tailBase);
+  const tailTip = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.36, 8), furCream);
+  tailTip.rotation.x = -Math.PI / 1.7; tailTip.position.set(0, -0.14, -0.82);
+  tail.add(tailTip);
+  fox.add(tail);
+
+  const legs = [];
+  const legPos = [[-0.20, 0.42, 0.38], [0.20, 0.42, 0.38], [-0.20, 0.42, -0.36], [0.20, 0.42, -0.36]];
+  for (const [lx, ly, lz] of legPos) {
+    const lg = new THREE.Group();
+    lg.position.set(lx, ly, lz);
+    const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.06, 0.38, 7), furMain);
+    upper.position.y = -0.16; lg.add(upper);
+    const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.052, 0.24, 7), furDark);
+    sock.position.y = -0.38; lg.add(sock);
+    fox.add(lg);
+    legs.push(lg);
+  }
+  return { group: fox, head, tail, legs };
+}
+// Two foxes to choose from: the new one, whose paws hold the ground, and the first one.
+const firstFox = createFoxRig(); scene.add(firstFox.group);
+const newFox = makeFox(); newFox.root.scale.setScalar(1.12); scene.add(newFox.root);
+newFox.root.traverse(o => { if (o.isMesh) o.castShadow = true; });
+
+// Footprints that stay
+const MAX_PRINTS = 260, dummy = new THREE.Object3D();
+const printMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.08, 0.03, 8), new THREE.MeshStandardMaterial({ color: '#7f9fc2', roughness: 1 }), MAX_PRINTS);
+printMesh.frustumCulled = false; scene.add(printMesh);
+let printIdx = 0, lastPrintDist = 0;
+function wipePrints() { dummy.position.set(0, -50, 0); dummy.updateMatrix(); for (let i = 0; i < MAX_PRINTS; i++) printMesh.setMatrixAt(i, dummy.matrix); printMesh.instanceMatrix.needsUpdate = true; }
+wipePrints();
+
+// Voles under the snow: a small bump, a brown back, and a gold ring that shows where to jump
+const voleMat = new THREE.MeshStandardMaterial({ color: '#8a5f3e', roughness: 0.9 }), moundMat = new THREE.MeshStandardMaterial({ color: '#e6f1fc', roughness: 0.8 });
+const ringMat = new THREE.MeshBasicMaterial({ color: '#ffcf5a', transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false });
+const freeSpot = (x, z) => Math.hypot(x, z) < 42 && !trees.some(t => Math.hypot(t.x - x, t.z - z) < t.r + 1.2) && !vents.some(v => Math.hypot(v.x - x, v.z - z) < 4);
+function placePrey(p, seed) { for (let k = 0; k < 40; k++) { const a = seeded(seed + k * 3) * Math.PI * 2, r = 6 + seeded(seed + k * 3 + 1) * 32, x = Math.cos(a) * r, z = Math.sin(a) * r; if (freeSpot(x, z) && Math.hypot(x - state.x, z - state.z) > 9) { p.x = x; p.z = z; p.run = 0; return; } } }
+const preyList = Array.from({ length: 8 }, (_, i) => {
+  const g = new THREE.Group(), mound = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), moundMat); mound.scale.set(1, 0.5, 1.25); mound.position.z = -0.22; mound.receiveShadow = true; g.add(mound);
+  const vole = new THREE.Group(), back = new THREE.Mesh(new THREE.SphereGeometry(0.21, 12, 10), voleMat); back.scale.set(0.9, 0.85, 1.35); vole.add(back);
+  for (const s of [-1, 1]) { const ear = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 6), voleMat); ear.position.set(s * 0.12, 0.15, 0.14); vole.add(ear); const eye = new THREE.Mesh(new THREE.SphereGeometry(0.026, 6, 6), new THREE.MeshBasicMaterial({ color: '#120c08' })); eye.position.set(s * 0.09, 0.07, 0.25); vole.add(eye); }
+  vole.position.set(0, 0.2, 0.2); g.add(vole);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.85, 1.02, 30), ringMat); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.2; g.add(ring); scene.add(g);
+  return { x: 0, z: 0, yaw: 0, run: 0, group: g, ring, vole, phase: i * 1.1 };
+});
+
+// Snow in the air
+const SNOW_N = 2600, snowPos = new Float32Array(SNOW_N * 3);
+for (let i = 0; i < SNOW_N; i++) { snowPos[i * 3] = (seeded(i * 5 + 1) - 0.5) * 60; snowPos[i * 3 + 1] = seeded(i * 5 + 2) * 24 - 2; snowPos[i * 3 + 2] = (seeded(i * 5 + 3) - 0.5) * 60; }
+const snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+const snowPoints = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: '#e6f6ff', size: 0.15, map: steamTex, transparent: true, opacity: 0.9, depthWrite: false }));
+snowPoints.material.onBeforeCompile = m => { m.vertexShader = m.vertexShader.replace('#include <logdepthbuf_vertex>', 'gl_PointSize = min(gl_PointSize, 10.0);\n#include <logdepthbuf_vertex>'); }; // no flake as big as a moon
+snowPoints.frustumCulled = false; scene.add(snowPoints);
+
+// What is kept between visits
+const KEY = 'blizzard-1', blank = () => ({ sound: true, mode: 'storm', fox: 'new', best: { storm: 0, endless: 0 }, longest: 0, wins: 0 });
+const save = (() => { const f = blank(); try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); return { ...f, ...s, best: { ...f.best, ...s.best } }; } catch { return f; } })();
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* no store, no harm */ } };
+
+// All sound is made here
+let audio = null, master, windGain, windTone;
+function wake() {
+  if (!save.sound || QA) return;
+  try {
+    if (!audio) {
+      audio = new (window.AudioContext || window.webkitAudioContext)(); master = audio.createGain(); master.connect(audio.destination);
+      const b = audio.createBuffer(1, audio.sampleRate * 3, audio.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const n = audio.createBufferSource(); n.buffer = b; n.loop = true; windTone = audio.createBiquadFilter(); windTone.type = 'bandpass'; windTone.frequency.value = 380; windTone.Q.value = 0.7; windGain = audio.createGain(); windGain.gain.value = 0; n.connect(windTone).connect(windGain).connect(master); n.start();
+    }
+    audio.resume();
+  } catch { audio = null; }
+}
+function note(f, at = 0, len = 0.3, vol = 0.14, type = 'triangle', to = f) { if (!audio || !save.sound) return; const t = audio.currentTime + at, o = audio.createOscillator(), g = audio.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + len * 0.7); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + len); o.connect(g).connect(master); o.start(t); o.stop(t + len + 0.02); }
+const sfx = { pounce: () => note(190, 0, 0.23, 0.14, 'triangle', 520), catch: () => { note(587, 0, 0.2, 0.16, 'sine'); note(880, 0.08, 0.3, 0.16, 'sine'); }, warm: () => note(330, 0, 0.8, 0.07, 'sine', 440), cold: () => note(220, 0, 0.6, 0.08, 'sine', 165), win: () => [392, 494, 587, 784, 988].forEach((f, i) => note(f, i * 0.16, 1.2, 0.12, 'sine')), lose: () => [330, 262, 196].forEach((f, i) => note(f, i * 0.25, 0.9, 0.12, 'sine')), tap: () => note(520, 0, 0.09, 0.07, 'sine') };
+function setSound(on) { save.sound = on; keep(); $('sound').setAttribute('aria-pressed', on); if (on) wake(); else audio?.suspend(); }
+
+// The rules. NIGHT_LONG seconds until morning.
+const NIGHT_LONG = 180, MODES = { storm: { name: 'One storm', text: 'Stay warm until morning. Three minutes.' }, endless: { name: 'Endless', text: 'No morning comes. How long can you stay warm?' }, calm: { name: 'Calm', text: 'You never freeze. Just run and hunt.' } };
+let mode = 'title', kind = 'storm', auto = true, told = {};
+const state = { x: 0, z: 4.5, yaw: Math.PI, vx: 0, vz: 0, pounceT: 0, warmth: 96, stamina: 100, score: 0, caught: 0, simT: 0, preySeed: 40, dist: 0, lean: 0, tired: false, end: '' };
+let camYaw = Math.PI, camAt = null;
+function resetGame() {
+  Object.assign(state, { x: 0, z: 4.5, yaw: Math.PI, vx: 0, vz: 0, pounceT: 0, warmth: 96, stamina: 100, score: 0, caught: 0, simT: 0, preySeed: 40, dist: 0, lean: 0, tired: false, end: '' });
+  camYaw = Math.PI; camAt = null; told = {}; wipePrints(); for (const v of vents) v.heat = 1; preyList.forEach((p, i) => placePrey(p, i * 171 + 5));
+}
+const calmNow = () => kind === 'calm' && !auto, stormLevel = () => 1 + Math.floor(state.simT / 18);
+const force = () => clamp(state.simT / NIGHT_LONG, 0, 1.6);
+function pounce() { if (state.pounceT > 0 || state.stamina < 18) return false; state.pounceT = 0.58; state.stamina -= 18; if (!auto) sfx.pounce(); return true; }
+
+// The fox can play by itself: hunt what is near, go to a full spring when cold
+function think() {
+  let t = null, d0 = 1e9; const cold = state.warmth < (think.warm ? 88 : 42); think.warm = cold;
+  if (cold) { for (const v of vents) { const d = Math.hypot(v.x - state.x, v.z - state.z) + (1 - v.heat) * 60; if (d < d0) { d0 = d; t = v; } } }
+  else for (const p of preyList) { const d = Math.hypot(p.x - state.x, p.z - state.z); if (d < d0) { d0 = d; t = p; } }
+  const dx = t.x - state.x, dz = t.z - state.z, len = Math.hypot(dx, dz) || 1;
+  if (!cold && len < 3.4 && state.stamina > 25) pounce();
+  if (cold && len < 1) return { x: 0, z: 0, run: false };
+  return { x: dx / len, z: dz / len, run: len > 8 };
+}
+
+function stepGame(dt, hand) {
+  const s = state; s.simT += dt;
+  const input = auto ? think() : hand ?? hands();
+  let mag = Math.hypot(input.x, input.z); const nx = mag > 0.01 ? input.x / mag : 0, nz = mag > 0.01 ? input.z / mag : 0; mag = Math.min(1, mag);
+  if (s.stamina < 2) s.tired = true; if (s.stamina > 30) s.tired = false;
+  const sprint = input.run && !s.tired && mag > 0.3, flying = s.pounceT > 0;
+  const speed = (sprint ? 10.5 : 6.4) * (flying ? 1.45 : 1) * mag, ease = 1 - Math.exp(-dt * (flying ? 3 : 8));
+  s.vx += (nx * speed - s.vx) * ease; s.vz += (nz * speed - s.vz) * ease;
+  let turn = 0;
+  if (mag > 0.05) { turn = Math.atan2(nx, nz) - s.yaw; turn = Math.atan2(Math.sin(turn), Math.cos(turn)); const d = turn * (1 - Math.exp(-dt * 9)); s.yaw += d; turn = d / dt; }
+  s.lean += (clamp(-turn * 0.16, -1, 1) - s.lean) * Math.min(1, dt * 7);
+  s.stamina = clamp(s.stamina + dt * (sprint ? -13 : flying ? 0 : 12), 0, 100);
+  s.x += s.vx * dt; s.z += s.vz * dt;
+  for (const t of trees) { const dx = s.x - t.x, dz = s.z - t.z, d = Math.hypot(dx, dz), m = t.r + 0.35; if (d < m) { const k = m / (d || 1); s.x = t.x + dx * k; s.z = t.z + dz * k; } }
+  const far = Math.hypot(s.x, s.z); if (far > 52) { s.x *= 52 / far; s.z *= 52 / far; if (!auto) tell('The snow is too deep here. Turn round.', 2); }
+  const spd = Math.hypot(s.vx, s.vz); s.dist += spd * dt;
+  s.pounceT = Math.max(0, s.pounceT - dt);
+
+  // footprints
+  lastPrintDist += spd * dt;
+  if (s.pounceT <= 0 && lastPrintDist > 0.55) {
+    lastPrintDist = 0; const side = printIdx % 2 ? 0.16 : -0.16, px = s.x + Math.cos(s.yaw) * side, pz = s.z - Math.sin(s.yaw) * side;
+    dummy.position.set(px, terrainH(px, pz) + 0.012, pz); dummy.rotation.set(0, s.yaw, 0); dummy.updateMatrix(); printMesh.setMatrixAt(printIdx++ % MAX_PRINTS, dummy.matrix); printMesh.instanceMatrix.needsUpdate = true;
+  }
+
+  // warmth: the storm takes it, a spring gives it back until the spring is empty
+  let near = null; for (const v of vents) { if (Math.hypot(v.x - s.x, v.z - s.z) < 3.4) near = v; else v.heat = Math.min(1, v.heat + dt / 28); }
+  if (near && near.heat > 0.02) { near.heat = Math.max(0, near.heat - dt / 7); s.warmth = Math.min(100, s.warmth + dt * 20); if (!auto) { if (!told.warm) sfx.warm(); once('warm', 'At the hot spring. Your fur dries.'); } }
+  else s.warmth -= dt * (1.6 + 2.4 * force());
+  if (near && near.heat <= 0.02 && !auto && s.warmth < 85) once('empty', 'This spring has gone cool. It fills again when you leave.');
+  if (s.warmth < 30 && !auto) { if (!told.cold) sfx.cold(); once('cold', 'You are getting cold. Catch a vole, or find a hot spring.'); } else if (s.warmth > 60) told.cold = false;
+  if (auto || calmNow()) s.warmth = Math.max(8, s.warmth);
+  s.warmth = clamp(s.warmth, 0, 100);
+
+  // voles
+  for (const p of preyList) {
+    p.phase += dt * 3.4; const dx = p.x - s.x, dz = p.z - s.z, d = Math.hypot(dx, dz);
+    if (d < 4.6 && s.pounceT <= 0 && p.run <= 0 && spd > 3) p.run = 0.9 + seeded(p.phase) * 0.8;
+    if (p.run > 0) { p.run -= dt; p.yaw = Math.atan2(dx, dz) + Math.sin(p.phase * 2) * 0.5; const x = p.x + Math.sin(p.yaw) * 3.6 * dt, z = p.z + Math.cos(p.yaw) * 3.6 * dt; if (freeSpot(x, z)) { p.x = x; p.z = z; } }
+    if (d < (s.pounceT > 0 ? 2.1 : 1.05)) {
+      const good = s.pounceT > 0; s.caught++; s.score += good ? 250 : 120; s.warmth = Math.min(100, s.warmth + (good ? 12 : 7)); s.stamina = Math.min(100, s.stamina + 25);
+      if (!auto) { sfx.catch(); tell(good ? 'Caught in the jump! +250' : 'Caught! +120. Jump to get more.', 1.4); }
+      s.preySeed += 131; placePrey(p, s.preySeed);
+    }
+  }
+  if (!auto) {
+    if (s.warmth <= 0) { s.end = 'lost'; finish(); } else if (kind === 'storm' && s.simT >= NIGHT_LONG) { s.end = 'won'; finish(); }
+    if (kind === 'storm' && s.simT > NIGHT_LONG - 30) once('dawn', 'The sky turns pale. Hold on!');
+  }
+}
+
+// Put everything where the rules say it is
+let clockT = 0;
+function show(dt) {
+  clockT += dt; const s = state, spd = Math.hypot(s.vx, s.vz), gy = standH(s.x, s.z), dawn = kind === 'storm' && !auto ? smooth(clamp((s.simT - (NIGHT_LONG - 32)) / 32, 0, 1)) : 0;
+  let jumpY = 0, tilt = 0; if (s.pounceT > 0) { const u = 1 - s.pounceT / 0.58; jumpY = Math.sin(u * Math.PI) * 1.9; tilt = Math.cos(u * Math.PI) * 0.5; }
+  const fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), slope = Math.atan((terrainH(s.x + fx * 0.6, s.z + fz * 0.6) - terrainH(s.x - fx * 0.6, s.z - fz * 0.6)) / 1.2);
+  const first = save.fox === 'first'; firstFox.group.visible = first; newFox.root.visible = !first;
+  if (first) {
+    const g = firstFox.group, phase = s.dist * 3.4, swing = Math.min(1, spd / 5) * 0.75; g.position.set(s.x, gy + 0.08 + jumpY, s.z); g.rotation.set(-slope - tilt, s.yaw, 0, 'YXZ');
+    firstFox.legs.forEach((l, i) => { l.rotation.x = Math.sin(phase + (i === 1 || i === 2 ? Math.PI : 0)) * swing; }); firstFox.tail.rotation.y = Math.sin(clockT * 5.2) * 0.24; firstFox.head.rotation.y = Math.sin(clockT * 2.1) * 0.1;
+  } else {
+    const g = newFox.root; g.position.set(s.x, gy + jumpY, s.z); g.rotation.set(slope + tilt, s.yaw + Math.PI, 0, 'YXZ');
+    newFox.pose({ time: clockT, distance: s.dist / 1.12, speed: spd, pace: spd / 1.12, air: clamp(jumpY / 0.9, 0, 1), lean: s.lean });
+  }
+  for (const v of vents) {
+    v.pool.material.color.copy(COLD_POOL).lerp(HOT_POOL, v.heat); v.light.intensity = 14 * v.heat; v.pool.rotation.z = clockT * 0.12; v.pool.scale.setScalar(1 + 0.012 * Math.sin(clockT * 1.7));
+    v.puffs.forEach((p, k) => { const u = (clockT * 0.28 + k / 4) % 1; p.position.set(Math.sin(k * 2.4 + u * 2) * 0.5 + u * 0.8, 0.3 + u * 2.6, Math.cos(k * 2.4) * 0.5); p.scale.setScalar(0.7 + u * 1.7); p.material.opacity = 0.34 * Math.sin(u * Math.PI) * (0.15 + v.heat * 0.85); });
+  }
+  for (const p of preyList) { p.group.position.set(p.x, terrainH(p.x, p.z) - 0.04, p.z); p.group.rotation.y = p.yaw; p.vole.position.y = 0.17 + Math.abs(Math.sin(p.phase)) * 0.09; const q = 0.92 + 0.1 * Math.sin(p.phase); p.ring.scale.set(q, q, 1); }
+  // snow blows past, always around the camera
+  const f = force() * (1 - dawn), sp = snowGeo.attributes.position.array, wrap = (v, c, r) => v - Math.round((v - c) / r) * r;
+  for (let i = 0; i < SNOW_N; i++) { const k = i * 3; sp[k] = wrap(sp[k] + dt * (2.4 + f * 9), s.x, 60); sp[k + 1] -= dt * (3.4 + (i % 5) * 0.4); if (sp[k + 1] < gy - 4) sp[k + 1] += 24; sp[k + 2] = wrap(sp[k + 2] + dt * (1.2 + f * 3), s.z, 60); }
+  snowGeo.attributes.position.needsUpdate = true;
+  scene.fog.density = lerp(0.014 + 0.017 * Math.min(1, f), 0.009, dawn); scene.fog.color.copy(NIGHT).lerp(MORNING, dawn);
+  skyMat.uniforms.uTime.value = clockT; skyMat.uniforms.uDawn.value = dawn; hemi.intensity = 0.9 + dawn * 0.7; moonLight.color.set('#ccebff').lerp(new THREE.Color('#ffd2a0'), dawn); moonLight.intensity = 1.75 + dawn * 0.8;
+  moonLight.target.position.set(s.x, gy, s.z); moonLight.position.set(s.x + 28, gy + 42, s.z + 22);
+  if (audio) { windGain.gain.setTargetAtTime(mode === 'play' ? 0.1 + 0.2 * Math.min(1, f) : 0.05, audio.currentTime, 0.3); windTone.frequency.setTargetAtTime(340 + 240 * f + 90 * Math.sin(clockT * 0.7), audio.currentTime, 0.4); }
+
+  // the camera follows behind, and does not swing round when the fox runs towards it
+  const title = mode === 'title', wide = innerWidth > innerHeight;
+  let off = Math.atan2(Math.sin(s.yaw - camYaw), Math.cos(s.yaw - camYaw)); if (spd > 1 && Math.abs(off) < 2.4) camYaw += off * (1 - Math.exp(-dt * (auto ? 1.6 : 1.25)));
+  const back = title ? 6.2 : 7; let cx = s.x - Math.sin(camYaw) * back, cz = s.z - Math.cos(camYaw) * back;
+  for (const t of trees) { const dx = cx - t.x, dz = cz - t.z, d = Math.hypot(dx, dz), m = t.r + 1; if (d < m) { cx = t.x + dx / (d || 1) * m; cz = t.z + dz / (d || 1) * m; } t.group.visible = true; }
+  const goal = show.v ??= new THREE.Vector3(); goal.set(cx, Math.max(terrainH(cx, cz) + 1.6, gy + (title ? 2 : 3.3)), cz);
+  if (!camAt) { camAt = goal.clone(); } else camAt.lerp(goal, 1 - Math.exp(-dt * 7));
+  // a pine between the fox and the camera steps out of the picture
+  for (const t of trees) { const ax = s.x - camAt.x, az = s.z - camAt.z, L = ax * ax + az * az, u = clamp(((t.x - camAt.x) * ax + (t.z - camAt.z) * az) / L, 0, 0.86); if (Math.hypot(camAt.x + ax * u - t.x, camAt.z + az * u - t.z) < t.r * 0.9) t.group.visible = false; }
+  camera.position.copy(camAt); const side = title && wide ? 1.9 : 0, rx = -Math.cos(camYaw), rz = Math.sin(camYaw);
+  camera.lookAt(s.x - rx * side, gy + (title && !wide ? 0 : 1.2), s.z - rz * side); skyDome.position.set(s.x, 0, s.z);
+}
+
+// Words on the screen
+let sayT = 0; const tell = (t, secs = 2.6) => { if (mode !== 'play') return; $('say').textContent = t; $('say').classList.add('on'); sayT = secs; }, once = (k, t) => { if (!told[k]) { told[k] = true; tell(t); } };
+const time = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'), touchy = matchMedia('(pointer:coarse)').matches;
+let last$ = {}; const put = (id, v) => { if (last$[id] !== v) { last$[id] = v; $(id).textContent = v; } };
+function hud(dt) {
+  if (sayT > 0 && (sayT -= dt) <= 0) $('say').classList.remove('on');
+  const s = state; put('warmVal', Math.ceil(s.warmth) + '%'); $('warmBar').style.width = s.warmth + '%'; $('stamBar').style.width = s.stamina + '%'; $('hud').classList.toggle('cold', s.warmth < 25 && !auto);
+  put('clock', auto || kind !== 'storm' ? time(s.simT) : time(Math.max(0, Math.ceil(NIGHT_LONG - s.simT)))); put('score', (kind === 'storm' && !auto ? 'until morning' : 'in the storm') + ' \u00b7 ' + s.caught + (s.caught === 1 ? ' vole' : ' voles'));
+  $('frost').style.opacity = auto || calmNow() ? 0 : clamp((34 - s.warmth) / 34, 0, 1) * 0.8;
+  let v = null, d0 = 1e9; for (const q of vents) { const d = Math.hypot(q.x - s.x, q.z - s.z); if (d + (1 - q.heat) * 40 < d0) { d0 = d + (1 - q.heat) * 40; v = q; } }
+  const d = Math.hypot(v.x - s.x, v.z - s.z), a = Math.atan2(v.x - s.x, v.z - s.z) - camYaw; $('way').hidden = auto || calmNow() || d < 3.4; $('way').firstElementChild.style.transform = `rotate(${-a}rad)`; const w = `Hot spring ${Math.round(d)} m`; if (last$.way !== w) { last$.way = w; $('way').lastElementChild.textContent = w; }
+}
+function setMode(m) { mode = m; $('hud').hidden = m !== 'play' && m !== 'watch'; $('card').hidden = m === 'play' || m === 'watch'; $('frost').hidden = m === 'title'; document.body.classList.toggle('fingers', touchUsed && m === 'play'); if (m !== 'play') { $('say').classList.remove('on'); sayT = 0; } }
+const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k.filter(Boolean)); return e; };
+const btn = (t, f, main) => el('button', { textContent: t, className: main ? 'main' : '', onclick: () => { wake(); sfx.tap(); f(); } }), away = () => el('a', { className: 'btn', href: '/', textContent: 'All games' });
+const HOW = () => touchUsed || touchy ? 'Drag the round stick to run. Hold Run to go faster. Tap Pounce to jump on a vole.' : 'Arrow keys or WASD run, Shift goes faster, Space pounces. P is pause, R starts over.';
+function card(...parts) { const d = el('div', {}, ...parts); $('card').replaceChildren(d); $('card').scrollTop = 0; if (!touchy) d.querySelector('button.main')?.focus({ preventScroll: true }); }
+const soundBtn = again => btn('Sound: ' + (save.sound ? 'on' : 'off'), () => { setSound(!save.sound); again(); }), foxBtn = again => btn('Fox: ' + (save.fox === 'new' ? 'new' : 'first'), () => { save.fox = save.fox === 'new' ? 'first' : 'new'; keep(); again(); if (mode !== 'title') { show(0); renderer.render(scene, camera); } });
+function title() {
+  if (!auto || state.end) { auto = true; resetGame(); } setMode('title');
+  const seg = el('div', { className: 'seg', role: 'radiogroup' }, ...Object.entries(MODES).map(([k, m]) => { const b = btn(m.name, () => { save.mode = k; keep(); title(); }); b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', save.mode === k); return b; })); seg.setAttribute('aria-label', 'How to play');
+  const best = save.mode === 'storm' && save.wins ? ` You saw the morning ${save.wins === 1 ? 'once' : save.wins + ' times'}. Best ${save.best.storm}.` : save.mode === 'endless' && save.longest ? ` Longest ${time(save.longest)}.` : '';
+  card(el('h1', { textContent: 'Blizzard' }), el('p', { textContent: 'One fox, one long storm.' }), el('div', { className: 'row' }, btn('Play', () => start(), true)), seg, el('p', { textContent: MODES[save.mode].text + best, style: 'margin:10px 0 12px' }), el('div', { className: 'row' }, btn('Watch', watch), soundBtn(title), foxBtn(title), away()), el('p', { className: 'tip', textContent: 'Hunt under the snow. Warm up at the hot springs. ' + HOW() }));
+}
+function start(k = save.mode) { kind = k; auto = false; resetGame(); clearHands(); setMode('play'); document.activeElement?.blur?.(); $('tag').innerHTML = '<kbd>WASD</kbd> or arrows run, <kbd>Shift</kbd> faster, <kbd>Space</kbd> pounces'; hud(0); tell('Hunt under the snow. Warm up at the hot springs.', 4); }
+function watch() { if (state.end) resetGame(); auto = true; setMode('watch'); document.activeElement?.blur?.(); $('tag').textContent = touchy ? 'The fox plays by itself. Tap to take over.' : 'The fox plays by itself. Press any key to take over.'; document.body.classList.remove('fingers'); }
+function takeOver() { kind = save.mode; auto = false; state.simT = 0; clearHands(); setMode('play'); $('tag').innerHTML = '<kbd>WASD</kbd> or arrows run, <kbd>Shift</kbd> faster, <kbd>Space</kbd> pounces'; state.warmth = Math.max(state.warmth, 80); state.score = state.caught = 0; tell('Now you are the fox.', 2.4); }
+function pause() {
+  if (mode === 'watch') return title(); if (mode !== 'play' && mode !== 'pause') return; clearHands(); setMode('pause'); audio?.suspend();
+  card(el('h1', { textContent: 'Paused' }), el('p', { textContent: MODES[kind].text }), el('div', { className: 'row' }, btn('Go on', resume, true)), el('div', { className: 'row' }, btn('Start over', () => start(kind)), soundBtn(pause), foxBtn(pause), btn('Title', title), away()), el('p', { className: 'tip', textContent: HOW() }));
+}
+function resume() { setMode('play'); if (save.sound) audio?.resume(); last = 0; document.activeElement?.blur?.(); }
+function finish() {
+  const s = state, won = s.end === 'won', rec = kind !== 'calm' && s.score > save.best[kind]; if (rec) save.best[kind] = s.score; if (won) save.wins++; const long = kind === 'endless' && s.simT > save.longest; if (long) save.longest = Math.floor(s.simT); keep(); (won ? sfx.win : sfx.lose)(); setMode('end');
+  const fact = (b, t) => el('div', {}, el('b', { textContent: b }), t), facts = el('div', { id: 'facts' }, fact(String(s.caught), 'voles'), fact(String(s.score), rec ? 'points, a new best' : 'points'), fact(time(s.simT), long ? 'your longest' : 'in the storm'));
+  card(el('h1', { textContent: won ? 'Morning' : 'Too cold' }), el('p', { textContent: won ? 'The storm is over. The snow lies still, and the fox is warm.' : kind === 'endless' ? 'The fox curls up in the snow and waits for better weather.' : `The fox curls up in the snow and waits for help. Morning was ${time(Math.max(1, NIGHT_LONG - s.simT))} away.` }), facts, el('div', { className: 'row' }, btn(won ? 'Play again' : 'Try again', () => start(kind), true)), el('div', { className: 'row' }, btn('Title', title), away()), won ? null : el('p', { className: 'tip', textContent: 'A spring goes cool when you stay. Go from one to the next, and hunt on the way.' }));
+}
+
+// Hands: keys, fingers, gamepad
+const keys = {}, stick = { x: 0, y: 0, id: null }; let touchUsed = touchy, runHeld = false;
+const clearHands = () => { for (const k in keys) keys[k] = false; stick.x = stick.y = 0; stick.id = null; runHeld = false; $('stick').firstElementChild.style.transform = ''; $('bRun').classList.remove('on'); };
+function hands() {
+  let x = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + stick.x, y = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - stick.y, run = !!(keys.ShiftLeft || keys.ShiftRight || runHeld);
+  const g = [...(navigator.getGamepads?.() ?? [])].find(Boolean); if (g) { const z = v => Math.abs(v ?? 0) < 0.18 ? 0 : v; x += z(g.axes[0]); y -= z(g.axes[1]); run ||= g.buttons[5]?.pressed || g.buttons[7]?.pressed; const j = !!g.buttons[0]?.pressed; if (j && !hands.j) pounce(); hands.j = j; const p = !!g.buttons[9]?.pressed; if (p && !hands.p) setTimeout(pause); hands.p = p; }
+  const n = Math.max(1, Math.hypot(x, y)), sn = Math.sin(camYaw), cs = Math.cos(camYaw); x /= n; y /= n; // up is away from the camera
+  return { x: sn * y - cs * x, z: cs * y + sn * x, run };
+}
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === 'Escape' || e.code === 'KeyP') { e.preventDefault(); if (!e.repeat) { if (mode === 'pause') resume(); else pause(); } return; }
+  if (mode === 'watch') { if (['ShiftLeft', 'ShiftRight', 'Tab'].includes(e.code)) return; e.preventDefault(); wake(); takeOver(); return; }
+  if (mode === 'end' && e.code === 'KeyR') return start(kind);
+  if (mode !== 'play') return;
+  wake(); if (/^(Arrow|Space)/.test(e.code)) e.preventDefault(); if (touchUsed && !touchy) { touchUsed = false; document.body.classList.remove('fingers'); }
+  if (!e.repeat) { if (e.code === 'Space') pounce(); if (e.code === 'KeyR') return start(kind); } keys[e.code] = true;
+});
+addEventListener('keyup', e => { keys[e.code] = false; });
+addEventListener('blur', clearHands);
+renderer.domElement.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { touchUsed = true; if (mode === 'play') document.body.classList.add('fingers'); } if (mode === 'watch') { wake(); takeOver(); } });
+const lay = e => { const r = $('stick').getBoundingClientRect(), R = r.width / 2; let x = (e.clientX - r.left - R) / (R * 0.8), y = (e.clientY - r.top - R) / (R * 0.8); const n = Math.max(1, Math.hypot(x, y)); stick.x = x / n; stick.y = y / n; $('stick').firstElementChild.style.transform = `translate(${stick.x * R * 0.6}px,${stick.y * R * 0.6}px)`; };
+$('stick').addEventListener('pointerdown', e => { e.preventDefault(); wake(); stick.id = e.pointerId; $('stick').setPointerCapture(e.pointerId); lay(e); });
+$('stick').addEventListener('pointermove', e => { if (e.pointerId === stick.id) lay(e); });
+for (const n of ['pointerup', 'pointercancel']) $('stick').addEventListener(n, e => { if (e.pointerId !== stick.id) return; stick.id = null; stick.x = stick.y = 0; $('stick').firstElementChild.style.transform = ''; });
+$('bPounce').addEventListener('pointerdown', e => { e.preventDefault(); wake(); if (mode === 'play') pounce(); $('bPounce').classList.add('on'); });
+$('bRun').addEventListener('pointerdown', e => { e.preventDefault(); $('bRun').setPointerCapture(e.pointerId); runHeld = true; $('bRun').classList.add('on'); });
+for (const n of ['pointerup', 'pointercancel', 'pointerleave']) { $('bPounce').addEventListener(n, () => $('bPounce').classList.remove('on')); $('bRun').addEventListener(n, () => { runHeld = false; $('bRun').classList.remove('on'); }); }
+addEventListener('contextmenu', e => { if (e.target.closest?.('#touch')) e.preventDefault(); });
+$('pause').onclick = pause; $('sound').onclick = () => { setSound(!save.sound); $('sound').blur(); }; $('sound').setAttribute('aria-pressed', save.sound);
+document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play' && !QA) pause(); });
+
+// Time
+let ratio = 1, slow = 0;
+function fit() { const w = innerWidth, h = innerHeight; camera.aspect = w / h; camera.fov = w > h ? 54 : 68; camera.updateProjectionMatrix(); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.1e6 / Math.max(1, w * h))) * ratio); renderer.setSize(w, h); }
+addEventListener('resize', fit);
+let manualMode = QA, last = 0;
+function loop(now) {
+  requestAnimationFrame(loop); const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; if (manualMode) return;
+  if (mode === 'pause') return; if (mode !== 'end' && dt) stepGame(dt); show(dt); if (mode === 'play' || mode === 'watch') hud(dt); renderer.render(scene, camera);
+  if (dt > 0.034 && ++slow > 40 && ratio > 0.6) { ratio *= 0.86; slow = 0; fit(); } else if (dt < 0.02 && slow > 0) slow -= 0.5;
+}
+// For tests and pictures only
+window.__GAME__ = {
+  ready: true, start, watch, title, pause, get mode() { return mode; }, set manual(v) { manualMode = v; },
+  setHudMode(m) { $('hud').style.display = m === 'clean_thumb' ? 'none' : ''; $('card').style.display = m === 'clean_thumb' ? 'none' : ''; },
+  renderAt(tSec) { manualMode = true; auto = true; resetGame(); for (let i = 0, n = Math.max(1, Math.round(tSec * 24)); i < n; i++) { stepGame(1 / 24); show(1 / 24); } renderer.render(scene, camera); return { t: tSec, score: state.score, caught: state.caught, warmth: Math.round(state.warmth) }; },
+  // bot: true lets the fox play by itself, with the rules of a real game
+  step(secs, bot = false) { manualMode = true; for (let i = 0; i < secs * 30 && (mode === 'play' || mode === 'watch'); i++) { stepGame(1 / 30, bot ? think() : undefined); show(1 / 30); hud(1 / 30); } renderer.render(scene, camera); return this.getState(); },
+  getState() { return { ...state, mode, kind, auto }; },
+};
+fit(); resetGame(); for (let i = 0; i < 15; i++) stepGame(1 / 24); title(); show(0); renderer.render(scene, camera); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

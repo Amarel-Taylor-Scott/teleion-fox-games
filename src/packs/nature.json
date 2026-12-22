@@ -1,0 +1,1255 @@
+{
+ "id": "nature",
+ "version": "1.0.0",
+ "title": "Nature",
+ "about": "Trees, flowers and stones.",
+ "needs": [
+  "core"
+ ],
+ "types": {
+  "Bark": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#6b4630",
+     "mix": "#8a5b3a"
+    }
+   }
+  },
+  "PaleBark": {
+   "is": "Bark",
+   "set": {
+    "Paint": {
+     "color": "#d9cfbd",
+     "mix": "#a99c88"
+    }
+   }
+  },
+  "RedBark": {
+   "is": "Bark",
+   "set": {
+    "Paint": {
+     "color": "#7d3f2a",
+     "mix": "#9c5334"
+    }
+   }
+  },
+  "Leaf": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#5f8f3a",
+     "mix": "#86b04c"
+    }
+   }
+  },
+  "GoldLeaf": {
+   "is": "Leaf",
+   "set": {
+    "Paint": {
+     "color": "#e0952a",
+     "mix": "#f4c04a"
+    }
+   }
+  },
+  "RustLeaf": {
+   "is": "Leaf",
+   "set": {
+    "Paint": {
+     "color": "#c9481f",
+     "mix": "#ed7a2e"
+    }
+   }
+  },
+  "BlossomLeaf": {
+   "is": "Leaf",
+   "set": {
+    "Paint": {
+     "color": "#f0a3b5",
+     "mix": "#fbd3d9"
+    }
+   }
+  },
+  "Needle": {
+   "is": "Leaf",
+   "set": {
+    "Paint": {
+     "color": "#1f6b56",
+     "mix": "#2f8a63"
+    }
+   }
+  },
+  "FrostNeedle": {
+   "is": "Needle",
+   "set": {
+    "Paint": {
+     "color": "#4f8f95",
+     "mix": "#e6f3f5"
+    }
+   }
+  },
+  "Stem": {
+   "is": "Leaf",
+   "set": {
+    "Paint": {
+     "color": "#4f8a35",
+     "mix": "#6ba645"
+    }
+   }
+  },
+  "Petal": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#fff3d6",
+     "mix": "#ffffff"
+    }
+   }
+  },
+  "BluePetal": {
+   "is": "Petal",
+   "set": {
+    "Paint": {
+     "color": "#7a72e0",
+     "mix": "#a79bf5"
+    }
+   }
+  },
+  "RedPetal": {
+   "is": "Petal",
+   "set": {
+    "Paint": {
+     "color": "#e2432e",
+     "mix": "#ff7350"
+    }
+   }
+  },
+  "Pollen": {
+   "is": "Petal",
+   "set": {
+    "Paint": {
+     "color": "#ffc42e",
+     "mix": "#ffdc70",
+     "glow": 0.15
+    }
+   }
+  },
+  "Stone": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#8d8f8c",
+     "mix": "#a8a59b"
+    }
+   }
+  },
+  "Moss": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#7d9440",
+     "mix": "#9db255"
+    }
+   }
+  },
+  "Ice": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#8fdcec",
+     "mix": "#e2fbff",
+     "glow": 0.25
+    }
+   }
+  },
+  "Snow": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#f2f7fb",
+     "mix": "#ffffff"
+    }
+   }
+  },
+  "Crystal": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#b78cf0",
+     "mix": "#7fe3f2",
+     "glow": 0.55
+    }
+   }
+  },
+  "TreeShape": {
+   "is": "Shape",
+   "abstract": true,
+   "set": {
+    "Parts": {
+     "list": {
+      "trunk": {
+       "geo": "tube",
+       "top": 0.6,
+       "at": [
+        0,
+        1.1,
+        0
+       ],
+       "size": [
+        0.24,
+        2.4,
+        0.24
+       ],
+       "mat": "Bark"
+      }
+     }
+    }
+   }
+  },
+  "PineShape": {
+   "is": "TreeShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "a": {
+       "geo": "cone",
+       "at": [
+        0,
+        2.7,
+        0
+       ],
+       "size": [
+        1.75,
+        2.5,
+        1.75
+       ],
+       "mat": "Needle",
+       "sway": 0.25,
+       "jag": 0.1
+      },
+      "b": {
+       "geo": "cone",
+       "at": [
+        0,
+        4.0,
+        0
+       ],
+       "size": [
+        1.35,
+        2.2,
+        1.35
+       ],
+       "mat": "Needle",
+       "sway": 0.45,
+       "jag": 0.1
+      },
+      "c": {
+       "geo": "cone",
+       "at": [
+        0,
+        5.2,
+        0
+       ],
+       "size": [
+        0.9,
+        1.9,
+        0.9
+       ],
+       "mat": "Needle",
+       "sway": 0.7,
+       "jag": 0.1
+      }
+     }
+    }
+   }
+  },
+  "FrostPineShape": {
+   "is": "PineShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "a": {
+       "mat": "FrostNeedle"
+      },
+      "b": {
+       "mat": "FrostNeedle"
+      },
+      "c": {
+       "mat": "Snow"
+      }
+     }
+    }
+   }
+  },
+  "RoundTreeShape": {
+   "is": "TreeShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "crown": {
+       "geo": "ball",
+       "at": [
+        0,
+        3.4,
+        0
+       ],
+       "size": [
+        1.65,
+        1.5,
+        1.65
+       ],
+       "mat": "Leaf",
+       "sway": 0.5,
+       "jag": 0.22
+      },
+      "side": {
+       "geo": "ball",
+       "at": [
+        0.95,
+        2.75,
+        0.3
+       ],
+       "size": [
+        1,
+        0.9,
+        1
+       ],
+       "mat": "Leaf",
+       "sway": 0.4,
+       "jag": 0.22
+      },
+      "back": {
+       "geo": "ball",
+       "at": [
+        -0.8,
+        2.9,
+        -0.5
+       ],
+       "size": [
+        1.05,
+        0.95,
+        1.05
+       ],
+       "mat": "Leaf",
+       "sway": 0.4,
+       "jag": 0.22
+      }
+     }
+    }
+   }
+  },
+  "MapleShape": {
+   "is": "RoundTreeShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "crown": {
+       "mat": "RustLeaf"
+      },
+      "side": {
+       "mat": "RustLeaf"
+      },
+      "back": {
+       "mat": "GoldLeaf"
+      }
+     }
+    }
+   }
+  },
+  "BirchShape": {
+   "is": "RoundTreeShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "trunk": {
+       "mat": "PaleBark",
+       "size": [
+        0.16,
+        3.2,
+        0.16
+       ],
+       "at": [
+        0,
+        1.5,
+        0
+       ]
+      },
+      "crown": {
+       "mat": "GoldLeaf",
+       "at": [
+        0,
+        4.1,
+        0
+       ],
+       "size": [
+        1.15,
+        1.5,
+        1.15
+       ]
+      },
+      "side": {
+       "mat": "GoldLeaf",
+       "at": [
+        0.6,
+        3.3,
+        0.2
+       ],
+       "size": [
+        0.75,
+        0.8,
+        0.75
+       ]
+      },
+      "back": {
+       "mat": "GoldLeaf",
+       "at": [
+        -0.55,
+        3.5,
+        -0.3
+       ],
+       "size": [
+        0.8,
+        0.85,
+        0.8
+       ]
+      }
+     }
+    }
+   }
+  },
+  "BlossomShape": {
+   "is": "RoundTreeShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "crown": {
+       "mat": "BlossomLeaf"
+      },
+      "side": {
+       "mat": "BlossomLeaf"
+      },
+      "back": {
+       "mat": "BlossomLeaf"
+      }
+     }
+    }
+   }
+  },
+  "GiantTreeShape": {
+   "is": "TreeShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "trunk": {
+       "mat": "RedBark",
+       "top": 0.62,
+       "at": [
+        0,
+        9,
+        0
+       ],
+       "size": [
+        1.5,
+        20,
+        1.5
+       ],
+       "jag": 0.05
+      },
+      "root": {
+       "geo": "cone",
+       "at": [
+        0,
+        1,
+        0
+       ],
+       "size": [
+        2.4,
+        3.4,
+        2.4
+       ],
+       "mat": "RedBark",
+       "jag": 0.16
+      },
+      "a": {
+       "geo": "ball",
+       "at": [
+        0,
+        18,
+        0
+       ],
+       "size": [
+        5.4,
+        2,
+        5.4
+       ],
+       "mat": "Needle",
+       "sway": 0.4,
+       "jag": 0.2
+      },
+      "b": {
+       "geo": "ball",
+       "at": [
+        1.6,
+        21,
+        0.6
+       ],
+       "size": [
+        4,
+        2,
+        4
+       ],
+       "mat": "Leaf",
+       "sway": 0.6,
+       "jag": 0.2
+      },
+      "c": {
+       "geo": "ball",
+       "at": [
+        -1,
+        24,
+        0
+       ],
+       "size": [
+        2.6,
+        2,
+        2.6
+       ],
+       "mat": "Leaf",
+       "sway": 0.8,
+       "jag": 0.2
+      }
+     }
+    }
+   }
+  },
+  "BushShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "a": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.35,
+        0
+       ],
+       "size": [
+        0.7,
+        0.5,
+        0.7
+       ],
+       "mat": "Leaf",
+       "sway": 0.2,
+       "jag": 0.25
+      },
+      "b": {
+       "geo": "ball",
+       "at": [
+        0.5,
+        0.25,
+        0.2
+       ],
+       "size": [
+        0.45,
+        0.35,
+        0.45
+       ],
+       "mat": "Leaf",
+       "sway": 0.2,
+       "jag": 0.25
+      }
+     }
+    }
+   }
+  },
+  "BerryBushShape": {
+   "is": "BushShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "berries": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.55,
+        0
+       ],
+       "size": [
+        0.09,
+        0.09,
+        0.09
+       ],
+       "mat": "RedPetal",
+       "ring": {
+        "n": 9,
+        "r": 0.55
+       }
+      }
+     }
+    }
+   }
+  },
+  "FernShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "fronds": {
+       "geo": "cone",
+       "at": [
+        0,
+        0.35,
+        0
+       ],
+       "size": [
+        0.1,
+        0.95,
+        0.03
+       ],
+       "turn": [
+        0,
+        0,
+        0.95
+       ],
+       "mat": "Stem",
+       "sway": 0.4,
+       "ring": {
+        "n": 8,
+        "r": 0.32
+       }
+      }
+     }
+    }
+   }
+  },
+  "FlowerShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "stem": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.22,
+        0
+       ],
+       "size": [
+        0.022,
+        0.45,
+        0.022
+       ],
+       "mat": "Stem",
+       "sway": 0.5
+      },
+      "petals": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.46,
+        0
+       ],
+       "size": [
+        0.085,
+        0.028,
+        0.05
+       ],
+       "mat": "Petal",
+       "sway": 1,
+       "ring": {
+        "n": 6,
+        "r": 0.09
+       }
+      },
+      "heart": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.47,
+        0
+       ],
+       "size": [
+        0.055,
+        0.045,
+        0.055
+       ],
+       "mat": "Pollen",
+       "sway": 1
+      }
+     }
+    }
+   }
+  },
+  "BluebellShape": {
+   "is": "FlowerShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "petals": {
+       "mat": "BluePetal"
+      }
+     }
+    }
+   }
+  },
+  "PoppyShape": {
+   "is": "FlowerShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "petals": {
+       "mat": "RedPetal",
+       "size": [
+        0.1,
+        0.05,
+        0.08
+       ]
+      }
+     }
+    }
+   }
+  },
+  "MushroomShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "stalk": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.14,
+        0
+       ],
+       "size": [
+        0.06,
+        0.3,
+        0.06
+       ],
+       "mat": "Petal"
+      },
+      "cap": {
+       "geo": "dome",
+       "at": [
+        0,
+        0.26,
+        0
+       ],
+       "size": [
+        0.22,
+        0.17,
+        0.22
+       ],
+       "mat": "RedPetal"
+      },
+      "dots": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.36,
+        0
+       ],
+       "size": [
+        0.03,
+        0.02,
+        0.03
+       ],
+       "mat": "Snow",
+       "ring": {
+        "n": 5,
+        "r": 0.13
+       }
+      }
+     }
+    }
+   }
+  },
+  "RockShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "body": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.25,
+        0
+       ],
+       "size": [
+        0.9,
+        0.6,
+        0.75
+       ],
+       "mat": "Stone",
+       "jag": 0.3
+      },
+      "moss": {
+       "geo": "ball",
+       "at": [
+        0.05,
+        0.5,
+        0
+       ],
+       "size": [
+        0.62,
+        0.38,
+        0.5
+       ],
+       "mat": "Moss",
+       "jag": 0.28
+      }
+     }
+    }
+   }
+  },
+  "FrostRockShape": {
+   "is": "RockShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "moss": {
+       "mat": "Snow"
+      }
+     }
+    }
+   }
+  },
+  "MonolithShape": {
+   "is": "RockShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "body": {
+       "geo": "box",
+       "at": [
+        0,
+        1.4,
+        0
+       ],
+       "size": [
+        0.9,
+        3.2,
+        0.6
+       ],
+       "jag": 0.08
+      },
+      "moss": {
+       "at": [
+        0,
+        2.95,
+        0
+       ],
+       "size": [
+        0.5,
+        0.16,
+        0.36
+       ]
+      }
+     }
+    }
+   }
+  },
+  "IceSpireShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "a": {
+       "geo": "cone",
+       "at": [
+        0,
+        1.6,
+        0
+       ],
+       "size": [
+        0.6,
+        3.6,
+        0.6
+       ],
+       "mat": "Ice",
+       "seg": 5
+      },
+      "b": {
+       "geo": "cone",
+       "at": [
+        0.6,
+        0.8,
+        0.2
+       ],
+       "size": [
+        0.4,
+        2,
+        0.4
+       ],
+       "turn": [
+        0,
+        0,
+        -0.3
+       ],
+       "mat": "Ice",
+       "seg": 5
+      },
+      "c": {
+       "geo": "cone",
+       "at": [
+        -0.5,
+        0.7,
+        0.1
+       ],
+       "size": [
+        0.35,
+        1.7,
+        0.35
+       ],
+       "turn": [
+        0,
+        0,
+        0.35
+       ],
+       "mat": "Ice",
+       "seg": 5
+      }
+     }
+    }
+   }
+  },
+  "CrystalShape": {
+   "is": "IceSpireShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "a": {
+       "mat": "Crystal",
+       "size": [
+        0.35,
+        1.9,
+        0.35
+       ],
+       "at": [
+        0,
+        0.8,
+        0
+       ]
+      },
+      "b": {
+       "mat": "Crystal",
+       "size": [
+        0.24,
+        1.2,
+        0.24
+       ],
+       "at": [
+        0.35,
+        0.45,
+        0.1
+       ]
+      },
+      "c": {
+       "mat": "Crystal",
+       "size": [
+        0.22,
+        1,
+        0.22
+       ],
+       "at": [
+        -0.3,
+        0.4,
+        0.1
+       ]
+      }
+     }
+    }
+   }
+  },
+  "Plant": {
+   "is": "Living",
+   "abstract": true,
+   "about": "It grows."
+  },
+  "Tree": {
+   "is": "Plant",
+   "abstract": true,
+   "about": "Tall, with a trunk.",
+   "needs": [
+    "Solid"
+   ],
+   "set": {
+    "Look": {
+     "size": 1.25,
+     "vary": 0.3
+    },
+    "Solid": {
+     "radius": 0.35,
+     "height": 6
+    },
+    "Burns": {}
+   }
+  },
+  "Conifer": {
+   "is": "Tree",
+   "abstract": true,
+   "about": "Stays green in winter."
+  },
+  "Pine": {
+   "is": "Conifer",
+   "links": {
+    "looks_like": [
+     "PineShape"
+    ]
+   }
+  },
+  "FrostPine": {
+   "is": [
+    "Pine",
+    "Snowborn"
+   ],
+   "set": {
+    "Look": {
+     "whiten": 0.12
+    }
+   },
+   "links": {
+    "looks_like": [
+     "FrostPineShape"
+    ]
+   }
+  },
+  "Broadleaf": {
+   "is": "Tree",
+   "abstract": true,
+   "about": "Loses its leaves in winter."
+  },
+  "Oak": {
+   "is": "Broadleaf",
+   "links": {
+    "looks_like": [
+     "RoundTreeShape"
+    ]
+   }
+  },
+  "Maple": {
+   "is": "Broadleaf",
+   "links": {
+    "looks_like": [
+     "MapleShape"
+    ]
+   }
+  },
+  "Birch": {
+   "is": "Broadleaf",
+   "set": {
+    "Solid": {
+     "radius": 0.25
+    }
+   },
+   "links": {
+    "looks_like": [
+     "BirchShape"
+    ]
+   }
+  },
+  "CherryTree": {
+   "is": "Broadleaf",
+   "links": {
+    "looks_like": [
+     "BlossomShape"
+    ]
+   }
+  },
+  "SkyTree": {
+   "is": "Conifer",
+   "about": "A redwood so tall that clouds rest in it.",
+   "set": {
+    "Look": {
+     "size": 1.3,
+     "vary": 0.2
+    },
+    "Solid": {
+     "radius": 2,
+     "height": 26
+    }
+   },
+   "links": {
+    "looks_like": [
+     "GiantTreeShape"
+    ]
+   }
+  },
+  "Bush": {
+   "is": "Plant",
+   "links": {
+    "looks_like": [
+     "BushShape"
+    ]
+   },
+   "set": {
+    "Hides": {},
+    "Look": {
+     "size": 1.25
+    }
+   }
+  },
+  "BerryBush": {
+   "is": "Bush",
+   "links": {
+    "looks_like": [
+     "BerryBushShape"
+    ]
+   },
+   "set": {
+    "Picks": {
+     "item": "Berries",
+     "prompt": "Pick berries",
+     "left": 3
+    }
+   }
+  },
+  "Fern": {
+   "is": "Plant",
+   "links": {
+    "looks_like": [
+     "FernShape"
+    ]
+   }
+  },
+  "Flower": {
+   "is": "Plant",
+   "abstract": true,
+   "set": {
+    "Look": {
+     "size": 1.2,
+     "vary": 0.35
+    }
+   }
+  },
+  "Daisy": {
+   "is": "Flower",
+   "links": {
+    "looks_like": [
+     "FlowerShape"
+    ]
+   }
+  },
+  "Bluebell": {
+   "is": "Flower",
+   "links": {
+    "looks_like": [
+     "BluebellShape"
+    ]
+   }
+  },
+  "Poppy": {
+   "is": "Flower",
+   "links": {
+    "looks_like": [
+     "PoppyShape"
+    ]
+   }
+  },
+  "Mushroom": {
+   "is": "Plant",
+   "set": {
+    "Look": {
+     "size": 1.3,
+     "vary": 0.3
+    },
+    "Picks": {
+     "item": "MushroomSnack",
+     "prompt": "Pick the mushroom",
+     "left": 1
+    }
+   },
+   "links": {
+    "looks_like": [
+     "MushroomShape"
+    ]
+   }
+  },
+  "Mineral": {
+   "is": "Scenery",
+   "abstract": true,
+   "about": "Stone and ice."
+  },
+  "Boulder": {
+   "is": "Mineral",
+   "set": {
+    "Look": {
+     "size": 1.2,
+     "vary": 0.5
+    },
+    "Solid": {
+     "radius": 0.7,
+     "height": 0.9
+    }
+   },
+   "links": {
+    "looks_like": [
+     "RockShape"
+    ]
+   }
+  },
+  "FrostBoulder": {
+   "is": "Boulder",
+   "links": {
+    "looks_like": [
+     "FrostRockShape"
+    ]
+   }
+  },
+  "Monolith": {
+   "is": "Mineral",
+   "about": "Raised by the old keepers.",
+   "set": {
+    "Solid": {
+     "radius": 0.7,
+     "height": 3
+    }
+   },
+   "links": {
+    "looks_like": [
+     "MonolithShape"
+    ]
+   }
+  },
+  "IceSpire": {
+   "is": "Mineral",
+   "set": {
+    "Look": {
+     "vary": 0.4,
+     "glow": 0.25,
+     "halo": "#a8ecff"
+    },
+    "Solid": {
+     "radius": 0.6,
+     "height": 3
+    }
+   },
+   "links": {
+    "looks_like": [
+     "IceSpireShape"
+    ]
+   }
+  },
+  "CrystalCluster": {
+   "is": [
+    "Mineral",
+    "Glowing"
+   ],
+   "set": {
+    "Look": {
+     "glow": 0.5,
+     "halo": "#a98cff",
+     "vary": 0.45,
+     "size": 1.5
+    }
+   },
+   "links": {
+    "looks_like": [
+     "CrystalShape"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,67 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: The games site on one small server. The container comes from ECR, saved rooms and the grove live on their own disk that outlives the server.
+Parameters:
+  Image: {Type: String, Description: Image for the very first start. Later versions are put in service by up.sh}
+  Domain: {Type: String, Default: "", Description: Name of the site. Empty means plain http for a trial}
+  AllowFrom: {Type: String, Default: 0.0.0.0/0, Description: Who may open the site}
+  Size: {Type: String, Default: t3a.small}
+  Zone: {Type: "AWS::EC2::AvailabilityZone::Name"}
+  Linux: {Type: "AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>", Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64}
+Conditions: {Named: !Not [!Equals [!Ref Domain, ""]]}
+Resources:
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument: {Version: "2012-10-17", Statement: [{Effect: Allow, Principal: {Service: ec2.amazonaws.com}, Action: "sts:AssumeRole"}]}
+      ManagedPolicyArns: ["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly", "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"]
+  Profile: {Type: AWS::IAM::InstanceProfile, Properties: {Roles: [!Ref Role]}}
+  Door:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Web only. There is no SSH, use Session Manager
+      SecurityGroupIngress:
+        - {IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: !Ref AllowFrom}
+        - {IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: !Ref AllowFrom}
+  Disk:
+    Type: AWS::EC2::Volume
+    DeletionPolicy: Snapshot
+    UpdateReplacePolicy: Snapshot
+    Properties: {Size: 8, VolumeType: gp3, Encrypted: true, AvailabilityZone: !Ref Zone}
+  Server:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: !Ref Size
+      ImageId: !Ref Linux
+      AvailabilityZone: !Ref Zone
+      IamInstanceProfile: !Ref Profile
+      SecurityGroupIds: [!GetAtt Door.GroupId]
+      MetadataOptions: {HttpTokens: required, HttpPutResponseHopLimit: 1}
+      Volumes: [{Device: /dev/sdf, VolumeId: !Ref Disk}]
+      Tags: [{Key: Name, Value: teleion-games}]
+      UserData:
+        Fn::Base64: !Sub
+          - |
+            #!/bin/bash
+            set -ux
+            dnf install -y docker && systemctl enable --now docker
+            for i in $(seq 60); do [ -e /dev/sdf ] && break; sleep 2; done
+            blkid /dev/sdf || mkfs.xfs /dev/sdf
+            mkdir -p /srv/games && mount /dev/sdf /srv/games && echo "/dev/sdf /srv/games xfs defaults,nofail 0 2" >> /etc/fstab
+            mkdir -p /srv/games/data /srv/games/web && chown 1000:1000 /srv/games/data
+            docker network create games
+            cat > /usr/local/bin/games-run <<'RUN'
+            #!/bin/bash
+            # games-run IMAGE   puts this version of the site into service. If it does not get healthy, the one before comes back
+            set -eu; I=$1; docker login --username AWS --password-stdin ${!I%%/*} < <(aws ecr get-login-password --region ${AWS::Region}) >/dev/null 2>&1
+            docker pull -q $I; docker rm -f games-old >/dev/null 2>&1 || true; docker stop games >/dev/null 2>&1 && docker rename games games-old || true
+            docker run -d --name games --network games --restart always --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges -e TRUST_PROXY=1 -e PUBLIC_ORIGIN=${Origin} -v /srv/games/data:/data $I
+            for i in $(seq 40); do [ "$(docker inspect -f '{{.State.Health.Status}}' games)" = healthy ] && { docker rm games-old >/dev/null 2>&1 || true; echo "in service $I"; exit 0; }; sleep 2; done
+            docker rm -f games; docker rename games-old games && docker start games; echo "NOT HEALTHY, the old version is back"; exit 1
+            RUN
+            chmod +x /usr/local/bin/games-run && /usr/local/bin/games-run ${Image}
+            docker run -d --name web --network games --restart always -p 80:80 -p 443:443 -v /srv/games/web:/data public.ecr.aws/docker/library/caddy:2-alpine caddy reverse-proxy --from ${Front} --to games:8080
+          - {Origin: !If [Named, !Sub "https://${Domain}", ""], Front: !If [Named, !Ref Domain, ":80"]}
+  Address: {Type: AWS::EC2::EIP, Properties: {InstanceId: !Ref Server}}
+Outputs:
+  Ip: {Value: !Ref Address, Description: Point the domain here}
+  Machine: {Value: !Ref Server, Description: For updates}

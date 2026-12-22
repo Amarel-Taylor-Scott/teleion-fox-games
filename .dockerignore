@@ -1,0 +1,11 @@
+**
+!src
+!core
+!extras
+!gallery
+!tools/build.mjs
+!tools/gallery.mjs
+!adapters/container
+!package.json
+!package-lock.json
+!site.json

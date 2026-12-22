@@ -1,0 +1,12 @@
+{
+ "name": "teleion-games",
+ "private": true,
+ "type": "module",
+ "engines": {"node": ">=22.13"},
+ "scripts": {
+  "build": "node tools/build.mjs",
+  "start": "node adapters/container/server.mjs",
+  "test": "node --test tests/packs.test.mjs tests/rules.test.mjs tests/address.test.mjs tests/gallery.test.mjs tests/container.test.mjs"
+ },
+ "dependencies": {"ws": "8.23.4"}
+}

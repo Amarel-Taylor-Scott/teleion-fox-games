@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.wrangler/
+site.local.json
+__pycache__/

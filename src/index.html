@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Lamp on the Mountain</title><meta name="description" content="A fox adventure across nine lands. Save a forest, free a river, find the one you love, go home.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://games.teleionlabs.com/fox/"><meta property="og:image" content="https://games.teleionlabs.com/fox/art/mode-story.jpg"><link rel="canonical" href="https://games.teleionlabs.com/fox/"><meta property="og:title" content="The Lamp on the Mountain"><meta property="og:description" content="A fox adventure across nine lands. Save a forest, free a river, find the one you love, go home."><meta name="theme-color" content="#143a35">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 5l7 5h10l7-5-2 14-10 9L6 19z' fill='%23f26b21'/><path d='M16 28l-6-8 6 2 6-2z' fill='%23fff1cf'/></svg>">
+<link rel="stylesheet" href="./style.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head>
+<body><canvas id="view" aria-label="The game world" tabindex="0"></canvas>
+<div id="hud" hidden>
+ <section id="quest"><b id="placeName"></b><ul id="tasks"></ul></section>
+ <section id="side"><canvas id="mini" width="340" height="340" aria-label="Small map"></canvas><div id="needs"></div></section>
+ <div id="clock" hidden><b></b><i><u></u></i></div><div id="meter" hidden><span></span><i><u></u></i></div>
+ <div id="arrow" hidden><i></i><span></span></div><div id="prompt" hidden></div><div id="toasts" aria-live="polite"></div>
+ <nav id="bar"></nav><div id="pad" hidden></div>
+</div>
+<div id="big" hidden></div><p id="line" role="status"><b></b><span></span></p><div id="bars"><i></i><i></i></div><button id="skip" hidden>Skip</button>
+<div id="veil"></div><main id="card"></main><section id="sheet" hidden></section>
+<aside id="panel" hidden aria-label="Look inside"><div id="tabs" role="tablist"></div><button id="close">Close</button><section id="page"></section></aside>
+<script type="module" src="./app.mjs"></script></body></html>

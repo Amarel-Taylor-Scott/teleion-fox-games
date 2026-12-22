@@ -1,0 +1,7 @@
+{ "name": "teleion-world-foundry", "compatibility_date": "2026-12-20", "workers_dev": true,
+  "routes": [{ "pattern": "games.teleionlabs.com", "custom_domain": true }],
+  "main": "adapters/cloudflare/index.mjs",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*", "/", "/fox", "/fox/*"] },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }, { "name": "GROVE", "class_name": "Grove" }] },
+  "migrations": [{ "tag": "rooms-v1", "new_sqlite_classes": ["Room"] }, { "tag": "grove-v1", "new_sqlite_classes": ["Grove"] }],
+  "ratelimits": [{ "name": "NEW_ROOMS", "namespace_id": "7301", "simple": { "limit": 30, "period": 60 } }, { "name": "GROVE_MOVES", "namespace_id": "7302", "simple": { "limit": 20, "period": 60 } }] }

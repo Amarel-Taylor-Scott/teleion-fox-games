@@ -1,0 +1,134 @@
+{
+ "id": "snowfall",
+ "version": "1.0.0",
+ "title": "First snow",
+ "about": "Snow everywhere. One change to Plant puts snow on every tree, bush and flower. The rest is the ground and the sky.",
+ "optional": true,
+ "needs": [
+  "basin"
+ ],
+ "types": {},
+ "patches": {
+  "Moss": {
+   "set": {
+    "Paint": {
+     "color": "#e9f1f5",
+     "mix": "#ffffff"
+    }
+   }
+  },
+  "Realm": {
+   "set": {
+    "Weather": {
+     "cold": 0.8
+    }
+   }
+  },
+  "Autumn": {
+   "set": {
+    "Sky": {
+     "motes": "snow",
+     "edge": "#f1e0dc"
+    },
+    "Terrain": {
+     "low": "#dfe7e4",
+     "high": "#fbfcfa",
+     "grass": 0.2
+    }
+   }
+  },
+  "Plant": {
+   "set": {
+    "Look": {
+     "whiten": 0.55
+    }
+   }
+  },
+  "SpringTime": {
+   "set": {
+    "Sky": {
+     "motes": "snow"
+    },
+    "Terrain": {
+     "low": "#e3ece8",
+     "high": "#ffffff",
+     "grass": 0.2
+    }
+   }
+  },
+  "Emberwood": {
+   "set": {
+    "Sky": {
+     "motes": "snow"
+    },
+    "Terrain": {
+     "low": "#d9dfe0",
+     "high": "#fdf6f0",
+     "grass": 0.2
+    }
+   }
+  },
+  "StillRiver": {
+   "set": {
+    "Sky": {
+     "motes": "snow"
+    },
+    "Terrain": {
+     "low": "#dbe5e6",
+     "high": "#fbfcfa",
+     "grass": 0.2
+    }
+   }
+  },
+  "FireflyMarsh": {
+   "set": {
+    "Sky": {
+     "motes": "snow",
+     "edge": "#4d6296"
+    },
+    "Terrain": {
+     "low": "#7f94bd",
+     "high": "#b9c8e2",
+     "grass": 0.2
+    }
+   }
+  },
+  "CrystalCaverns": {
+   "set": {
+    "Sky": {
+     "motes": "snow",
+     "edge": "#3a3068"
+    },
+    "Terrain": {
+     "low": "#8f86c4",
+     "high": "#d6d0f2",
+     "grass": 0.2
+    }
+   }
+  },
+  "Wildlands": {
+   "set": {
+    "Sky": {
+     "motes": "snow"
+    },
+    "Terrain": {
+     "low": "#d8e2e2",
+     "high": "#ffffff",
+     "grass": 0.2
+    }
+   }
+  },
+  "SunbeamCanopy": {
+   "set": {
+    "Sky": {
+     "motes": "snow"
+    },
+    "Terrain": {
+     "low": "#dde9e3",
+     "high": "#ffffff",
+     "grass": 0.2
+    }
+   }
+  }
+ }
+}

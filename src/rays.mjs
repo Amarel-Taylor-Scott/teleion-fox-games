@@ -1,0 +1,9 @@
+// Beams of light between lamps and mirrors: a thin bright core in a soft wide glow, with dust drifting along it.
+import * as T from 'three';
+export class Rays{
+  constructor(w,scene,own,time){this.w=w;this.g=own(new T.Mesh());const geo=new T.CylinderGeometry(1,1,1,10,1,true).rotateX(Math.PI/2);
+    const m=(r,k)=>new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,uniforms:{t:time,k:{value:k},r:{value:r}},vertexShader:'attribute float len;varying float z;varying float f;varying float d;uniform float r;void main(){vec4 p=vec4(position.xy*r,position.z,1.);z=(position.z+.5)*len;vec4 m=modelViewMatrix*instanceMatrix*p;vec3 n=normalize(normalMatrix*mat3(instanceMatrix)*vec3(normal.xy,0.));f=abs(dot(n,normalize(-m.xyz)));d=-m.z;gl_Position=projectionMatrix*m;}',fragmentShader:'varying float z;varying float f;varying float d;uniform float t,k;void main(){float w=.8+.2*sin(z*.35-t*5.)*sin(z*.13-t*2.);gl_FragColor=vec4(vec3(1.,.86,.55)*w,k*f*f*smoothstep(1.,7.,d));}'});
+    this.L=[m(.11,.95),m(.62,.2)].map(x=>{const g=geo.clone();g.setAttribute('len',new T.InstancedBufferAttribute(new Float32Array(64),1));const i=own(new T.InstancedMesh(g,x,64));i.frustumCulled=false;i.count=0;scene.add(i);return i})}
+  frame(){const R=this.w.rays;if(!R||R===this.last)return;this.last=R;const M=new T.Matrix4(),q=new T.Quaternion(),a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),Z=new T.Vector3(0,0,1);
+    for(const i of this.L){i.count=Math.min(64,R.length);R.slice(0,64).forEach(([p,s],k)=>{a.set(...p);b.set(...s);c.copy(b).sub(a);const l=c.length();q.setFromUnitVectors(Z,c.divideScalar(l));M.compose(a.add(b).multiplyScalar(.5),q,new T.Vector3(1,1,l));i.setMatrixAt(k,M);i.geometry.attributes.len.array[k]=l});i.instanceMatrix.needsUpdate=true;i.geometry.attributes.len.needsUpdate=true}}
+}

@@ -1,0 +1,2539 @@
+{
+ "id": "animals",
+ "version": "1.0.0",
+ "title": "Animals",
+ "about": "Foxes, deer, rabbits and birds.",
+ "needs": [
+  "core",
+  "nature"
+ ],
+ "types": {
+  "Fur": {
+   "is": "Material",
+   "abstract": true,
+   "set": {
+    "Paint": {}
+   }
+  },
+  "TanFur": {
+   "is": "Fur",
+   "set": {
+    "Paint": {
+     "color": "#b9794a",
+     "mix": "#d29a63"
+    }
+   }
+  },
+  "CreamFur": {
+   "is": "Fur",
+   "set": {
+    "Paint": {
+     "color": "#f3e6cf",
+     "mix": "#fffaf0"
+    }
+   }
+  },
+  "DarkFur": {
+   "is": "Fur",
+   "set": {
+    "Paint": {
+     "color": "#3a2a26",
+     "mix": "#54403a"
+    }
+   }
+  },
+  "GreyFur": {
+   "is": "Fur",
+   "set": {
+    "Paint": {
+     "color": "#a89684",
+     "mix": "#c4b4a0"
+    }
+   }
+  },
+  "RustFur": {
+   "is": "Fur",
+   "set": {
+    "Paint": {
+     "color": "#d1472a",
+     "mix": "#ea6a3c"
+    }
+   }
+  },
+  "InkFeather": {
+   "is": "Fur",
+   "set": {
+    "Paint": {
+     "color": "#26324f",
+     "mix": "#3c4e7a"
+    }
+   }
+  },
+  "BarkFeather": {
+   "is": "Fur",
+   "set": {
+    "Paint": {
+     "color": "#8a6848",
+     "mix": "#b08a60"
+    }
+   }
+  },
+  "Antler": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#e7d3ac",
+     "mix": "#cbb184"
+    }
+   }
+  },
+  "DeerShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "l1": {
+       "geo": "tube",
+       "top": 1.2,
+       "at": [
+        -0.17,
+        0.475,
+        -0.42
+       ],
+       "size": [
+        0.06,
+        0.95,
+        0.06
+       ],
+       "mat": "DarkFur",
+       "limb": [
+        0.95,
+        -0.42,
+        0,
+        0.7
+       ]
+      },
+      "l2": {
+       "geo": "tube",
+       "top": 1.2,
+       "at": [
+        0.17,
+        0.475,
+        -0.42
+       ],
+       "size": [
+        0.06,
+        0.95,
+        0.06
+       ],
+       "mat": "DarkFur",
+       "limb": [
+        0.95,
+        -0.42,
+        0.5,
+        0.7
+       ]
+      },
+      "l3": {
+       "geo": "tube",
+       "top": 1.2,
+       "at": [
+        -0.17,
+        0.475,
+        0.42
+       ],
+       "size": [
+        0.06,
+        0.95,
+        0.06
+       ],
+       "mat": "DarkFur",
+       "limb": [
+        0.95,
+        0.42,
+        0.5,
+        0.7
+       ]
+      },
+      "l4": {
+       "geo": "tube",
+       "top": 1.2,
+       "at": [
+        0.17,
+        0.475,
+        0.42
+       ],
+       "size": [
+        0.06,
+        0.95,
+        0.06
+       ],
+       "mat": "DarkFur",
+       "limb": [
+        0.95,
+        0.42,
+        0,
+        0.7
+       ]
+      },
+      "body": {
+       "geo": "ball",
+       "at": [
+        0,
+        1.18,
+        0
+       ],
+       "size": [
+        0.3,
+        0.32,
+        0.68
+       ],
+       "mat": "TanFur"
+      },
+      "rump": {
+       "geo": "ball",
+       "at": [
+        0,
+        1.2,
+        0.5
+       ],
+       "size": [
+        0.24,
+        0.25,
+        0.2
+       ],
+       "mat": "CreamFur"
+      },
+      "neck": {
+       "geo": "tube",
+       "at": [
+        0,
+        1.55,
+        -0.62
+       ],
+       "size": [
+        0.12,
+        0.75,
+        0.14
+       ],
+       "mat": "TanFur",
+       "turn": [
+        -0.5,
+        0,
+        0
+       ],
+       "top": 0.75
+      },
+      "head": {
+       "geo": "ball",
+       "at": [
+        0,
+        1.93,
+        -0.84
+       ],
+       "size": [
+        0.13,
+        0.14,
+        0.25
+       ],
+       "mat": "TanFur"
+      },
+      "nose": {
+       "geo": "ball",
+       "at": [
+        0,
+        1.88,
+        -1.05
+       ],
+       "size": [
+        0.06,
+        0.05,
+        0.06
+       ],
+       "mat": "DarkFur"
+      },
+      "earl": {
+       "geo": "cone",
+       "at": [
+        -0.17,
+        2.03,
+        -0.74
+       ],
+       "size": [
+        0.06,
+        0.24,
+        0.03
+       ],
+       "mat": "TanFur",
+       "turn": [
+        0,
+        0,
+        1.1
+       ]
+      },
+      "earr": {
+       "geo": "cone",
+       "at": [
+        0.17,
+        2.03,
+        -0.74
+       ],
+       "size": [
+        0.06,
+        0.24,
+        0.03
+       ],
+       "mat": "TanFur",
+       "turn": [
+        0,
+        0,
+        -1.1
+       ]
+      }
+     }
+    }
+   }
+  },
+  "StagShape": {
+   "is": "DeerShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "ant0": {
+       "geo": "tube",
+       "at": [
+        -0.12,
+        2.2,
+        -0.72
+       ],
+       "size": [
+        0.022,
+        0.42,
+        0.022
+       ],
+       "mat": "Antler",
+       "turn": [
+        -0.2,
+        0,
+        0.55
+       ]
+      },
+      "ant1": {
+       "geo": "tube",
+       "at": [
+        0.12,
+        2.2,
+        -0.72
+       ],
+       "size": [
+        0.022,
+        0.42,
+        0.022
+       ],
+       "mat": "Antler",
+       "turn": [
+        -0.2,
+        0,
+        -0.55
+       ]
+      },
+      "ant2": {
+       "geo": "tube",
+       "at": [
+        -0.19,
+        2.4000000000000004,
+        -0.77
+       ],
+       "size": [
+        0.022,
+        0.42,
+        0.022
+       ],
+       "mat": "Antler",
+       "turn": [
+        0.0,
+        0,
+        0.050000000000000044
+       ]
+      },
+      "ant3": {
+       "geo": "tube",
+       "at": [
+        0.19,
+        2.4000000000000004,
+        -0.77
+       ],
+       "size": [
+        0.022,
+        0.42,
+        0.022
+       ],
+       "mat": "Antler",
+       "turn": [
+        0.0,
+        0,
+        -0.050000000000000044
+       ]
+      }
+     }
+    }
+   }
+  },
+  "RabbitShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "body": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.22,
+        0.03
+       ],
+       "size": [
+        0.15,
+        0.17,
+        0.24
+       ],
+       "mat": "GreyFur"
+      },
+      "head": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.4,
+        -0.2
+       ],
+       "size": [
+        0.11,
+        0.11,
+        0.13
+       ],
+       "mat": "GreyFur"
+      },
+      "earl": {
+       "geo": "ball",
+       "at": [
+        -0.045,
+        0.6,
+        -0.15
+       ],
+       "size": [
+        0.032,
+        0.15,
+        0.02
+       ],
+       "mat": "GreyFur"
+      },
+      "earr": {
+       "geo": "ball",
+       "at": [
+        0.045,
+        0.6,
+        -0.15
+       ],
+       "size": [
+        0.032,
+        0.15,
+        0.02
+       ],
+       "mat": "GreyFur"
+      },
+      "tail": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.26,
+        0.27
+       ],
+       "size": [
+        0.07,
+        0.07,
+        0.07
+       ],
+       "mat": "CreamFur"
+      },
+      "eyel": {
+       "geo": "ball",
+       "at": [
+        -0.09,
+        0.43,
+        -0.26
+       ],
+       "size": [
+        0.02,
+        0.02,
+        0.02
+       ],
+       "mat": "DarkFur"
+      },
+      "eyer": {
+       "geo": "ball",
+       "at": [
+        0.09,
+        0.43,
+        -0.26
+       ],
+       "size": [
+        0.02,
+        0.02,
+        0.02
+       ],
+       "mat": "DarkFur"
+      },
+      "f1": {
+       "geo": "tube",
+       "top": 1.2,
+       "at": [
+        -0.07,
+        0.07,
+        -0.12
+       ],
+       "size": [
+        0.035,
+        0.14,
+        0.035
+       ],
+       "mat": "GreyFur",
+       "limb": [
+        0.14,
+        -0.12,
+        0,
+        0.7
+       ]
+      },
+      "f2": {
+       "geo": "tube",
+       "top": 1.2,
+       "at": [
+        0.07,
+        0.07,
+        -0.12
+       ],
+       "size": [
+        0.035,
+        0.14,
+        0.035
+       ],
+       "mat": "GreyFur",
+       "limb": [
+        0.14,
+        -0.12,
+        0,
+        0.7
+       ]
+      },
+      "f3": {
+       "geo": "tube",
+       "top": 1.2,
+       "at": [
+        -0.1,
+        0.07,
+        0.14
+       ],
+       "size": [
+        0.05,
+        0.14,
+        0.05
+       ],
+       "mat": "GreyFur",
+       "limb": [
+        0.14,
+        0.14,
+        0.5,
+        0.7
+       ]
+      },
+      "f4": {
+       "geo": "tube",
+       "top": 1.2,
+       "at": [
+        0.1,
+        0.07,
+        0.14
+       ],
+       "size": [
+        0.05,
+        0.14,
+        0.05
+       ],
+       "mat": "GreyFur",
+       "limb": [
+        0.14,
+        0.14,
+        0.5,
+        0.7
+       ]
+      }
+     }
+    }
+   }
+  },
+  "BirdShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "body": {
+       "geo": "ball",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.1,
+        0.09,
+        0.24
+       ],
+       "mat": "InkFeather"
+      },
+      "belly": {
+       "geo": "ball",
+       "at": [
+        0,
+        -0.03,
+        -0.03
+       ],
+       "size": [
+        0.08,
+        0.07,
+        0.17
+       ],
+       "mat": "CreamFur"
+      },
+      "tail": {
+       "geo": "cone",
+       "at": [
+        0,
+        0,
+        0.32
+       ],
+       "size": [
+        0.07,
+        0.3,
+        0.015
+       ],
+       "mat": "InkFeather",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      },
+      "wl": {
+       "geo": "cone",
+       "at": [
+        -0.32,
+        0.03,
+        0
+       ],
+       "size": [
+        0.13,
+        0.6,
+        0.02
+       ],
+       "mat": "InkFeather",
+       "turn": [
+        1.57,
+        0,
+        1.57
+       ],
+       "wing": -1
+      },
+      "wr": {
+       "geo": "cone",
+       "at": [
+        0.32,
+        0.03,
+        0
+       ],
+       "size": [
+        0.13,
+        0.6,
+        0.02
+       ],
+       "mat": "InkFeather",
+       "turn": [
+        1.57,
+        0,
+        -1.57
+       ],
+       "wing": 1
+      }
+     }
+    }
+   }
+  },
+  "OwlShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "body": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.35,
+        0
+       ],
+       "size": [
+        0.24,
+        0.34,
+        0.22
+       ],
+       "mat": "BarkFeather"
+      },
+      "face": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.58,
+        -0.1
+       ],
+       "size": [
+        0.2,
+        0.18,
+        0.14
+       ],
+       "mat": "CreamFur"
+      },
+      "el": {
+       "geo": "ball",
+       "at": [
+        -0.08,
+        0.6,
+        -0.22
+       ],
+       "size": [
+        0.05,
+        0.05,
+        0.03
+       ],
+       "mat": "Pollen"
+      },
+      "er": {
+       "geo": "ball",
+       "at": [
+        0.08,
+        0.6,
+        -0.22
+       ],
+       "size": [
+        0.05,
+        0.05,
+        0.03
+       ],
+       "mat": "Pollen"
+      },
+      "beak": {
+       "geo": "cone",
+       "at": [
+        0,
+        0.52,
+        -0.25
+       ],
+       "size": [
+        0.03,
+        0.08,
+        0.03
+       ],
+       "mat": "Pollen",
+       "turn": [
+        3.14,
+        0,
+        0
+       ]
+      },
+      "wl": {
+       "geo": "cone",
+       "at": [
+        -0.55,
+        0.4,
+        0
+       ],
+       "size": [
+        0.24,
+        0.95,
+        0.03
+       ],
+       "mat": "BarkFeather",
+       "turn": [
+        1.57,
+        0,
+        1.57
+       ],
+       "wing": -1
+      },
+      "wr": {
+       "geo": "cone",
+       "at": [
+        0.55,
+        0.4,
+        0
+       ],
+       "size": [
+        0.24,
+        0.95,
+        0.03
+       ],
+       "mat": "BarkFeather",
+       "turn": [
+        1.57,
+        0,
+        -1.57
+       ],
+       "wing": 1
+      }
+     }
+    }
+   }
+  },
+  "CraneShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "l0": {
+       "geo": "tube",
+       "at": [
+        -0.05,
+        -0.1,
+        0.45
+       ],
+       "size": [
+        0.015,
+        0.7,
+        0.015
+       ],
+       "mat": "DarkFur",
+       "turn": [
+        1.35,
+        0,
+        0
+       ]
+      },
+      "l1": {
+       "geo": "tube",
+       "at": [
+        0.05,
+        -0.1,
+        0.45
+       ],
+       "size": [
+        0.015,
+        0.7,
+        0.015
+       ],
+       "mat": "DarkFur",
+       "turn": [
+        1.35,
+        0,
+        0
+       ]
+      },
+      "body": {
+       "geo": "ball",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.15,
+        0.14,
+        0.36
+       ],
+       "mat": "CreamFur"
+      },
+      "neck": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.1,
+        -0.55
+       ],
+       "size": [
+        0.035,
+        0.62,
+        0.035
+       ],
+       "mat": "CreamFur",
+       "turn": [
+        -1.3,
+        0,
+        0
+       ]
+      },
+      "head": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.18,
+        -0.87
+       ],
+       "size": [
+        0.055,
+        0.055,
+        0.09
+       ],
+       "mat": "RustFur"
+      },
+      "bill": {
+       "geo": "cone",
+       "at": [
+        0,
+        0.17,
+        -1.03
+       ],
+       "size": [
+        0.02,
+        0.24,
+        0.02
+       ],
+       "mat": "DarkFur",
+       "turn": [
+        -1.57,
+        0,
+        0
+       ]
+      },
+      "wl": {
+       "geo": "cone",
+       "at": [
+        -0.7,
+        0.04,
+        0
+       ],
+       "size": [
+        0.24,
+        1.25,
+        0.025
+       ],
+       "mat": "CreamFur",
+       "turn": [
+        1.57,
+        0,
+        1.57
+       ],
+       "wing": -1
+      },
+      "wr": {
+       "geo": "cone",
+       "at": [
+        0.7,
+        0.04,
+        0
+       ],
+       "size": [
+        0.24,
+        1.25,
+        0.025
+       ],
+       "mat": "CreamFur",
+       "turn": [
+        1.57,
+        0,
+        -1.57
+       ],
+       "wing": 1
+      }
+     }
+    }
+   }
+  },
+  "Animal": {
+   "is": "Living",
+   "abstract": true,
+   "about": "It moves by itself.",
+   "needs": [
+    "Move"
+   ],
+   "set": {
+    "Move": {},
+    "Wander": {}
+   }
+  },
+  "Mammal": {
+   "is": "Animal",
+   "abstract": true,
+   "about": "Warm blood and fur.",
+   "set": {
+    "Fur": {
+     "length": 0.035
+    }
+   }
+  },
+  "Canine": {
+   "is": "Mammal",
+   "abstract": true,
+   "about": "Foxes and their cousins."
+  },
+  "Fox": {
+   "is": "Canine",
+   "abstract": true,
+   "about": "Clever, quick, and good at landing.",
+   "needs": [
+    "Rig",
+    "Jump",
+    "Warm"
+   ],
+   "set": {
+    "Rig": {
+     "kind": "fox"
+    },
+    "Move": {
+     "walk": 3.2,
+     "run": 8,
+     "turn": 9
+    },
+    "Jump": {
+     "height": 2.8,
+     "glide": 2.2
+    },
+    "Warm": {},
+    "Look": {
+     "size": 0.9,
+     "vary": 0
+    },
+    "Needs": {},
+    "Fur": {
+     "length": 0.075
+    },
+    "Powers": {}
+   },
+   "links": {
+    "eats": [
+     "BerryBush"
+    ]
+   }
+  },
+  "RedFox": {
+   "is": "Fox"
+  },
+  "SnowFox": {
+   "is": [
+    "RedFox",
+    "Snowborn"
+   ],
+   "about": "A red fox in a winter coat. It has two parents in the graph.",
+   "set": {
+    "Warm": {
+     "loss": 0.35
+    }
+   }
+  },
+  "FoxCub": {
+   "is": [
+    "RedFox",
+    "Companion"
+   ],
+   "about": "Small, loud, always hungry.",
+   "set": {
+    "Look": {
+     "size": 0.45
+    }
+   }
+  },
+  "Hoofed": {
+   "is": [
+    "Mammal",
+    "Weatherwise"
+   ],
+   "abstract": true,
+   "about": "Walks on its toes. Knows the weather.",
+   "set": {
+    "Move": {
+     "walk": 1.3,
+     "run": 8.5,
+     "turn": 4
+    },
+    "Wander": {
+     "radius": 12,
+     "rest": 0.5
+    }
+   },
+   "links": {
+    "fears": {
+     "Canine": {
+      "distance": 5
+     }
+    },
+    "eats": [
+     "Flower"
+    ]
+   }
+  },
+  "Deer": {
+   "is": "Hoofed",
+   "links": {
+    "looks_like": [
+     "DeerShape"
+    ],
+    "shelters_under": [
+     "Tree"
+    ],
+    "visits": {
+     "Flower": {
+      "does": "graze",
+      "secs": 9
+     },
+     "Bush": {
+      "does": "graze",
+      "secs": 7
+     },
+     "Tree": {
+      "does": "rest",
+      "secs": 8
+     }
+    }
+   }
+  },
+  "Stag": {
+   "is": "Deer",
+   "about": "Braver than the others.",
+   "set": {
+    "Look": {
+     "size": 1.2
+    }
+   },
+   "links": {
+    "looks_like": [
+     "StagShape"
+    ],
+    "fears": {
+     "Canine": {
+      "distance": 3
+     }
+    }
+   }
+  },
+  "Rabbit": {
+   "is": [
+    "Mammal",
+    "Skittish"
+   ],
+   "set": {
+    "Look": {
+     "size": 1.3
+    },
+    "Move": {
+     "walk": 1.6,
+     "run": 7,
+     "hop": 0.28
+    },
+    "Wander": {
+     "radius": 6
+    }
+   },
+   "links": {
+    "looks_like": [
+     "RabbitShape"
+    ],
+    "fears": {
+     "Canine": {
+      "distance": 7
+     },
+     "FoxCub": {
+      "distance": 3
+     }
+    },
+    "eats": [
+     "Flower"
+    ],
+    "visits": {
+     "Flower": {
+      "does": "graze",
+      "secs": 5
+     },
+     "Bush": {
+      "does": "hide",
+      "secs": 4
+     },
+     "Mushroom": {
+      "does": "sniff",
+      "secs": 2
+     }
+    }
+   }
+  },
+  "SnowHare": {
+   "is": [
+    "Rabbit",
+    "Snowborn"
+   ],
+   "set": {
+    "Look": {
+     "size": 1.5
+    }
+   }
+  },
+  "Bird": {
+   "is": [
+    "Animal",
+    "Flying"
+   ],
+   "abstract": true,
+   "set": {
+    "Move": {
+     "walk": 4,
+     "run": 6,
+     "turn": 1.6
+    },
+    "Wander": {
+     "radius": 30,
+     "rest": 0
+    }
+   }
+  },
+  "Swallow": {
+   "is": "Bird",
+   "links": {
+    "looks_like": [
+     "BirdShape"
+    ],
+    "perches_on": [
+     "Tree",
+     "Cottage",
+     "Boulder",
+     "Monolith"
+    ]
+   }
+  },
+  "Crane": {
+   "is": "Bird",
+   "set": {
+    "Fly": {
+     "height": 14
+    }
+   },
+   "links": {
+    "looks_like": [
+     "CraneShape"
+    ],
+    "perches_on": [
+     "Boulder"
+    ]
+   }
+  },
+  "Owl": {
+   "is": "Bird",
+   "set": {
+    "Fly": {
+     "height": 8
+    },
+    "Move": {
+     "walk": 3
+    }
+   },
+   "links": {
+    "looks_like": [
+     "OwlShape"
+    ],
+    "perches_on": [
+     "Tree",
+     "Monolith"
+    ]
+   }
+  },
+  "SnowOwl": {
+   "is": [
+    "Owl",
+    "Snowborn"
+   ]
+  },
+  "BrownFur": {
+   "is": "Fur",
+   "set": {
+    "Paint": {
+     "color": "#7a4e30",
+     "mix": "#9b6a42"
+    }
+   }
+  },
+  "FrogSkin": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#5fae3c",
+     "mix": "#93d25a"
+    }
+   }
+  },
+  "BlackFur": {
+   "is": "Fur",
+   "set": {
+    "Paint": {
+     "color": "#2b2226",
+     "mix": "#463a40"
+    }
+   }
+  },
+  "BeaverShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "body": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.42,
+        0.05
+       ],
+       "size": [
+        0.33,
+        0.38,
+        0.42
+       ],
+       "mat": "BrownFur"
+      },
+      "head": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.86,
+        -0.24
+       ],
+       "size": [
+        0.23,
+        0.21,
+        0.25
+       ],
+       "mat": "BrownFur"
+      },
+      "snout": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.8,
+        -0.45
+       ],
+       "size": [
+        0.13,
+        0.1,
+        0.1
+       ],
+       "mat": "TanFur"
+      },
+      "teeth": {
+       "geo": "box",
+       "at": [
+        0,
+        0.7,
+        -0.52
+       ],
+       "size": [
+        0.08,
+        0.09,
+        0.02
+       ],
+       "mat": "CreamFur"
+      },
+      "nose": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.86,
+        -0.54
+       ],
+       "size": [
+        0.05,
+        0.035,
+        0.03
+       ],
+       "mat": "DarkFur"
+      },
+      "tail": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.12,
+        0.72
+       ],
+       "size": [
+        0.21,
+        0.045,
+        0.38
+       ],
+       "mat": "DarkFur"
+      },
+      "el": {
+       "geo": "ball",
+       "at": [
+        -0.17,
+        1.02,
+        -0.17
+       ],
+       "size": [
+        0.06,
+        0.06,
+        0.04
+       ],
+       "mat": "BrownFur"
+      },
+      "er": {
+       "geo": "ball",
+       "at": [
+        0.17,
+        1.02,
+        -0.17
+       ],
+       "size": [
+        0.06,
+        0.06,
+        0.04
+       ],
+       "mat": "BrownFur"
+      },
+      "pl": {
+       "geo": "ball",
+       "at": [
+        -0.2,
+        0.45,
+        -0.3
+       ],
+       "size": [
+        0.07,
+        0.16,
+        0.07
+       ],
+       "mat": "DarkFur"
+      },
+      "pr": {
+       "geo": "ball",
+       "at": [
+        0.2,
+        0.45,
+        -0.3
+       ],
+       "size": [
+        0.07,
+        0.16,
+        0.07
+       ],
+       "mat": "DarkFur"
+      },
+      "eyel": {
+       "geo": "ball",
+       "at": [
+        -0.13,
+        0.93,
+        -0.42
+       ],
+       "size": [
+        0.03,
+        0.03,
+        0.03
+       ],
+       "mat": "DarkFur"
+      },
+      "eyer": {
+       "geo": "ball",
+       "at": [
+        0.13,
+        0.93,
+        -0.42
+       ],
+       "size": [
+        0.03,
+        0.03,
+        0.03
+       ],
+       "mat": "DarkFur"
+      },
+      "ft0": {
+       "geo": "ball",
+       "at": [
+        -0.17,
+        0.17,
+        -0.18
+       ],
+       "size": [
+        0.09,
+        0.17,
+        0.12
+       ],
+       "mat": "DarkFur",
+       "limb": [
+        0.34,
+        -0.18,
+        0,
+        0.6
+       ]
+      },
+      "ft1": {
+       "geo": "ball",
+       "at": [
+        0.17,
+        0.17,
+        -0.18
+       ],
+       "size": [
+        0.09,
+        0.17,
+        0.12
+       ],
+       "mat": "DarkFur",
+       "limb": [
+        0.34,
+        -0.18,
+        0.5,
+        0.6
+       ]
+      },
+      "ft2": {
+       "geo": "ball",
+       "at": [
+        -0.17,
+        0.17,
+        0.18
+       ],
+       "size": [
+        0.09,
+        0.17,
+        0.12
+       ],
+       "mat": "DarkFur",
+       "limb": [
+        0.34,
+        0.18,
+        0.5,
+        0.6
+       ]
+      },
+      "ft3": {
+       "geo": "ball",
+       "at": [
+        0.17,
+        0.17,
+        0.18
+       ],
+       "size": [
+        0.09,
+        0.17,
+        0.12
+       ],
+       "mat": "DarkFur",
+       "limb": [
+        0.34,
+        0.18,
+        0,
+        0.6
+       ]
+      }
+     }
+    }
+   }
+  },
+  "FrogShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "body": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.2,
+        0
+       ],
+       "size": [
+        0.27,
+        0.18,
+        0.3
+       ],
+       "mat": "FrogSkin"
+      },
+      "belly": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.15,
+        -0.12
+       ],
+       "size": [
+        0.2,
+        0.12,
+        0.2
+       ],
+       "mat": "CreamFur"
+      },
+      "bl": {
+       "geo": "ball",
+       "at": [
+        -0.13,
+        0.38,
+        -0.13
+       ],
+       "size": [
+        0.085,
+        0.085,
+        0.085
+       ],
+       "mat": "FrogSkin"
+      },
+      "br": {
+       "geo": "ball",
+       "at": [
+        0.13,
+        0.38,
+        -0.13
+       ],
+       "size": [
+        0.085,
+        0.085,
+        0.085
+       ],
+       "mat": "FrogSkin"
+      },
+      "hl": {
+       "geo": "ball",
+       "at": [
+        -0.27,
+        0.12,
+        0.12
+       ],
+       "size": [
+        0.11,
+        0.1,
+        0.2
+       ],
+       "mat": "FrogSkin"
+      },
+      "hr": {
+       "geo": "ball",
+       "at": [
+        0.27,
+        0.12,
+        0.12
+       ],
+       "size": [
+        0.11,
+        0.1,
+        0.2
+       ],
+       "mat": "FrogSkin"
+      },
+      "eyel": {
+       "geo": "ball",
+       "at": [
+        -0.14,
+        0.4,
+        -0.2
+       ],
+       "size": [
+        0.045,
+        0.045,
+        0.045
+       ],
+       "mat": "DarkFur"
+      },
+      "eyer": {
+       "geo": "ball",
+       "at": [
+        0.14,
+        0.4,
+        -0.2
+       ],
+       "size": [
+        0.045,
+        0.045,
+        0.045
+       ],
+       "mat": "DarkFur"
+      }
+     }
+    }
+   }
+  },
+  "PandaShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "body": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.4,
+        0.05
+       ],
+       "size": [
+        0.27,
+        0.32,
+        0.3
+       ],
+       "mat": "RustFur"
+      },
+      "belly": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.33,
+        -0.1
+       ],
+       "size": [
+        0.2,
+        0.24,
+        0.2
+       ],
+       "mat": "BlackFur"
+      },
+      "head": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.82,
+        -0.12
+       ],
+       "size": [
+        0.25,
+        0.21,
+        0.22
+       ],
+       "mat": "RustFur"
+      },
+      "face": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.77,
+        -0.26
+       ],
+       "size": [
+        0.17,
+        0.12,
+        0.11
+       ],
+       "mat": "CreamFur"
+      },
+      "nose": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.8,
+        -0.37
+       ],
+       "size": [
+        0.04,
+        0.03,
+        0.02
+       ],
+       "mat": "BlackFur"
+      },
+      "el": {
+       "geo": "cone",
+       "at": [
+        -0.18,
+        1.03,
+        -0.1
+       ],
+       "size": [
+        0.08,
+        0.16,
+        0.05
+       ],
+       "mat": "CreamFur"
+      },
+      "er": {
+       "geo": "cone",
+       "at": [
+        0.18,
+        1.03,
+        -0.1
+       ],
+       "size": [
+        0.08,
+        0.16,
+        0.05
+       ],
+       "mat": "CreamFur"
+      },
+      "t1": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.2,
+        0.42
+       ],
+       "size": [
+        0.13,
+        0.13,
+        0.17
+       ],
+       "mat": "RustFur"
+      },
+      "t2": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.24,
+        0.62
+       ],
+       "size": [
+        0.12,
+        0.12,
+        0.13
+       ],
+       "mat": "TanFur"
+      },
+      "t3": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.32,
+        0.78
+       ],
+       "size": [
+        0.11,
+        0.11,
+        0.12
+       ],
+       "mat": "RustFur"
+      },
+      "cam": {
+       "geo": "box",
+       "at": [
+        0,
+        0.52,
+        -0.36
+       ],
+       "size": [
+        0.26,
+        0.17,
+        0.13
+       ],
+       "mat": "BlackFur"
+      },
+      "lens": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.52,
+        -0.47
+       ],
+       "size": [
+        0.07,
+        0.12,
+        0.07
+       ],
+       "mat": "DarkFur",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      },
+      "glass": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.52,
+        -0.53
+       ],
+       "size": [
+        0.05,
+        0.05,
+        0.015
+       ],
+       "mat": "Ice"
+      },
+      "eyel": {
+       "geo": "ball",
+       "at": [
+        -0.1,
+        0.88,
+        -0.33
+       ],
+       "size": [
+        0.03,
+        0.03,
+        0.03
+       ],
+       "mat": "DarkFur"
+      },
+      "eyer": {
+       "geo": "ball",
+       "at": [
+        0.1,
+        0.88,
+        -0.33
+       ],
+       "size": [
+        0.03,
+        0.03,
+        0.03
+       ],
+       "mat": "DarkFur"
+      },
+      "ft0": {
+       "geo": "ball",
+       "at": [
+        -0.13,
+        0.17,
+        -0.13
+       ],
+       "size": [
+        0.085,
+        0.17,
+        0.1
+       ],
+       "mat": "BlackFur",
+       "limb": [
+        0.34,
+        -0.13,
+        0,
+        0.6
+       ]
+      },
+      "ft1": {
+       "geo": "ball",
+       "at": [
+        0.13,
+        0.17,
+        -0.13
+       ],
+       "size": [
+        0.085,
+        0.17,
+        0.1
+       ],
+       "mat": "BlackFur",
+       "limb": [
+        0.34,
+        -0.13,
+        0.5,
+        0.6
+       ]
+      },
+      "ft2": {
+       "geo": "ball",
+       "at": [
+        -0.13,
+        0.17,
+        0.13
+       ],
+       "size": [
+        0.085,
+        0.17,
+        0.1
+       ],
+       "mat": "BlackFur",
+       "limb": [
+        0.34,
+        0.13,
+        0.5,
+        0.6
+       ]
+      },
+      "ft3": {
+       "geo": "ball",
+       "at": [
+        0.13,
+        0.17,
+        0.13
+       ],
+       "size": [
+        0.085,
+        0.17,
+        0.1
+       ],
+       "mat": "BlackFur",
+       "limb": [
+        0.34,
+        0.13,
+        0,
+        0.6
+       ]
+      }
+     }
+    }
+   }
+  },
+  "BearShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "body": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.62,
+        0.1
+       ],
+       "size": [
+        0.95,
+        0.62,
+        1.25
+       ],
+       "mat": "BrownFur"
+      },
+      "head": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.42,
+        -1.2
+       ],
+       "size": [
+        0.45,
+        0.38,
+        0.45
+       ],
+       "mat": "BrownFur"
+      },
+      "snout": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.3,
+        -1.6
+       ],
+       "size": [
+        0.2,
+        0.15,
+        0.18
+       ],
+       "mat": "TanFur"
+      },
+      "nose": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.35,
+        -1.76
+       ],
+       "size": [
+        0.08,
+        0.06,
+        0.04
+       ],
+       "mat": "DarkFur"
+      },
+      "el": {
+       "geo": "ball",
+       "at": [
+        -0.3,
+        0.78,
+        -1.1
+       ],
+       "size": [
+        0.13,
+        0.13,
+        0.07
+       ],
+       "mat": "BrownFur"
+      },
+      "er": {
+       "geo": "ball",
+       "at": [
+        0.3,
+        0.78,
+        -1.1
+       ],
+       "size": [
+        0.13,
+        0.13,
+        0.07
+       ],
+       "mat": "BrownFur"
+      },
+      "pl": {
+       "geo": "ball",
+       "at": [
+        -0.55,
+        0.18,
+        -1.05
+       ],
+       "size": [
+        0.22,
+        0.17,
+        0.4
+       ],
+       "mat": "BrownFur"
+      },
+      "pr": {
+       "geo": "ball",
+       "at": [
+        0.55,
+        0.18,
+        -1.05
+       ],
+       "size": [
+        0.22,
+        0.17,
+        0.4
+       ],
+       "mat": "BrownFur"
+      }
+     }
+    }
+   }
+  },
+  "MouseShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "body": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.09,
+        0
+       ],
+       "size": [
+        0.075,
+        0.075,
+        0.12
+       ],
+       "mat": "GreyFur"
+      },
+      "head": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.12,
+        -0.11
+       ],
+       "size": [
+        0.055,
+        0.055,
+        0.065
+       ],
+       "mat": "GreyFur"
+      },
+      "el": {
+       "geo": "ball",
+       "at": [
+        -0.05,
+        0.18,
+        -0.09
+       ],
+       "size": [
+        0.035,
+        0.035,
+        0.012
+       ],
+       "mat": "CreamFur"
+      },
+      "er": {
+       "geo": "ball",
+       "at": [
+        0.05,
+        0.18,
+        -0.09
+       ],
+       "size": [
+        0.035,
+        0.035,
+        0.012
+       ],
+       "mat": "CreamFur"
+      },
+      "tail": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.06,
+        0.2
+       ],
+       "size": [
+        0.01,
+        0.2,
+        0.01
+       ],
+       "mat": "TanFur",
+       "turn": [
+        1.4,
+        0,
+        0
+       ]
+      },
+      "ft0": {
+       "geo": "ball",
+       "at": [
+        -0.045,
+        0.045,
+        -0.06
+       ],
+       "size": [
+        0.018,
+        0.045,
+        0.025
+       ],
+       "mat": "TanFur",
+       "limb": [
+        0.09,
+        -0.06,
+        0,
+        0.8
+       ]
+      },
+      "ft1": {
+       "geo": "ball",
+       "at": [
+        0.045,
+        0.045,
+        -0.06
+       ],
+       "size": [
+        0.018,
+        0.045,
+        0.025
+       ],
+       "mat": "TanFur",
+       "limb": [
+        0.09,
+        -0.06,
+        0.5,
+        0.8
+       ]
+      },
+      "ft2": {
+       "geo": "ball",
+       "at": [
+        -0.045,
+        0.045,
+        0.06
+       ],
+       "size": [
+        0.018,
+        0.045,
+        0.025
+       ],
+       "mat": "TanFur",
+       "limb": [
+        0.09,
+        0.06,
+        0.5,
+        0.8
+       ]
+      },
+      "ft3": {
+       "geo": "ball",
+       "at": [
+        0.045,
+        0.045,
+        0.06
+       ],
+       "size": [
+        0.018,
+        0.045,
+        0.025
+       ],
+       "mat": "TanFur",
+       "limb": [
+        0.09,
+        0.06,
+        0,
+        0.8
+       ]
+      }
+     }
+    }
+   }
+  },
+  "FireflyShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "light": {
+       "geo": "ball",
+       "at": [
+        0,
+        0,
+        0.06
+       ],
+       "size": [
+        0.1,
+        0.1,
+        0.12
+       ],
+       "mat": "FireflyGlow"
+      },
+      "head": {
+       "geo": "ball",
+       "at": [
+        0,
+        0,
+        -0.08
+       ],
+       "size": [
+        0.06,
+        0.06,
+        0.06
+       ],
+       "mat": "DarkFur"
+      },
+      "wl": {
+       "geo": "cone",
+       "at": [
+        -0.14,
+        0.05,
+        0
+       ],
+       "size": [
+        0.07,
+        0.26,
+        0.01
+       ],
+       "mat": "CreamFur",
+       "turn": [
+        1.57,
+        0,
+        1.57
+       ],
+       "wing": -1
+      },
+      "wr": {
+       "geo": "cone",
+       "at": [
+        0.14,
+        0.05,
+        0
+       ],
+       "size": [
+        0.07,
+        0.26,
+        0.01
+       ],
+       "mat": "CreamFur",
+       "turn": [
+        1.57,
+        0,
+        -1.57
+       ],
+       "wing": 1
+      }
+     }
+    }
+   }
+  },
+  "FireflyGlow": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#e8ff7a",
+     "mix": "#fbffd0",
+     "glow": 2.2
+    }
+   }
+  },
+  "Beaver": {
+   "is": "Mammal",
+   "set": {
+    "Look": {
+     "size": 1.15
+    }
+   },
+   "links": {
+    "looks_like": [
+     "BeaverShape"
+    ],
+    "visits": {
+     "Tree": {
+      "does": "dig",
+      "secs": 6
+     },
+     "Boulder": {
+      "does": "rest",
+      "secs": 5
+     }
+    }
+   }
+  },
+  "Frog": {
+   "is": "Animal",
+   "set": {
+    "Look": {
+     "size": 1.4
+    },
+    "Move": {
+     "walk": 1,
+     "run": 3,
+     "hop": 0.4
+    }
+   },
+   "links": {
+    "looks_like": [
+     "FrogShape"
+    ],
+    "visits": {
+     "Flower": {
+      "does": "look",
+      "secs": 4
+     },
+     "Boulder": {
+      "does": "rest",
+      "secs": 7
+     }
+    }
+   }
+  },
+  "RedPanda": {
+   "is": "Mammal",
+   "links": {
+    "looks_like": [
+     "PandaShape"
+    ],
+    "visits": {
+     "Tree": {
+      "does": "look",
+      "secs": 6
+     },
+     "Flower": {
+      "does": "sniff",
+      "secs": 3
+     }
+    }
+   }
+  },
+  "Bear": {
+   "is": "Mammal",
+   "set": {
+    "Move": {
+     "walk": 0,
+     "run": 0
+    },
+    "Wander": {
+     "radius": 0,
+     "rest": 1
+    }
+   },
+   "links": {
+    "looks_like": [
+     "BearShape"
+    ]
+   }
+  },
+  "Mouse": {
+   "is": [
+    "Mammal",
+    "Skittish"
+   ],
+   "about": "Quick. A pounce is quicker.",
+   "set": {
+    "Move": {
+     "walk": 1.3,
+     "run": 4.2
+    },
+    "Wander": {
+     "radius": 5
+    },
+    "Look": {
+     "size": 2.1
+    },
+    "Prey": {
+     "item": "Snack"
+    },
+    "Fur": {
+     "length": 0
+    }
+   },
+   "links": {
+    "looks_like": [
+     "MouseShape"
+    ],
+    "fears": {
+     "Canine": {
+      "distance": 4
+     }
+    },
+    "visits": {
+     "Mushroom": {
+      "does": "sniff",
+      "secs": 3
+     },
+     "Bush": {
+      "does": "hide",
+      "secs": 4
+     }
+    }
+   }
+  },
+  "Firefly": {
+   "is": [
+    "Animal",
+    "Flying",
+    "Glowing"
+   ],
+   "about": "Trusts whoever walks slowly.",
+   "set": {
+    "Move": {
+     "walk": 1.1,
+     "run": 5,
+     "turn": 6
+    },
+    "Fly": {
+     "height": 1.3,
+     "bob": 0.3
+    },
+    "Wander": {
+     "radius": 5,
+     "rest": 0.1
+    },
+    "Look": {
+     "glow": 1.5,
+     "halo": "#dcff6a",
+     "vary": 0
+    }
+   },
+   "links": {
+    "looks_like": [
+     "FireflyShape"
+    ],
+    "visits": {
+     "Flower": {
+      "does": "look",
+      "secs": 3
+     }
+    }
+   }
+  },
+  "RaceHare": {
+   "is": "Rabbit",
+   "about": "Has never lost. Says so often.",
+   "set": {
+    "Look": {
+     "size": 1.7
+    },
+    "Move": {
+     "turn": 12
+    }
+   },
+   "links": {
+    "fears": {
+     "Canine": null
+    }
+   }
+  },
+  "WatchOwl": {
+   "is": "Owl",
+   "about": "Sits on a post and turns its head.",
+   "set": {
+    "Fly": {
+     "height": 2.2,
+     "bob": 0
+    },
+    "Move": {
+     "walk": 0,
+     "run": 0
+    },
+    "Wander": {
+     "radius": 0,
+     "rest": 1
+    },
+    "Watches": {},
+    "Look": {
+     "size": 1.7,
+     "vary": 0
+    }
+   }
+  }
+ }
+}

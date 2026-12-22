@@ -1,0 +1,3224 @@
+{
+ "id": "craft",
+ "version": "1.0.0",
+ "title": "Making things",
+ "about": "Recipes are links: a recipe points to what goes in and to what comes out.",
+ "needs": [
+  "core",
+  "nature",
+  "basin",
+  "blocks"
+ ],
+ "components": {
+  "Recipe": {
+   "about": "Where it is made",
+   "fields": {
+    "where": {
+     "type": "choice",
+     "of": [
+      "hands",
+      "fire",
+      "bench"
+     ],
+     "default": "fire"
+    },
+    "order": {
+     "type": "number",
+     "default": 0
+    }
+   }
+  },
+  "Useful": {
+   "about": "Does something when a fox uses it",
+   "fields": {
+    "does": {
+     "type": "choice",
+     "of": [
+      "cloak",
+      "torch",
+      "climb",
+      "light",
+      "glide",
+      "sleep"
+     ],
+     "default": "light"
+    },
+    "secs": {
+     "type": "number",
+     "default": 0
+    },
+    "line": {
+     "type": "text",
+     "default": ""
+    }
+   }
+  },
+  "Words": {
+   "about": "A sentence about an item",
+   "fields": {
+    "line": {
+     "type": "text",
+     "default": ""
+    }
+   }
+  }
+ },
+ "relations": {
+  "made_with": {
+   "from": "Recipe",
+   "to": "PackItem",
+   "say": "is made with",
+   "fields": {
+    "count": {
+     "type": "number",
+     "default": 1,
+     "min": 1,
+     "max": 20
+    }
+   }
+  },
+  "makes": {
+   "from": "Recipe",
+   "to": "PackItem",
+   "max": 1,
+   "say": "makes",
+   "fields": {
+    "count": {
+     "type": "number",
+     "default": 1,
+     "min": 1,
+     "max": 20
+    }
+   }
+  }
+ },
+ "types": {
+  "Recipe": {
+   "is": "Thing",
+   "abstract": true,
+   "about": "How to make something. It points to what goes in and what comes out.",
+   "needs": [
+    "Recipe"
+   ]
+  },
+  "BerryBlue": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#4a4aa8",
+     "mix": "#7a6fd8"
+    }
+   }
+  },
+  "Crust": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#b9742e",
+     "mix": "#e9b55f"
+    }
+   }
+  },
+  "HoneyGold": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#e58f12",
+     "mix": "#ffc94a",
+     "glow": 0.12
+    }
+   }
+  },
+  "Dough": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#e6c48a",
+     "mix": "#f6e2b6"
+    }
+   }
+  },
+  "Twine": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#b98f4e",
+     "mix": "#e0bd7c"
+    }
+   }
+  },
+  "Broth": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#b5602a",
+     "mix": "#dc8c42"
+    }
+   }
+  },
+  "Workbench": {
+   "is": "Structure",
+   "about": "A flat stone, two logs, and room to work.",
+   "set": {
+    "Look": {
+     "size": 1
+    },
+    "Solid": {
+     "radius": 0.8,
+     "height": 0.9
+    }
+   },
+   "links": {
+    "looks_like": [
+     "WorkbenchShape"
+    ]
+   }
+  },
+  "WorkbenchShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "l": {
+       "geo": "tube",
+       "at": [
+        -0.62,
+        0.3,
+        0
+       ],
+       "size": [
+        0.24,
+        0.6,
+        0.24
+       ],
+       "mat": "Log",
+       "jag": 0.06
+      },
+      "r": {
+       "geo": "tube",
+       "at": [
+        0.62,
+        0.3,
+        0
+       ],
+       "size": [
+        0.24,
+        0.6,
+        0.24
+       ],
+       "mat": "Log",
+       "jag": 0.06
+      },
+      "top": {
+       "geo": "box",
+       "at": [
+        0,
+        0.68,
+        0
+       ],
+       "size": [
+        1.9,
+        0.16,
+        0.95
+       ],
+       "mat": "Wood",
+       "jag": 0.02
+      },
+      "stone": {
+       "geo": "ball",
+       "at": [
+        -0.5,
+        0.82,
+        0.1
+       ],
+       "size": [
+        0.17,
+        0.1,
+        0.14
+       ],
+       "mat": "Stone",
+       "jag": 0.15
+      },
+      "coil": {
+       "geo": "ring",
+       "at": [
+        0.42,
+        0.79,
+        0.1
+       ],
+       "size": [
+        0.16,
+        0.16,
+        0.5
+       ],
+       "mat": "Twine",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      },
+      "leaf": {
+       "geo": "ball",
+       "at": [
+        0.05,
+        0.78,
+        -0.2
+       ],
+       "size": [
+        0.2,
+        0.03,
+        0.12
+       ],
+       "mat": "GoldLeaf"
+      },
+      "peg": {
+       "geo": "tube",
+       "at": [
+        0.75,
+        0.9,
+        -0.3
+       ],
+       "size": [
+        0.04,
+        0.3,
+        0.04
+       ],
+       "mat": "Bark"
+      }
+     }
+    }
+   }
+  },
+  "BerriesShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "a": {
+       "geo": "ball",
+       "at": [
+        -0.16,
+        0.2,
+        0.05
+       ],
+       "size": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "mat": "BerryBlue"
+      },
+      "b": {
+       "geo": "ball",
+       "at": [
+        0.2,
+        0.2,
+        0.08
+       ],
+       "size": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "mat": "BerryBlue"
+      },
+      "c": {
+       "geo": "ball",
+       "at": [
+        0.02,
+        0.22,
+        -0.2
+       ],
+       "size": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "mat": "BerryBlue"
+      },
+      "d": {
+       "geo": "ball",
+       "at": [
+        0.03,
+        0.48,
+        -0.02
+       ],
+       "size": [
+        0.19,
+        0.19,
+        0.19
+       ],
+       "mat": "BerryBlue"
+      },
+      "l": {
+       "geo": "ball",
+       "at": [
+        0.24,
+        0.62,
+        -0.04
+       ],
+       "size": [
+        0.2,
+        0.03,
+        0.1
+       ],
+       "mat": "Leaf",
+       "turn": [
+        0,
+        0.3,
+        0.4
+       ]
+      },
+      "m": {
+       "geo": "ball",
+       "at": [
+        -0.18,
+        0.64,
+        -0.04
+       ],
+       "size": [
+        0.18,
+        0.03,
+        0.09
+       ],
+       "mat": "Leaf",
+       "turn": [
+        0,
+        -0.4,
+        -0.3
+       ]
+      }
+     }
+    }
+   }
+  },
+  "RedCapShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "s": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.25,
+        0
+       ],
+       "size": [
+        0.14,
+        0.5,
+        0.14
+       ],
+       "mat": "Down",
+       "top": 0.8
+      },
+      "c": {
+       "geo": "dome",
+       "at": [
+        0,
+        0.42,
+        0
+       ],
+       "size": [
+        0.46,
+        0.38,
+        0.46
+       ],
+       "mat": "RedPetal"
+      },
+      "a": {
+       "geo": "ball",
+       "at": [
+        0.16,
+        0.72,
+        0.2
+       ],
+       "size": [
+        0.07,
+        0.04,
+        0.07
+       ],
+       "mat": "Down"
+      },
+      "b": {
+       "geo": "ball",
+       "at": [
+        -0.2,
+        0.7,
+        0.12
+       ],
+       "size": [
+        0.06,
+        0.04,
+        0.06
+       ],
+       "mat": "Down"
+      },
+      "d": {
+       "geo": "ball",
+       "at": [
+        0.03,
+        0.79,
+        -0.05
+       ],
+       "size": [
+        0.07,
+        0.04,
+        0.07
+       ],
+       "mat": "Down"
+      },
+      "e": {
+       "geo": "ball",
+       "at": [
+        -0.06,
+        0.6,
+        0.36
+       ],
+       "size": [
+        0.05,
+        0.05,
+        0.04
+       ],
+       "mat": "Down"
+      }
+     }
+    }
+   }
+  },
+  "SnackShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "b": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.24,
+        0
+       ],
+       "size": [
+        0.24,
+        0.22,
+        0.34
+       ],
+       "mat": "GreyFur"
+      },
+      "h": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.28,
+        0.36
+       ],
+       "size": [
+        0.16,
+        0.15,
+        0.18
+       ],
+       "mat": "GreyFur"
+      },
+      "e": {
+       "geo": "ball",
+       "at": [
+        0.13,
+        0.43,
+        0.32
+       ],
+       "size": [
+        0.1,
+        0.1,
+        0.03
+       ],
+       "mat": "CreamFur"
+      },
+      "f": {
+       "geo": "ball",
+       "at": [
+        -0.13,
+        0.43,
+        0.32
+       ],
+       "size": [
+        0.1,
+        0.1,
+        0.03
+       ],
+       "mat": "CreamFur"
+      },
+      "n": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.27,
+        0.54
+       ],
+       "size": [
+        0.035,
+        0.035,
+        0.035
+       ],
+       "mat": "BlackFur"
+      },
+      "t": {
+       "geo": "tube",
+       "at": [
+        0.05,
+        0.14,
+        -0.5
+       ],
+       "size": [
+        0.025,
+        0.5,
+        0.025
+       ],
+       "mat": "TanFur",
+       "turn": [
+        1.4,
+        0,
+        0.3
+       ]
+      },
+      "x": {
+       "geo": "ball",
+       "at": [
+        0.08,
+        0.34,
+        0.48
+       ],
+       "size": [
+        0.028,
+        0.028,
+        0.028
+       ],
+       "mat": "BlackFur"
+      },
+      "y": {
+       "geo": "ball",
+       "at": [
+        -0.08,
+        0.34,
+        0.48
+       ],
+       "size": [
+        0.028,
+        0.028,
+        0.028
+       ],
+       "mat": "BlackFur"
+      }
+     }
+    }
+   }
+  },
+  "AcornShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "n": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.3,
+        0
+       ],
+       "size": [
+        0.24,
+        0.32,
+        0.24
+       ],
+       "mat": "Crust"
+      },
+      "t": {
+       "geo": "cone",
+       "at": [
+        0,
+        -0.04,
+        0
+       ],
+       "size": [
+        0.08,
+        0.12,
+        0.08
+       ],
+       "mat": "Crust",
+       "turn": [
+        3.14,
+        0,
+        0
+       ]
+      },
+      "c": {
+       "geo": "dome",
+       "at": [
+        0,
+        0.42,
+        0
+       ],
+       "size": [
+        0.29,
+        0.22,
+        0.29
+       ],
+       "mat": "Bark"
+      },
+      "s": {
+       "geo": "tube",
+       "at": [
+        0.02,
+        0.7,
+        0
+       ],
+       "size": [
+        0.035,
+        0.16,
+        0.035
+       ],
+       "mat": "Bark",
+       "turn": [
+        0,
+        0,
+        0.2
+       ]
+      }
+     }
+    }
+   }
+  },
+  "HoneyJarShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "j": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.3,
+        0
+       ],
+       "size": [
+        0.32,
+        0.52,
+        0.32
+       ],
+       "mat": "HoneyGold",
+       "seg": 10,
+       "top": 0.92
+      },
+      "r": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.6,
+        0
+       ],
+       "size": [
+        0.3,
+        0.06,
+        0.3
+       ],
+       "mat": "Dough",
+       "seg": 10
+      },
+      "l": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.68,
+        0
+       ],
+       "size": [
+        0.34,
+        0.12,
+        0.34
+       ],
+       "mat": "Cloth",
+       "seg": 10,
+       "top": 0.86
+      },
+      "p": {
+       "geo": "box",
+       "at": [
+        0,
+        0.3,
+        0.31
+       ],
+       "size": [
+        0.3,
+        0.2,
+        0.03
+       ],
+       "mat": "Cream"
+      }
+     }
+    }
+   }
+  },
+  "PlumeItemShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "q": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.42,
+        0
+       ],
+       "size": [
+        0.02,
+        0.9,
+        0.02
+       ],
+       "mat": "Cream",
+       "turn": [
+        0,
+        0,
+        -0.5
+       ]
+      },
+      "a": {
+       "geo": "ball",
+       "at": [
+        0.12,
+        0.55,
+        0
+       ],
+       "size": [
+        0.13,
+        0.42,
+        0.025
+       ],
+       "mat": "BarkFeather",
+       "turn": [
+        0,
+        0,
+        -0.5
+       ]
+      },
+      "b": {
+       "geo": "ball",
+       "at": [
+        0.26,
+        0.78,
+        0.01
+       ],
+       "size": [
+        0.08,
+        0.2,
+        0.025
+       ],
+       "mat": "Down",
+       "turn": [
+        0,
+        0,
+        -0.5
+       ]
+      }
+     }
+    }
+   }
+  },
+  "TruffleItemShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "a": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.26,
+        0
+       ],
+       "size": [
+        0.32,
+        0.28,
+        0.3
+       ],
+       "mat": "InkFeather",
+       "jag": 0.12
+      },
+      "b": {
+       "geo": "ball",
+       "at": [
+        0.24,
+        0.2,
+        0.12
+       ],
+       "size": [
+        0.18,
+        0.17,
+        0.17
+       ],
+       "mat": "InkFeather",
+       "jag": 0.12
+      },
+      "s": {
+       "geo": "ball",
+       "at": [
+        -0.08,
+        0.44,
+        0.2
+       ],
+       "size": [
+        0.05,
+        0.05,
+        0.04
+       ],
+       "mat": "Moonlight"
+      },
+      "t": {
+       "geo": "ball",
+       "at": [
+        0.12,
+        0.36,
+        0.26
+       ],
+       "size": [
+        0.035,
+        0.035,
+        0.03
+       ],
+       "mat": "Moonlight"
+      },
+      "u": {
+       "geo": "ball",
+       "at": [
+        -0.22,
+        0.26,
+        0.2
+       ],
+       "size": [
+        0.035,
+        0.035,
+        0.03
+       ],
+       "mat": "Moonlight"
+      }
+     }
+    }
+   }
+  },
+  "LeavesShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "a": {
+       "geo": "ball",
+       "at": [
+        -0.12,
+        0.2,
+        0
+       ],
+       "size": [
+        0.34,
+        0.04,
+        0.18
+       ],
+       "mat": "GoldLeaf",
+       "turn": [
+        0.3,
+        0.4,
+        0.5
+       ]
+      },
+      "b": {
+       "geo": "ball",
+       "at": [
+        0.16,
+        0.26,
+        0.05
+       ],
+       "size": [
+        0.34,
+        0.04,
+        0.18
+       ],
+       "mat": "RustLeaf",
+       "turn": [
+        0.2,
+        -0.6,
+        -0.4
+       ]
+      },
+      "c": {
+       "geo": "ball",
+       "at": [
+        0.02,
+        0.42,
+        -0.05
+       ],
+       "size": [
+        0.3,
+        0.04,
+        0.16
+       ],
+       "mat": "Leaf",
+       "turn": [
+        0.4,
+        1.2,
+        0.2
+       ]
+      },
+      "d": {
+       "geo": "ring",
+       "at": [
+        0,
+        0.24,
+        0
+       ],
+       "size": [
+        0.13,
+        0.13,
+        0.6
+       ],
+       "mat": "Twine",
+       "turn": [
+        1.2,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "TimberShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "a": {
+       "geo": "tube",
+       "at": [
+        -0.2,
+        0.18,
+        0
+       ],
+       "size": [
+        0.17,
+        1,
+        0.17
+       ],
+       "mat": "Bark",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      },
+      "b": {
+       "geo": "tube",
+       "at": [
+        0.2,
+        0.18,
+        0
+       ],
+       "size": [
+        0.17,
+        1,
+        0.17
+       ],
+       "mat": "Bark",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      },
+      "c": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.48,
+        0
+       ],
+       "size": [
+        0.17,
+        1,
+        0.17
+       ],
+       "mat": "Bark",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      },
+      "x": {
+       "geo": "tube",
+       "at": [
+        -0.2,
+        0.18,
+        0.5
+       ],
+       "size": [
+        0.14,
+        0.03,
+        0.14
+       ],
+       "mat": "Dough",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      },
+      "y": {
+       "geo": "tube",
+       "at": [
+        0.2,
+        0.18,
+        0.5
+       ],
+       "size": [
+        0.14,
+        0.03,
+        0.14
+       ],
+       "mat": "Dough",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      },
+      "z": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.48,
+        0.5
+       ],
+       "size": [
+        0.14,
+        0.03,
+        0.14
+       ],
+       "mat": "Dough",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "CobbleShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "a": {
+       "geo": "ball",
+       "at": [
+        -0.16,
+        0.2,
+        0
+       ],
+       "size": [
+        0.28,
+        0.22,
+        0.26
+       ],
+       "mat": "Stone",
+       "jag": 0.18
+      },
+      "b": {
+       "geo": "ball",
+       "at": [
+        0.24,
+        0.17,
+        0.1
+       ],
+       "size": [
+        0.22,
+        0.18,
+        0.2
+       ],
+       "mat": "Stone",
+       "jag": 0.18
+      },
+      "c": {
+       "geo": "ball",
+       "at": [
+        0.04,
+        0.44,
+        -0.04
+       ],
+       "size": [
+        0.2,
+        0.15,
+        0.18
+       ],
+       "mat": "OldStone",
+       "jag": 0.18
+      }
+     }
+    }
+   }
+  },
+  "PieItemShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "d": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.14,
+        0
+       ],
+       "size": [
+        0.38,
+        0.2,
+        0.38
+       ],
+       "mat": "Clay",
+       "seg": 14,
+       "top": 1.18
+      },
+      "f": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.26,
+        0
+       ],
+       "size": [
+        0.4,
+        0.06,
+        0.4
+       ],
+       "mat": "BerryBlue",
+       "seg": 14
+      },
+      "r": {
+       "geo": "ring",
+       "at": [
+        0,
+        0.29,
+        0
+       ],
+       "size": [
+        0.4,
+        0.4,
+        0.9
+       ],
+       "mat": "Crust",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      },
+      "a": {
+       "geo": "box",
+       "at": [
+        0,
+        0.31,
+        0.0
+       ],
+       "size": [
+        0.78,
+        0.035,
+        0.09
+       ],
+       "mat": "Crust"
+      },
+      "b": {
+       "geo": "box",
+       "at": [
+        0,
+        0.31,
+        0.22
+       ],
+       "size": [
+        0.62,
+        0.035,
+        0.09
+       ],
+       "mat": "Crust"
+      },
+      "c": {
+       "geo": "box",
+       "at": [
+        0,
+        0.31,
+        -0.22
+       ],
+       "size": [
+        0.62,
+        0.035,
+        0.09
+       ],
+       "mat": "Crust"
+      },
+      "e": {
+       "geo": "box",
+       "at": [
+        0,
+        0.33,
+        0
+       ],
+       "size": [
+        0.09,
+        0.035,
+        0.78
+       ],
+       "mat": "Crust"
+      },
+      "h": {
+       "geo": "box",
+       "at": [
+        0.22,
+        0.33,
+        0
+       ],
+       "size": [
+        0.09,
+        0.035,
+        0.62
+       ],
+       "mat": "Crust"
+      },
+      "i": {
+       "geo": "box",
+       "at": [
+        -0.22,
+        0.33,
+        0
+       ],
+       "size": [
+        0.09,
+        0.035,
+        0.62
+       ],
+       "mat": "Crust"
+      }
+     }
+    }
+   }
+  },
+  "RoastShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "s": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.42,
+        0
+       ],
+       "size": [
+        0.028,
+        1,
+        0.028
+       ],
+       "mat": "Bark",
+       "turn": [
+        0,
+        0,
+        -0.7
+       ]
+      },
+      "a": {
+       "geo": "dome",
+       "at": [
+        -0.12,
+        0.32,
+        0
+       ],
+       "size": [
+        0.22,
+        0.2,
+        0.22
+       ],
+       "mat": "Crust",
+       "turn": [
+        0,
+        0,
+        0.6
+       ]
+      },
+      "b": {
+       "geo": "dome",
+       "at": [
+        0.14,
+        0.54,
+        0
+       ],
+       "size": [
+        0.24,
+        0.22,
+        0.24
+       ],
+       "mat": "RustLeaf",
+       "turn": [
+        0,
+        0,
+        0.6
+       ]
+      },
+      "c": {
+       "geo": "ball",
+       "at": [
+        -0.05,
+        0.26,
+        0.0
+       ],
+       "size": [
+        0.09,
+        0.08,
+        0.09
+       ],
+       "mat": "Dough"
+      },
+      "d": {
+       "geo": "ball",
+       "at": [
+        0.22,
+        0.47,
+        0.0
+       ],
+       "size": [
+        0.09,
+        0.08,
+        0.09
+       ],
+       "mat": "Dough"
+      }
+     }
+    }
+   }
+  },
+  "BreadShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "l": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.24,
+        0
+       ],
+       "size": [
+        0.5,
+        0.24,
+        0.28
+       ],
+       "mat": "Crust"
+      },
+      "a": {
+       "geo": "ball",
+       "at": [
+        -0.22,
+        0.42,
+        0.02
+       ],
+       "size": [
+        0.05,
+        0.05,
+        0.18
+       ],
+       "mat": "Dough",
+       "turn": [
+        0,
+        0.4,
+        0
+       ]
+      },
+      "b": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.46,
+        0.02
+       ],
+       "size": [
+        0.05,
+        0.05,
+        0.2
+       ],
+       "mat": "Dough",
+       "turn": [
+        0,
+        0.4,
+        0
+       ]
+      },
+      "c": {
+       "geo": "ball",
+       "at": [
+        0.22,
+        0.42,
+        0.02
+       ],
+       "size": [
+        0.05,
+        0.05,
+        0.18
+       ],
+       "mat": "Dough",
+       "turn": [
+        0,
+        0.4,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "StewShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "b": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.2,
+        0
+       ],
+       "size": [
+        0.28,
+        0.36,
+        0.28
+       ],
+       "mat": "Wood",
+       "seg": 12,
+       "top": 1.45
+      },
+      "s": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.36,
+        0
+       ],
+       "size": [
+        0.37,
+        0.04,
+        0.37
+       ],
+       "mat": "Broth",
+       "seg": 12
+      },
+      "a": {
+       "geo": "ball",
+       "at": [
+        0.12,
+        0.4,
+        0.1
+       ],
+       "size": [
+        0.09,
+        0.06,
+        0.09
+       ],
+       "mat": "RedPetal"
+      },
+      "c": {
+       "geo": "ball",
+       "at": [
+        -0.14,
+        0.4,
+        0.06
+       ],
+       "size": [
+        0.08,
+        0.06,
+        0.08
+       ],
+       "mat": "BerryBlue"
+      },
+      "d": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.4,
+        -0.16
+       ],
+       "size": [
+        0.09,
+        0.05,
+        0.07
+       ],
+       "mat": "Leaf"
+      },
+      "h": {
+       "geo": "tube",
+       "at": [
+        0.36,
+        0.58,
+        -0.12
+       ],
+       "size": [
+        0.03,
+        0.6,
+        0.03
+       ],
+       "mat": "Bark",
+       "turn": [
+        0,
+        0,
+        -0.6
+       ]
+      }
+     }
+    }
+   }
+  },
+  "TeaShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "b": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.22,
+        0
+       ],
+       "size": [
+        0.24,
+        0.4,
+        0.24
+       ],
+       "mat": "Clay",
+       "seg": 12,
+       "top": 1.2
+      },
+      "s": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.4,
+        0
+       ],
+       "size": [
+        0.255,
+        0.04,
+        0.255
+       ],
+       "mat": "RustLeaf",
+       "seg": 12
+      },
+      "h": {
+       "geo": "ring",
+       "at": [
+        0.32,
+        0.24,
+        0
+       ],
+       "size": [
+        0.12,
+        0.14,
+        0.8
+       ],
+       "mat": "Clay"
+      },
+      "l": {
+       "geo": "ball",
+       "at": [
+        0.02,
+        0.44,
+        0.03
+       ],
+       "size": [
+        0.13,
+        0.02,
+        0.07
+       ],
+       "mat": "Leaf",
+       "turn": [
+        0,
+        0.5,
+        0
+       ]
+      },
+      "p": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.03,
+        0
+       ],
+       "size": [
+        0.42,
+        0.05,
+        0.42
+       ],
+       "mat": "Dough",
+       "seg": 14
+      }
+     }
+    }
+   }
+  },
+  "HoneyCakeShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "a": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.14,
+        0
+       ],
+       "size": [
+        0.4,
+        0.22,
+        0.4
+       ],
+       "mat": "Crust",
+       "seg": 6
+      },
+      "b": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.28,
+        0
+       ],
+       "size": [
+        0.41,
+        0.07,
+        0.41
+       ],
+       "mat": "HoneyGold",
+       "seg": 6
+      },
+      "c": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.38,
+        0
+       ],
+       "size": [
+        0.38,
+        0.14,
+        0.38
+       ],
+       "mat": "Dough",
+       "seg": 6
+      },
+      "d": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.47,
+        0
+       ],
+       "size": [
+        0.39,
+        0.05,
+        0.39
+       ],
+       "mat": "HoneyGold",
+       "seg": 6
+      },
+      "n": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.57,
+        0
+       ],
+       "size": [
+        0.09,
+        0.1,
+        0.09
+       ],
+       "mat": "Bark"
+      },
+      "e": {
+       "geo": "ball",
+       "at": [
+        0.3,
+        0.37,
+        0.2
+       ],
+       "size": [
+        0.06,
+        0.12,
+        0.05
+       ],
+       "mat": "HoneyGold"
+      }
+     }
+    }
+   }
+  },
+  "MixShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "l": {
+       "geo": "dome",
+       "at": [
+        0,
+        0.32,
+        0
+       ],
+       "size": [
+        0.42,
+        0.3,
+        0.42
+       ],
+       "mat": "Leaf",
+       "turn": [
+        3.14,
+        0,
+        0
+       ]
+      },
+      "a": {
+       "geo": "ball",
+       "at": [
+        0.12,
+        0.36,
+        0.1
+       ],
+       "size": [
+        0.12,
+        0.12,
+        0.12
+       ],
+       "mat": "BerryBlue"
+      },
+      "b": {
+       "geo": "ball",
+       "at": [
+        -0.16,
+        0.36,
+        0.04
+       ],
+       "size": [
+        0.11,
+        0.14,
+        0.11
+       ],
+       "mat": "Crust"
+      },
+      "c": {
+       "geo": "ball",
+       "at": [
+        0.02,
+        0.37,
+        -0.16
+       ],
+       "size": [
+        0.12,
+        0.12,
+        0.12
+       ],
+       "mat": "BerryBlue"
+      },
+      "d": {
+       "geo": "ball",
+       "at": [
+        -0.03,
+        0.42,
+        0.2
+       ],
+       "size": [
+        0.1,
+        0.12,
+        0.1
+       ],
+       "mat": "Crust"
+      },
+      "e": {
+       "geo": "ball",
+       "at": [
+        0.22,
+        0.36,
+        -0.1
+       ],
+       "size": [
+        0.1,
+        0.12,
+        0.1
+       ],
+       "mat": "Crust"
+      }
+     }
+    }
+   }
+  },
+  "DinnerShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "p": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.06,
+        0
+       ],
+       "size": [
+        0.56,
+        0.06,
+        0.56
+       ],
+       "mat": "Cream",
+       "seg": 16,
+       "top": 1.12
+      },
+      "a": {
+       "geo": "ball",
+       "at": [
+        -0.1,
+        0.24,
+        0
+       ],
+       "size": [
+        0.24,
+        0.19,
+        0.22
+       ],
+       "mat": "InkFeather",
+       "jag": 0.12
+      },
+      "b": {
+       "geo": "dome",
+       "at": [
+        0.24,
+        0.16,
+        0.1
+       ],
+       "size": [
+        0.17,
+        0.17,
+        0.17
+       ],
+       "mat": "RedPetal"
+      },
+      "c": {
+       "geo": "ball",
+       "at": [
+        -0.14,
+        0.36,
+        0.14
+       ],
+       "size": [
+        0.04,
+        0.04,
+        0.03
+       ],
+       "mat": "Moonlight"
+      },
+      "d": {
+       "geo": "ball",
+       "at": [
+        0.04,
+        0.12,
+        0.34
+       ],
+       "size": [
+        0.2,
+        0.03,
+        0.09
+       ],
+       "mat": "Leaf",
+       "turn": [
+        0,
+        0.3,
+        0
+       ]
+      },
+      "e": {
+       "geo": "ball",
+       "at": [
+        0.0,
+        0.32,
+        0.17
+       ],
+       "size": [
+        0.03,
+        0.03,
+        0.03
+       ],
+       "mat": "Moonlight"
+      }
+     }
+    }
+   }
+  },
+  "CloakShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "b": {
+       "geo": "cone",
+       "at": [
+        0,
+        0.5,
+        0
+       ],
+       "size": [
+        0.5,
+        1,
+        0.36
+       ],
+       "mat": "Cloth",
+       "seg": 9,
+       "jag": 0.05
+      },
+      "h": {
+       "geo": "dome",
+       "at": [
+        0,
+        0.86,
+        0.02
+       ],
+       "size": [
+        0.24,
+        0.3,
+        0.24
+       ],
+       "mat": "Cloth"
+      },
+      "f": {
+       "geo": "ring",
+       "at": [
+        0,
+        0.82,
+        0.02
+       ],
+       "size": [
+        0.23,
+        0.23,
+        1.2
+       ],
+       "mat": "Down",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      },
+      "c": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.76,
+        0.24
+       ],
+       "size": [
+        0.06,
+        0.06,
+        0.03
+       ],
+       "mat": "Gold"
+      },
+      "e": {
+       "geo": "ring",
+       "at": [
+        0,
+        0.05,
+        0
+       ],
+       "size": [
+        0.47,
+        0.34,
+        1
+       ],
+       "mat": "Down",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "TorchShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "s": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.36,
+        0
+       ],
+       "size": [
+        0.06,
+        0.85,
+        0.06
+       ],
+       "mat": "Bark",
+       "turn": [
+        0,
+        0,
+        0.12
+       ]
+      },
+      "w": {
+       "geo": "tube",
+       "at": [
+        -0.05,
+        0.76,
+        0
+       ],
+       "size": [
+        0.11,
+        0.2,
+        0.11
+       ],
+       "mat": "Twine",
+       "turn": [
+        0,
+        0,
+        0.12
+       ]
+      },
+      "f": {
+       "geo": "cone",
+       "at": [
+        -0.07,
+        1.04,
+        0
+       ],
+       "size": [
+        0.17,
+        0.46,
+        0.17
+       ],
+       "mat": "Flame",
+       "jag": 0.12
+      },
+      "i": {
+       "geo": "cone",
+       "at": [
+        -0.07,
+        0.97,
+        0.05
+       ],
+       "size": [
+        0.1,
+        0.28,
+        0.1
+       ],
+       "mat": "LampGlass"
+      }
+     }
+    }
+   }
+  },
+  "RopeShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "a": {
+       "geo": "ring",
+       "at": [
+        0,
+        0.1,
+        0
+       ],
+       "size": [
+        0.38,
+        0.38,
+        1.3
+       ],
+       "mat": "Twine",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      },
+      "b": {
+       "geo": "ring",
+       "at": [
+        0.02,
+        0.2,
+        0.01
+       ],
+       "size": [
+        0.36,
+        0.36,
+        1.3
+       ],
+       "mat": "Twine",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      },
+      "c": {
+       "geo": "ring",
+       "at": [
+        -0.01,
+        0.3,
+        0
+       ],
+       "size": [
+        0.37,
+        0.37,
+        1.3
+       ],
+       "mat": "Twine",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      },
+      "d": {
+       "geo": "tube",
+       "at": [
+        0.42,
+        0.2,
+        0.12
+       ],
+       "size": [
+        0.045,
+        0.5,
+        0.045
+       ],
+       "mat": "Twine",
+       "turn": [
+        0.5,
+        0,
+        0.5
+       ]
+      },
+      "k": {
+       "geo": "ball",
+       "at": [
+        0.52,
+        0.02,
+        0.24
+       ],
+       "size": [
+        0.08,
+        0.08,
+        0.08
+       ],
+       "mat": "Twine"
+      }
+     }
+    }
+   }
+  },
+  "MushLanternShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "b": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.08,
+        0
+       ],
+       "size": [
+        0.24,
+        0.1,
+        0.24
+       ],
+       "mat": "Wood",
+       "seg": 8
+      },
+      "c": {
+       "geo": "dome",
+       "at": [
+        0,
+        0.72,
+        0
+       ],
+       "size": [
+        0.32,
+        0.2,
+        0.32
+       ],
+       "mat": "Wood"
+      },
+      "l": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.42,
+        0
+       ],
+       "size": [
+        0.17,
+        0.22,
+        0.17
+       ],
+       "mat": "FireflyGlow"
+      },
+      "p": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.4,
+        0
+       ],
+       "size": [
+        0.022,
+        0.62,
+        0.022
+       ],
+       "mat": "Bark",
+       "ring": {
+        "n": 4,
+        "r": 0.22
+       }
+      },
+      "h": {
+       "geo": "ring",
+       "at": [
+        0,
+        1.0,
+        0
+       ],
+       "size": [
+        0.13,
+        0.13,
+        0.8
+       ],
+       "mat": "Twine"
+      }
+     }
+    }
+   }
+  },
+  "CharmShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "r": {
+       "geo": "ring",
+       "at": [
+        0,
+        0.74,
+        0
+       ],
+       "size": [
+        0.22,
+        0.22,
+        1
+       ],
+       "mat": "Bark"
+      },
+      "n": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.74,
+        0
+       ],
+       "size": [
+        0.06,
+        0.06,
+        0.04
+       ],
+       "mat": "Gold"
+      },
+      "a": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.3,
+        0
+       ],
+       "size": [
+        0.09,
+        0.27,
+        0.025
+       ],
+       "mat": "Down"
+      },
+      "b": {
+       "geo": "ball",
+       "at": [
+        -0.19,
+        0.36,
+        0
+       ],
+       "size": [
+        0.075,
+        0.22,
+        0.025
+       ],
+       "mat": "BarkFeather",
+       "turn": [
+        0,
+        0,
+        -0.2
+       ]
+      },
+      "c": {
+       "geo": "ball",
+       "at": [
+        0.19,
+        0.36,
+        0
+       ],
+       "size": [
+        0.075,
+        0.22,
+        0.025
+       ],
+       "mat": "BarkFeather",
+       "turn": [
+        0,
+        0,
+        0.2
+       ]
+      }
+     }
+    }
+   }
+  },
+  "BedrollShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "r": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.26,
+        0
+       ],
+       "size": [
+        0.25,
+        0.86,
+        0.25
+       ],
+       "mat": "Moss",
+       "turn": [
+        0,
+        0,
+        1.57
+       ],
+       "seg": 10
+      },
+      "a": {
+       "geo": "tube",
+       "at": [
+        -0.44,
+        0.26,
+        0
+       ],
+       "size": [
+        0.2,
+        0.03,
+        0.2
+       ],
+       "mat": "Down",
+       "turn": [
+        0,
+        0,
+        1.57
+       ],
+       "seg": 10
+      },
+      "b": {
+       "geo": "tube",
+       "at": [
+        0.44,
+        0.26,
+        0
+       ],
+       "size": [
+        0.2,
+        0.03,
+        0.2
+       ],
+       "mat": "Down",
+       "turn": [
+        0,
+        0,
+        1.57
+       ],
+       "seg": 10
+      },
+      "s": {
+       "geo": "ring",
+       "at": [
+        -0.22,
+        0.26,
+        0
+       ],
+       "size": [
+        0.26,
+        0.26,
+        0.6
+       ],
+       "mat": "Twine",
+       "turn": [
+        0,
+        1.57,
+        0
+       ]
+      },
+      "t": {
+       "geo": "ring",
+       "at": [
+        0.22,
+        0.26,
+        0
+       ],
+       "size": [
+        0.26,
+        0.26,
+        0.6
+       ],
+       "mat": "Twine",
+       "turn": [
+        0,
+        1.57,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "BerryPie": {
+   "is": "PackItem",
+   "about": "Blue teeth for an hour.",
+   "set": {
+    "Carry": {
+     "icon": "🥧"
+    },
+    "Food": {
+     "food": 55,
+     "drink": 8,
+     "warm": 15
+    }
+   },
+   "links": {
+    "looks_like": [
+     "PieItemShape"
+    ]
+   }
+  },
+  "RoastMushroom": {
+   "is": "PackItem",
+   "about": "On a stick, a little burnt. That is the best part.",
+   "set": {
+    "Carry": {
+     "icon": "🍢"
+    },
+    "Food": {
+     "food": 46,
+     "warm": 20
+    }
+   },
+   "links": {
+    "looks_like": [
+     "RoastShape"
+    ]
+   }
+  },
+  "AcornBread": {
+   "is": "PackItem",
+   "about": "Heavy, brown and honest.",
+   "set": {
+    "Carry": {
+     "icon": "🍞"
+    },
+    "Food": {
+     "food": 40,
+     "warm": 5
+    }
+   },
+   "links": {
+    "looks_like": [
+     "BreadShape"
+    ]
+   }
+  },
+  "ForestStew": {
+   "is": "PackItem",
+   "about": "Whatever the forest had today.",
+   "set": {
+    "Carry": {
+     "icon": "🍲"
+    },
+    "Food": {
+     "food": 50,
+     "drink": 40,
+     "warm": 45
+    }
+   },
+   "links": {
+    "looks_like": [
+     "StewShape"
+    ]
+   }
+  },
+  "BerryTea": {
+   "is": "PackItem",
+   "about": "Hold it with both paws.",
+   "set": {
+    "Carry": {
+     "icon": "🍵"
+    },
+    "Food": {
+     "food": 6,
+     "drink": 65,
+     "warm": 40
+    }
+   },
+   "links": {
+    "looks_like": [
+     "TeaShape"
+    ]
+   }
+  },
+  "HoneyCake": {
+   "is": "PackItem",
+   "about": "Six corners, like a good honeycomb.",
+   "set": {
+    "Carry": {
+     "icon": "🍰"
+    },
+    "Food": {
+     "food": 48,
+     "warm": 40
+    }
+   },
+   "links": {
+    "looks_like": [
+     "HoneyCakeShape"
+    ]
+   }
+  },
+  "TrailMix": {
+   "is": "PackItem",
+   "about": "Nuts and berries in a leaf. No fire needed.",
+   "set": {
+    "Carry": {
+     "icon": "🥜"
+    },
+    "Food": {
+     "food": 26,
+     "drink": 5
+    }
+   },
+   "links": {
+    "looks_like": [
+     "MixShape"
+    ]
+   }
+  },
+  "TruffleDinner": {
+   "is": "PackItem",
+   "about": "The moon on a plate.",
+   "set": {
+    "Carry": {
+     "icon": "🍽️"
+    },
+    "Food": {
+     "food": 95,
+     "drink": 30,
+     "warm": 30
+    }
+   },
+   "links": {
+    "looks_like": [
+     "DinnerShape"
+    ]
+   }
+  },
+  "WarmCloak": {
+   "is": "PackItem",
+   "about": "Feathers outside, leaves inside.",
+   "set": {
+    "Carry": {
+     "icon": "🧥"
+    },
+    "Useful": {
+     "does": "cloak",
+     "line": "While you carry it, the cold bites half as hard."
+    }
+   },
+   "links": {
+    "looks_like": [
+     "CloakShape"
+    ]
+   }
+  },
+  "Torch": {
+   "is": "PackItem",
+   "about": "Fire on a stick. Hold it away from your tail.",
+   "set": {
+    "Carry": {
+     "icon": "🔥"
+    },
+    "Useful": {
+     "does": "torch",
+     "secs": 120,
+     "line": "Keeps the cold off for two minutes and lights your way."
+    }
+   },
+   "links": {
+    "looks_like": [
+     "TorchShape"
+    ]
+   }
+  },
+  "Rope": {
+   "is": "PackItem",
+   "about": "Braided from long leaves.",
+   "set": {
+    "Carry": {
+     "icon": "🪢"
+    },
+    "Useful": {
+     "does": "climb",
+     "secs": 60,
+     "line": "Your next jump goes three times as high."
+    }
+   },
+   "links": {
+    "looks_like": [
+     "RopeShape"
+    ]
+   }
+  },
+  "MushroomLantern": {
+   "is": "PackItem",
+   "about": "The mushroom does the glowing.",
+   "set": {
+    "Carry": {
+     "icon": "🏮"
+    },
+    "Useful": {
+     "does": "light",
+     "secs": 180,
+     "line": "Lights your way for three minutes and shows hidden things nearby."
+    }
+   },
+   "links": {
+    "looks_like": [
+     "MushLanternShape"
+    ]
+   }
+  },
+  "FeatherCharm": {
+   "is": "PackItem",
+   "about": "The owls would say it is only feathers.",
+   "set": {
+    "Carry": {
+     "icon": "🪶"
+    },
+    "Useful": {
+     "does": "glide",
+     "secs": 60,
+     "line": "For one minute you glide like a leaf. Hold jump."
+    }
+   },
+   "links": {
+    "looks_like": [
+     "CharmShape"
+    ]
+   }
+  },
+  "TravelBed": {
+   "is": "PackItem",
+   "about": "A nest you can roll up.",
+   "set": {
+    "Carry": {
+     "icon": "🛏️"
+    },
+    "Useful": {
+     "does": "sleep",
+     "line": "Sleep anywhere, once. You wake up rested."
+    }
+   },
+   "links": {
+    "looks_like": [
+     "BedrollShape"
+    ]
+   }
+  },
+  "MakeTrailMix": {
+   "is": "Recipe",
+   "set": {
+    "Recipe": {
+     "where": "hands",
+     "order": 0
+    }
+   },
+   "links": {
+    "makes": {
+     "TrailMix": {
+      "count": 2
+     }
+    },
+    "made_with": {
+     "Berries": {
+      "count": 1
+     },
+     "Acorn": {
+      "count": 1
+     }
+    }
+   }
+  },
+  "MakeBerryPie": {
+   "is": "Recipe",
+   "set": {
+    "Recipe": {
+     "where": "fire",
+     "order": 1
+    }
+   },
+   "links": {
+    "makes": {
+     "BerryPie": {
+      "count": 1
+     }
+    },
+    "made_with": {
+     "Berries": {
+      "count": 3
+     },
+     "Acorn": {
+      "count": 2
+     }
+    }
+   }
+  },
+  "MakeRoastMushroom": {
+   "is": "Recipe",
+   "set": {
+    "Recipe": {
+     "where": "fire",
+     "order": 2
+    }
+   },
+   "links": {
+    "makes": {
+     "RoastMushroom": {
+      "count": 1
+     }
+    },
+    "made_with": {
+     "MushroomSnack": {
+      "count": 2
+     }
+    }
+   }
+  },
+  "MakeAcornBread": {
+   "is": "Recipe",
+   "set": {
+    "Recipe": {
+     "where": "fire",
+     "order": 3
+    }
+   },
+   "links": {
+    "makes": {
+     "AcornBread": {
+      "count": 1
+     }
+    },
+    "made_with": {
+     "Acorn": {
+      "count": 3
+     }
+    }
+   }
+  },
+  "MakeBerryTea": {
+   "is": "Recipe",
+   "set": {
+    "Recipe": {
+     "where": "fire",
+     "order": 4
+    }
+   },
+   "links": {
+    "makes": {
+     "BerryTea": {
+      "count": 1
+     }
+    },
+    "made_with": {
+     "Berries": {
+      "count": 2
+     },
+     "Leaves": {
+      "count": 1
+     }
+    }
+   }
+  },
+  "MakeForestStew": {
+   "is": "Recipe",
+   "set": {
+    "Recipe": {
+     "where": "fire",
+     "order": 5
+    }
+   },
+   "links": {
+    "makes": {
+     "ForestStew": {
+      "count": 1
+     }
+    },
+    "made_with": {
+     "MushroomSnack": {
+      "count": 1
+     },
+     "Berries": {
+      "count": 1
+     },
+     "Acorn": {
+      "count": 1
+     }
+    }
+   }
+  },
+  "MakeHoneyCake": {
+   "is": "Recipe",
+   "set": {
+    "Recipe": {
+     "where": "fire",
+     "order": 6
+    }
+   },
+   "links": {
+    "makes": {
+     "HoneyCake": {
+      "count": 2
+     }
+    },
+    "made_with": {
+     "HoneyJar": {
+      "count": 1
+     },
+     "Acorn": {
+      "count": 2
+     }
+    }
+   }
+  },
+  "MakeTruffleDinner": {
+   "is": "Recipe",
+   "set": {
+    "Recipe": {
+     "where": "fire",
+     "order": 7
+    }
+   },
+   "links": {
+    "makes": {
+     "TruffleDinner": {
+      "count": 1
+     }
+    },
+    "made_with": {
+     "MoonTruffleSnack": {
+      "count": 1
+     },
+     "MushroomSnack": {
+      "count": 1
+     }
+    }
+   }
+  },
+  "MakeTorch": {
+   "is": "Recipe",
+   "set": {
+    "Recipe": {
+     "where": "fire",
+     "order": 8
+    }
+   },
+   "links": {
+    "makes": {
+     "Torch": {
+      "count": 1
+     }
+    },
+    "made_with": {
+     "Timber": {
+      "count": 1
+     },
+     "Leaves": {
+      "count": 1
+     }
+    }
+   }
+  },
+  "MakeRope": {
+   "is": "Recipe",
+   "set": {
+    "Recipe": {
+     "where": "bench",
+     "order": 9
+    }
+   },
+   "links": {
+    "makes": {
+     "Rope": {
+      "count": 1
+     }
+    },
+    "made_with": {
+     "Leaves": {
+      "count": 3
+     }
+    }
+   }
+  },
+  "MakeWarmCloak": {
+   "is": "Recipe",
+   "set": {
+    "Recipe": {
+     "where": "bench",
+     "order": 10
+    }
+   },
+   "links": {
+    "makes": {
+     "WarmCloak": {
+      "count": 1
+     }
+    },
+    "made_with": {
+     "Feather": {
+      "count": 3
+     },
+     "Leaves": {
+      "count": 2
+     }
+    }
+   }
+  },
+  "MakeMushroomLantern": {
+   "is": "Recipe",
+   "set": {
+    "Recipe": {
+     "where": "bench",
+     "order": 11
+    }
+   },
+   "links": {
+    "makes": {
+     "MushroomLantern": {
+      "count": 1
+     }
+    },
+    "made_with": {
+     "Timber": {
+      "count": 2
+     },
+     "MushroomSnack": {
+      "count": 1
+     }
+    }
+   }
+  },
+  "MakeFeatherCharm": {
+   "is": "Recipe",
+   "set": {
+    "Recipe": {
+     "where": "bench",
+     "order": 12
+    }
+   },
+   "links": {
+    "makes": {
+     "FeatherCharm": {
+      "count": 1
+     }
+    },
+    "made_with": {
+     "Feather": {
+      "count": 2
+     },
+     "Leaves": {
+      "count": 1
+     }
+    }
+   }
+  },
+  "MakeTravelBed": {
+   "is": "Recipe",
+   "set": {
+    "Recipe": {
+     "where": "bench",
+     "order": 13
+    }
+   },
+   "links": {
+    "makes": {
+     "TravelBed": {
+      "count": 1
+     }
+    },
+    "made_with": {
+     "Leaves": {
+      "count": 4
+     },
+     "Feather": {
+      "count": 1
+     }
+    }
+   }
+  }
+ },
+ "patches": {
+  "Berries": {
+   "links": {
+    "looks_like": [
+     "BerriesShape"
+    ]
+   },
+   "set": {
+    "Words": {
+     "line": "Sweet, blue, gone in one bite."
+    }
+   }
+  },
+  "MushroomSnack": {
+   "links": {
+    "looks_like": [
+     "RedCapShape"
+    ]
+   },
+   "set": {
+    "Words": {
+     "line": "The red ones. Good for foxes."
+    }
+   }
+  },
+  "Snack": {
+   "links": {
+    "looks_like": [
+     "SnackShape"
+    ]
+   }
+  },
+  "Acorn": {
+   "links": {
+    "looks_like": [
+     "AcornShape"
+    ]
+   },
+   "set": {
+    "Words": {
+     "line": "Small, hard and full of tree."
+    }
+   }
+  },
+  "HoneyJar": {
+   "links": {
+    "looks_like": [
+     "HoneyJarShape"
+    ]
+   }
+  },
+  "Feather": {
+   "links": {
+    "looks_like": [
+     "PlumeItemShape"
+    ]
+   },
+   "set": {
+    "Words": {
+     "line": "Something flew over and left this."
+    }
+   }
+  },
+  "MoonTruffleSnack": {
+   "links": {
+    "looks_like": [
+     "TruffleItemShape"
+    ]
+   },
+   "set": {
+    "Words": {
+     "line": "It grows where the moon shines through the ground."
+    }
+   }
+  },
+  "Leaves": {
+   "links": {
+    "looks_like": [
+     "LeavesShape"
+    ]
+   }
+  },
+  "Timber": {
+   "links": {
+    "looks_like": [
+     "TimberShape"
+    ]
+   }
+  },
+  "Cobble": {
+   "links": {
+    "looks_like": [
+     "CobbleShape"
+    ]
+   }
+  },
+  "Fox": {
+   "set": {
+    "Powers": {
+     "slots": 10
+    }
+   }
+  },
+  "DeepCheeks": {
+   "set": {
+    "Skill": {
+     "changes": {
+      "Powers": {
+       "slots": 16
+      }
+     }
+    }
+   }
+  }
+ }
+}

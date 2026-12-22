@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256" width="512" height="512" role="img" aria-labelledby="title">
+  <title id="title">Foxfire — fox and spirit flame</title>
+  <defs>
+    <radialGradient id="night" cx=".5" cy=".3" r=".78">
+      <stop stop-color="#144453"/>
+      <stop offset=".7" stop-color="#0a2738"/>
+      <stop offset="1" stop-color="#071a2b"/>
+    </radialGradient>
+    <linearGradient id="fur" x2=".18" y2="1">
+      <stop stop-color="#ff9b29"/>
+      <stop offset=".52" stop-color="#fa591a"/>
+      <stop offset="1" stop-color="#d52a24"/>
+    </linearGradient>
+    <linearGradient id="fire" x2=".3" y2="1">
+      <stop stop-color="#ff9b29"/>
+      <stop offset="1" stop-color="#ffe473"/>
+    </linearGradient>
+    <g id="ear">
+      <path fill="#ff9d35" d="M47 42Q78 55 111 92L51 131Q41 79 47 42Z"/>
+      <path fill="#fc5c19" d="M47 42L67 114L51 131Q41 79 47 42Z"/>
+      <path fill="#592339" d="M57 64L93 96L60 119Z"/>
+      <path fill="#a33230" d="M57 64L77 96L60 119Z"/>
+      <path fill="#ffbf73" d="M60 119L67 86L72 100L79 93L79 112Z"/>
+    </g>
+    <g id="mask">
+      <path fill="#e53f1e" d="M53 112L89 86L75 119L105 163L59 138L30 149Z"/>
+      <path fill="#ff8724" d="M30 149L59 138L53 112Z"/>
+      <path fill="#ff9e32" d="M75 119L89 86L128 77L101 108Z"/>
+      <path fill="#ffbd51" d="M71 112L80 98L103 107L86 107Z"/>
+      <path fill="#c63021" d="M75 119L114 144L111 169Z"/>
+      <path fill="#ffecc6" d="M30 149L64 134L100 150L119 171L110 205L76 183L42 170L56 164Z"/>
+      <path fill="#fffcdf" d="M30 149L64 134L102 154L79 163Z"/>
+      <path fill="#f8be82" d="M42 170L79 163L76 183Z"/>
+      <path fill="#ffdfa1" d="M76 183L79 163L110 205Z"/>
+      <path fill="#0a2030" d="M61 116Q97 120 108 151Q73 149 61 116Z"/>
+      <path fill="#fff4c8" d="M78 128L88 130L84 136Z"/>
+    </g>
+  </defs>
+  <path fill="url(#night)" d="M0 0H256V256H0Z"/>
+  <path fill="url(#fire)" d="M136 15C132 34 151 36 146 52Q142 64 128 66C104 64 104 42 119 32Q116 41 121 43C126 39 121 25 136 15Z"/>
+  <path fill="#fff8bd" d="M128 65C119 63 116 56 123 49L125 54L132 40C132 51 145 55 128 65Z"/>
+  <use xlink:href="#ear"/>
+  <use xlink:href="#ear" transform="translate(256 0) scale(-1 1)"/>
+  <path fill="url(#fur)" d="M128 77L167 86L203 112L226 149L183 176L161 192L128 219L95 192L73 176L30 149L53 112L89 86Z"/>
+  <path fill="#ff7b1a" d="M128 77L155 108L128 156L101 108Z"/>
+  <path fill="#fff0ca" d="M56 164L83 145L113 162L128 172L143 162L173 145L200 164L180 183L151 206L128 222L105 206L76 183Z"/>
+  <use xlink:href="#mask"/>
+  <use xlink:href="#mask" transform="translate(256 0) scale(-1 1)"/>
+  <path fill="#ff8524" d="M101 108L128 140L155 108L143 153L128 189L113 153Z"/>
+  <path fill="#f95619" d="M101 108L128 140V189L113 153Z"/>
+  <path fill="#fffcdf" d="M105 183L128 178L151 183L142 203L128 212L114 203Z"/>
+  <path fill="#0a2030" d="M107 178Q128 172 149 178Q147 191 128 198Q109 191 107 178Z"/>
+  <path fill="#405261" d="M114 180L126 178L121 183Z"/>
+</svg>

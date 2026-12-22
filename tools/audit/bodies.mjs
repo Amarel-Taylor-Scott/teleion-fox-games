@@ -1,0 +1,8 @@
+// Auditor: do animals stand inside each other? A body is a line from chest to hip with a thickness. bodies.mjs [land ...] [secs=40]
+import {onto} from '../sim.mjs';import {World,guide,STEP} from '../../src/engine/sim.mjs';import {bodyOf,between} from '../../src/engine/bodies.mjs';
+export function bodies(o,place,secs=40,opt={}){const w=new World(o,place,opt.seed??'fox',{hero:opt.hero??'Rowan',scale:.8,company:opt.company??['Lark'],won:o.below('Minigame'),kits:opt.kits??['Honey','Pip','Star']}),bad=new Map();let seen=0,deep=0;
+  for(let n=0;n<secs*60&&!w.done;n++){w.step(opt.still?{}:guide(w));w.events.length=0;if(n<120||n%6)continue;const M=[...new Set([...w.movers,w.player])].filter(e=>e.on!==false&&!e.held&&!w.info(e.type).Fly&&!w.info(e.type).Falls);seen++;
+    for(let i=0;i<M.length;i++)for(let j=i+1;j<M.length;j++){const a=M[i],b=M[j];if(Math.abs(a.x-b.x)>4||Math.abs(a.z-b.z)>4||Math.abs(a.y-b.y)>1.2)continue;const A=bodyOf(w,a),B=bodyOf(w,b),d=between(a,A,b,B).d,into=A.r+B.r-d;if(into>.1){deep++;const k=[a.type,b.type].sort().join(' and '),q=bad.get(k)??{n:0,worst:0};q.n++;q.worst=Math.max(q.worst,into);bad.set(k,q)}}}
+  return{place,seen,deep,share:deep/Math.max(1,seen),bad:[...bad].sort((a,b)=>b[1].n-a[1].n)}}
+if(process.argv[1]===new URL(import.meta.url).pathname){const o=onto(),A=process.argv.slice(2),secs=+(A.find(a=>a.startsWith('secs='))?.slice(5)??40),L=A.filter(a=>!a.includes('=')),lands=L.length?L:o.below('Realm').filter(t=>!o.types[t].abstract);let all=0;
+  for(const p of lands){const r=bodies(o,p,secs);all+=r.deep;console.log(p.padEnd(15),`${(r.share*100).toFixed(1)}% of moments`,r.bad.slice(0,3).map(([k,q])=>`${k} ${q.n}x ${q.worst.toFixed(2)} m`).join(' | ')||'nobody inside anybody')}process.exitCode=all?1:0}

@@ -1,0 +1,117 @@
+{
+ "id": "night",
+ "version": "1.0.0",
+ "title": "Lantern night",
+ "about": "Night falls on every place. Anything that glows, glows more.",
+ "optional": true,
+ "needs": [
+  "basin"
+ ],
+ "types": {
+  "Night": {
+   "is": "Trait",
+   "abstract": true,
+   "about": "Dark sky, stars and fireflies."
+  },
+  "NightOwl": {
+   "is": "Owl",
+   "about": "Only this pack has it.",
+   "set": {
+    "Look": {
+     "size": 1.4
+    }
+   }
+  }
+ },
+ "patches": {
+  "FoxValley": {
+   "set": {
+    "Sky": {
+     "top": "#0d1738",
+     "edge": "#38466f",
+     "sun": "#9db8ff",
+     "power": 1.7,
+     "fill": 1.15,
+     "stars": 1,
+     "motes": "fireflies",
+     "far": 115
+    }
+   }
+  },
+  "Wildlands": {
+   "set": {
+    "Sky": {
+     "top": "#0d1738",
+     "edge": "#38466f",
+     "sun": "#9db8ff",
+     "power": 1.7,
+     "fill": 1.15,
+     "stars": 1,
+     "motes": "fireflies",
+     "far": 115
+    }
+   }
+  },
+  "Frostspine": {
+   "set": {
+    "Sky": {
+     "top": "#0d1738",
+     "edge": "#38466f",
+     "sun": "#9db8ff",
+     "power": 1.7,
+     "fill": 1.15,
+     "stars": 1,
+     "motes": "fireflies",
+     "far": 115
+    }
+   }
+  },
+  "SunbeamCanopy": {
+   "set": {
+    "Sky": {
+     "top": "#0d1738",
+     "edge": "#38466f",
+     "sun": "#9db8ff",
+     "power": 1.7,
+     "fill": 1.15,
+     "stars": 1,
+     "motes": "fireflies",
+     "far": 115
+    }
+   }
+  },
+  "HomeValley": {
+   "set": {
+    "Sky": {
+     "top": "#0d1738",
+     "edge": "#38466f",
+     "sun": "#9db8ff",
+     "power": 1.7,
+     "fill": 1.15,
+     "stars": 1,
+     "motes": "fireflies",
+     "far": 115
+    }
+   }
+  },
+  "Glowing": {
+   "set": {
+    "Look": {
+     "glow": 2.2
+    }
+   }
+  },
+  "Realm": {
+   "set": {
+    "Scatter": {
+     "items": {
+      "nightowls": {
+       "type": "NightOwl",
+       "count": 5
+      }
+     }
+    }
+   }
+  }
+ }
+}

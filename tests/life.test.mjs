@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {onto} from '../tools/sim.mjs';import {life} from '../tools/life.mjs';
+const o=onto();
+for(const r of o.below('Realm').filter(t=>!o.types[t].abstract))test('everybody has a life in '+r,()=>{const {S,odd}=life(o,r,'now',60);assert.equal(odd,0,'standing in deep water');for(const [k,s] of Object.entries(S)){if(s.named&&!o.isA(k,'LostKit')&&o.links(k,'visits').length)assert(s.metres>=3,`${k} walked ${s.metres.toFixed(1)} m`);if(o.links(k,'perches_on').length&&o.part(k,'Move').run>0)assert(s.sit>.4,`${k} perched ${s.sit.toFixed(2)}`)}});

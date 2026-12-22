@@ -1,0 +1,423 @@
+{
+ "title": "Teleion Games",
+ "text": "Free games that open in your browser: Saving the Fox Realms, a new land every day, a party board for eight, racing, puzzles and more. No account.",
+ "more": "mega:/",
+ "series": [
+  {
+   "id": "fox",
+   "title": "The fox stories",
+   "text": "One fox family, many ways to play.",
+   "games": [
+    {
+     "id": "kingdom",
+     "title": "Saving the Fox Realms",
+     "text": "Nine folk, nine dark towers. Lead one light over the mirrors, through a whole kingdom.",
+     "link": "/fox/#open=kingdom",
+     "kinds": [
+      "adventure",
+      "puzzle"
+     ],
+     "words": "light mirrors towers"
+    },
+    {
+     "id": "lamp",
+     "title": "The Lamp on the Mountain",
+     "text": "Nine lands, nine dimensions, one missing fox. Relight the lamp and bring the missing fox home.",
+     "link": "/fox/",
+     "words": "story rowan lark"
+    },
+    {
+     "id": "today",
+     "title": "Land of the day",
+     "text": "A new land every day, with two changed rules. The same one for everybody.",
+     "link": "/fox/#open=today",
+     "kinds": [
+      "adventure",
+      "quick"
+     ],
+     "words": "daily"
+    },
+    {
+     "id": "grove",
+     "title": "The shared grove",
+     "text": "Plant a tree. It grows in real days, and strangers will find it and water it.",
+     "link": "/fox/#open=grove",
+     "kinds": [
+      "together"
+     ],
+     "words": "multiplayer tree plant garden relax calm"
+    },
+    {
+     "id": "party",
+     "title": "Fox Party",
+     "text": "Four big boards, ten items, duels, and 24 small games. Alone, or online with a room code.",
+     "link": "/fox/#open=party",
+     "kinds": [
+      "together"
+     ],
+     "words": "multiplayer friends board online"
+    },
+    {
+     "id": "world",
+     "title": "Open world",
+     "text": "Walk anywhere and build with blocks. Friends can join.",
+     "link": "/fox/#open=world",
+     "kinds": [
+      "adventure",
+      "together"
+     ],
+     "words": "multiplayer friends sandbox blocks build"
+    },
+    {
+     "id": "versions",
+     "title": "Eleven versions",
+     "text": "The same valley as neon, paper, ice, moonlight, acorn size and more. Which do you like best?",
+     "link": "/fox/#open=versions",
+     "words": "styles neon pixel paper ice"
+    },
+    {
+     "id": "winters",
+     "title": "Two Winters",
+     "text": "Rowan dreams of one valley in two winters, a hundred years apart. A 2D platformer.",
+     "link": "/fox/two-winters/",
+     "kinds": [
+      "platform"
+     ],
+     "words": "2d jump"
+    },
+    {
+     "id": "four-seasons",
+     "title": "Four Seasons",
+     "text": "A 2D platformer. Turn the year, and the same room changes: vines, dry rivers, falling leaves, ice.",
+     "link": "/four-seasons/",
+     "kinds": [
+      "platform",
+      "puzzle"
+     ],
+     "words": "2d jump"
+    },
+    {
+     "id": "nine-realms",
+     "title": "Nine Realms",
+     "text": "A long 2D adventure. Nine lands, and each one plays by a trick of its own.",
+     "link": "/nine-realms/",
+     "kinds": [
+      "platform",
+      "adventure"
+     ],
+     "words": "2d jump"
+    },
+    {
+     "id": "garden",
+     "title": "Fox Garden",
+     "text": "Raise cubs by the water and help the village.",
+     "link": "/fox/garden/",
+     "words": "relax calm cubs family"
+    },
+    {
+     "id": "blizzard",
+     "title": "Blizzard",
+     "text": "One fox, one long storm. Hunt under the snow and stay warm until morning.",
+     "link": "/fox/blizzard/",
+     "kinds": [
+      "survive"
+     ]
+    }
+   ],
+   "kinds": [
+    "adventure"
+   ]
+  },
+  {
+   "id": "animals",
+   "title": "Squirrel, raccoon and bear",
+   "text": "New heroes from the same woods. A minute or two each.",
+   "games": [
+    {
+     "id": "a-salmon",
+     "title": "Salmon Leap",
+     "text": "Be the bear. Stand on the ripple and catch the fish in the air.",
+     "link": "/fox/#game=SalmonLeap"
+    },
+    {
+     "id": "a-canopy",
+     "title": "Canopy Rings",
+     "text": "Be the squirrel. Leap from the tallest tree and glide through ten rings.",
+     "link": "/fox/#game=CanopyRings"
+    },
+    {
+     "id": "a-pie",
+     "title": "Pie Night",
+     "text": "Be the raccoon. Four pies are cooling, and the owls keep watch.",
+     "link": "/fox/#game=PieNight"
+    },
+    {
+     "id": "a-honey",
+     "title": "Honey Run",
+     "text": "You have the honey. The bees have noticed.",
+     "link": "/fox/#game=HoneyRun"
+    },
+    {
+     "id": "a-stores",
+     "title": "Winter Stores",
+     "text": "Bury your acorns, then find what the jays hid.",
+     "link": "/fox/#game=WinterStores"
+    },
+    {
+     "id": "a-yards",
+     "title": "Behind the Houses",
+     "text": "Follow your nose and dig up the gardens.",
+     "link": "/fox/#game=BackYards"
+    }
+   ],
+   "kinds": [
+    "animals",
+    "quick"
+   ]
+  },
+  {
+   "id": "arcade",
+   "title": "Quick arcade",
+   "text": "One button or two. A few minutes each.",
+   "games": [
+    {
+     "id": "foxfire-road",
+     "title": "Foxfire: Lantern Road",
+     "text": "Seven kinds of road, forks to choose, and a crow that steals lamps. A new road every day.",
+     "link": "/foxfire/"
+    },
+    {
+     "id": "cloudbreak-plus",
+     "title": "Cloudbreak",
+     "text": "Three aircraft, twelve missions, four regions. Rescue, mail and storm, with wind that pushes.",
+     "link": "/cloudbreak/",
+     "kinds": [
+      "quick",
+      "race"
+     ],
+     "words": "plane flying"
+    },
+    {
+     "id": "orchard-fox-arcade-shrine",
+     "title": "Foxfire, the first one",
+     "text": "One minute on the lantern road.",
+     "link": "mega:/orchard/legacy/fox-arcade/#shrine"
+    },
+    {
+     "id": "orchard-fox-arcade-flight",
+     "title": "Cloudbreak, the first one",
+     "text": "Hold to climb, release to dive.",
+     "link": "mega:/orchard/legacy/fox-arcade/#flight",
+     "kinds": [
+      "quick",
+      "race"
+     ]
+    },
+    {
+     "id": "orchard-fox-arcade-blast",
+     "title": "Prism Tide",
+     "text": "Aim, match colors and clear the reef.",
+     "link": "mega:/orchard/legacy/fox-arcade/#blast"
+    },
+    {
+     "id": "orchard-fox-arcade-grove",
+     "title": "Ember Grove",
+     "text": "Swap and match against a raccoon rival.",
+     "link": "mega:/orchard/legacy/fox-arcade/#grove"
+    },
+    {
+     "id": "cl-canopy-courier",
+     "title": "Canopy Courier",
+     "text": "Catch the letters, dodge the thorns, carry the mail through three forests.",
+     "link": "mega:/creative-library/arcade/canopy/"
+    },
+    {
+     "id": "tideworks-iii-ember",
+     "title": "Ember Express",
+     "text": "Jump the train over the red crystals.",
+     "link": "mega:/tideworks/ember/",
+     "kinds": [
+      "quick"
+     ]
+    }
+   ],
+   "kinds": [
+    "quick"
+   ]
+  },
+  {
+   "id": "survival",
+   "title": "Survive the night",
+   "text": "Gather, build a fire, get home.",
+   "games": [
+    {
+     "id": "orchard-frontier-stormhaven",
+     "title": "Stormhaven",
+     "text": "Three islands, one rescue signal. Fell pines before the cold takes hold.",
+     "link": "mega:/orchard/legacy/stormhaven/"
+    },
+    {
+     "id": "orchard-wildline-survival",
+     "title": "Last Signal",
+     "text": "Find timber and fuses, and mend the beacon before the storm.",
+     "link": "mega:/orchard/wildline/survival/"
+    },
+    {
+     "id": "fox67-emberhaven",
+     "title": "Emberhaven",
+     "text": "Harvest pines, douse fires and rebuild the village.",
+     "link": "pages:/emberhaven/"
+    },
+    {
+     "id": "cl-kilnfall",
+     "title": "Kilnfall",
+     "text": "A whiteout is coming down the pass. Light the kilns.",
+     "link": "mega:/creative-library/frontier/kilnfall/"
+    },
+    {
+     "id": "cl-highpass",
+     "title": "High Pass",
+     "text": "Light three beacons on the ridge and get back to base.",
+     "link": "mega:/creative-library/summit/highpass/"
+    },
+    {
+     "id": "fox67-ember-isle",
+     "title": "Ember Isle",
+     "text": "Bring wood and stone to the lantern before the tide rises.",
+     "link": "pages:/ember-isle/"
+    }
+   ],
+   "kinds": [
+    "survive"
+   ]
+  },
+  {
+   "id": "speed",
+   "title": "Race and fly",
+   "text": "Fast cars, small planes.",
+   "games": [
+    {
+     "id": "rally",
+     "title": "Rattlewood Rally",
+     "text": "Fox, squirrel, raccoon and bear in home-made cars. Eight roads, cups, ghosts, and two players on one keyboard.",
+     "link": "/racing/",
+     "kinds": [
+      "race",
+      "together"
+     ],
+     "words": "cars racing kart two players"
+    },
+    {
+     "id": "cl-meridian-gp",
+     "title": "Meridian Grand Prix",
+     "text": "Beat six rivals across three worlds.",
+     "link": "mega:/creative-library/frontier/velocity/"
+    },
+    {
+     "id": "orchard-night-circuit",
+     "title": "Night Circuit",
+     "text": "A coast road at dusk, against the clock.",
+     "link": "mega:/orchard/legacy/night-circuit/"
+    },
+    {
+     "id": "orchard-wildline-race",
+     "title": "Velocity Worlds",
+     "text": "Six pilots, three laps, one winner.",
+     "link": "mega:/orchard/wildline/race/"
+    },
+    {
+     "id": "cl-slipstream-orchard",
+     "title": "Slipstream Orchard",
+     "text": "Fly a red plane through the rings between floating farms.",
+     "link": "mega:/creative-library/summit/orchard/"
+    },
+    {
+     "id": "orchard-frontier-windward",
+     "title": "Windward",
+     "text": "Glide through the canyon rings.",
+     "link": "mega:/orchard/legacy/windward/"
+    },
+    {
+     "id": "tideworks-iii-cloud",
+     "title": "Cloud Courier",
+     "text": "Bring the mail by plane and mind the balloons.",
+     "link": "mega:/tideworks/cloud/"
+    }
+   ],
+   "kinds": [
+    "race"
+   ]
+  },
+  {
+   "id": "puzzle",
+   "title": "Think it through",
+   "text": "No hurry. Mostly.",
+   "games": [
+    {
+     "id": "orchard-tideglass",
+     "title": "Tideglass",
+     "text": "Plan a course between the islands and sail up to the dock.",
+     "link": "mega:/orchard/legacy/tideglass/"
+    },
+    {
+     "id": "cl-sunwire",
+     "title": "Sunwire",
+     "text": "Turn mirrors until the light reaches every ring.",
+     "link": "mega:/creative-library/night/sunwire/"
+    },
+    {
+     "id": "cl-breakwater",
+     "title": "Breakwater",
+     "text": "Three island towns, seven waves of fire. Choose which cells to break.",
+     "link": "mega:/creative-library/frontier/breakwater/"
+    },
+    {
+     "id": "fox67-bellwake",
+     "title": "Bellwake",
+     "text": "Guide six sails to safety with one lighthouse beam.",
+     "link": "pages:/play/bellwake/"
+    },
+    {
+     "id": "orchard-relay-run",
+     "title": "Relay Run",
+     "text": "Fix the route, pick up every parcel.",
+     "link": "mega:/orchard/courier/"
+    },
+    {
+     "id": "cl-the-unwound",
+     "title": "The Unwound",
+     "text": "Light the brass bells in order. Nothing moves until you do.",
+     "link": "mega:/creative-library/field/unwound/The-Unwound.html"
+    }
+   ],
+   "kinds": [
+    "puzzle"
+   ]
+  }
+ ],
+ "promise": "Free. Opens in your browser. No account.",
+ "hero": {
+  "title": "Saving the Fox Realms",
+  "text": "Nine realms have gone dark. You are small, and you have one light to lead. Turn the mirrors, wake the towers, and let nine folk see each other again.",
+  "link": "/fox/#open=kingdom",
+  "second": "New here? Start with the first story"
+ },
+ "ways": [
+  {
+   "id": "lamp",
+   "text": "The story. Nine lands, one missing fox."
+  },
+  {
+   "id": "party",
+   "text": "The board game. One to eight players."
+  },
+  {
+   "id": "world",
+   "text": "No tasks. Climb, swim, dig and build."
+  },
+  {
+   "id": "grove",
+   "text": "Plant a tree that strangers will water."
+  }
+ ]
+}

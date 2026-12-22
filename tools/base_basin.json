@@ -1,0 +1,2113 @@
+{
+ "id": "basin",
+ "version": "1.0.0",
+ "title": "Aurelia Basin",
+ "about": "Four realms and the story of Rowan and Lark.",
+ "needs": [
+  "core",
+  "nature",
+  "animals"
+ ],
+ "start": "TheLampWentOut",
+ "types": {
+  "Wood": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#7a4a2c",
+     "mix": "#9a6238"
+    }
+   }
+  },
+  "Plaster": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#f0d9a8",
+     "mix": "#fbeccb"
+    }
+   }
+  },
+  "RoofTile": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#a8442c",
+     "mix": "#cc5c38"
+    }
+   }
+  },
+  "BlueRoof": {
+   "is": "RoofTile",
+   "set": {
+    "Paint": {
+     "color": "#3f7f86",
+     "mix": "#57a0a0"
+    }
+   }
+  },
+  "LampGlass": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#ffd98a",
+     "mix": "#fff0c0",
+     "glow": 1.3
+    }
+   }
+  },
+  "IceGlass": {
+   "is": "LampGlass",
+   "set": {
+    "Paint": {
+     "color": "#9fe8ff",
+     "mix": "#e4fbff",
+     "glow": 1.0
+    }
+   }
+  },
+  "SeedGlass": {
+   "is": "LampGlass",
+   "set": {
+    "Paint": {
+     "color": "#ffc23d",
+     "mix": "#fff2ae",
+     "glow": 1.4
+    }
+   }
+  },
+  "Flame": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#ff7a26",
+     "mix": "#ffd23f",
+     "glow": 1.6
+    }
+   }
+  },
+  "OldStone": {
+   "is": "Stone",
+   "set": {
+    "Paint": {
+     "color": "#7d8a8c",
+     "mix": "#9aa7a4"
+    }
+   }
+  },
+  "Rune": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#7ff0d8",
+     "mix": "#c9fff2",
+     "glow": 1.1
+    }
+   }
+  },
+  "Down": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#fff6ea",
+     "mix": "#ffffff"
+    }
+   }
+  },
+  "Straw": {
+   "is": "Material",
+   "set": {
+    "Paint": {
+     "color": "#d9b45a",
+     "mix": "#efd48a"
+    }
+   }
+  },
+  "LanternShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "post": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.55,
+        0
+       ],
+       "size": [
+        0.045,
+        1.1,
+        0.045
+       ],
+       "mat": "Wood"
+      },
+      "foot": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.06,
+        0
+       ],
+       "size": [
+        0.16,
+        0.12,
+        0.16
+       ],
+       "mat": "OldStone"
+      },
+      "glass": {
+       "geo": "ball",
+       "at": [
+        0,
+        1.28,
+        0
+       ],
+       "size": [
+        0.2,
+        0.24,
+        0.2
+       ],
+       "mat": "LampGlass"
+      },
+      "cap": {
+       "geo": "cone",
+       "at": [
+        0,
+        1.56,
+        0
+       ],
+       "size": [
+        0.28,
+        0.2,
+        0.28
+       ],
+       "mat": "RoofTile"
+      },
+      "rim": {
+       "geo": "tube",
+       "at": [
+        0,
+        1.06,
+        0
+       ],
+       "size": [
+        0.15,
+        0.05,
+        0.15
+       ],
+       "mat": "Wood"
+      }
+     }
+    }
+   }
+  },
+  "StormLanternShape": {
+   "is": "LanternShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "glass": {
+       "mat": "LampGlass"
+      },
+      "cap": {
+       "mat": "BlueRoof"
+      },
+      "post": {
+       "turn": [
+        0,
+        0,
+        0.12
+       ]
+      }
+     }
+    }
+   }
+  },
+  "FrostLanternShape": {
+   "is": "LanternShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "glass": {
+       "mat": "IceGlass"
+      },
+      "cap": {
+       "mat": "Snow"
+      }
+     }
+    }
+   }
+  },
+  "SeedShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "core": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.55,
+        0
+       ],
+       "size": [
+        0.2,
+        0.28,
+        0.2
+       ],
+       "mat": "SeedGlass"
+      },
+      "wings": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.7,
+        0
+       ],
+       "size": [
+        0.26,
+        0.04,
+        0.09
+       ],
+       "mat": "GoldLeaf",
+       "ring": {
+        "n": 5,
+        "r": 0.28
+       }
+      }
+     }
+    }
+   }
+  },
+  "FeatherShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "a": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.4,
+        0
+       ],
+       "size": [
+        0.07,
+        0.34,
+        0.02
+       ],
+       "mat": "Down",
+       "turn": [
+        0,
+        0,
+        0.5
+       ]
+      },
+      "b": {
+       "geo": "ball",
+       "at": [
+        0.14,
+        0.34,
+        0.05
+       ],
+       "size": [
+        0.06,
+        0.27,
+        0.02
+       ],
+       "mat": "Down",
+       "turn": [
+        0,
+        0,
+        -0.4
+       ]
+      },
+      "glow": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.12,
+        0
+       ],
+       "size": [
+        0.06,
+        0.04,
+        0.06
+       ],
+       "mat": "LampGlass"
+      }
+     }
+    }
+   }
+  },
+  "MossBundleShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "a": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.22,
+        0
+       ],
+       "size": [
+        0.3,
+        0.2,
+        0.26
+       ],
+       "mat": "Moss",
+       "jag": 0.25
+      },
+      "tie": {
+       "geo": "ring",
+       "at": [
+        0,
+        0.22,
+        0
+       ],
+       "size": [
+        0.29,
+        0.29,
+        0.4
+       ],
+       "mat": "Straw",
+       "turn": [
+        0,
+        1.57,
+        0
+       ]
+      },
+      "glow": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.46,
+        0
+       ],
+       "size": [
+        0.06,
+        0.06,
+        0.06
+       ],
+       "mat": "LampGlass"
+      }
+     }
+    }
+   }
+  },
+  "WarmStoneShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "a": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.2,
+        0
+       ],
+       "size": [
+        0.26,
+        0.18,
+        0.22
+       ],
+       "mat": "OldStone",
+       "jag": 0.12
+      },
+      "rune": {
+       "geo": "ring",
+       "at": [
+        0,
+        0.38,
+        0
+       ],
+       "size": [
+        0.12,
+        0.12,
+        0.2
+       ],
+       "mat": "Flame",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "GateShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "l": {
+       "geo": "box",
+       "at": [
+        -1.75,
+        1.7,
+        0
+       ],
+       "size": [
+        0.62,
+        3.5,
+        0.62
+       ],
+       "mat": "OldStone",
+       "jag": 0.05
+      },
+      "r": {
+       "geo": "box",
+       "at": [
+        1.75,
+        1.7,
+        0
+       ],
+       "size": [
+        0.62,
+        3.5,
+        0.62
+       ],
+       "mat": "OldStone",
+       "jag": 0.05
+      },
+      "top": {
+       "geo": "box",
+       "at": [
+        0,
+        3.65,
+        0
+       ],
+       "size": [
+        5,
+        0.5,
+        0.85
+       ],
+       "mat": "OldStone",
+       "jag": 0.04
+      },
+      "top2": {
+       "geo": "box",
+       "at": [
+        0,
+        4.1,
+        0
+       ],
+       "size": [
+        5.8,
+        0.26,
+        1
+       ],
+       "mat": "RoofTile"
+      },
+      "moss": {
+       "geo": "ball",
+       "at": [
+        -1.3,
+        3.98,
+        0.1
+       ],
+       "size": [
+        0.7,
+        0.16,
+        0.45
+       ],
+       "mat": "Moss",
+       "jag": 0.2
+      },
+      "runes": {
+       "geo": "ball",
+       "at": [
+        0,
+        3.65,
+        0.46
+       ],
+       "size": [
+        0.09,
+        0.12,
+        0.04
+       ],
+       "mat": "Rune"
+      },
+      "runel": {
+       "geo": "ball",
+       "at": [
+        -1.75,
+        2.4,
+        0.34
+       ],
+       "size": [
+        0.08,
+        0.2,
+        0.04
+       ],
+       "mat": "Rune"
+      },
+      "runer": {
+       "geo": "ball",
+       "at": [
+        1.75,
+        2.4,
+        0.34
+       ],
+       "size": [
+        0.08,
+        0.2,
+        0.04
+       ],
+       "mat": "Rune"
+      }
+     }
+    }
+   }
+  },
+  "CottageShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "base": {
+       "geo": "box",
+       "at": [
+        0,
+        0.25,
+        0
+       ],
+       "size": [
+        3.7,
+        0.5,
+        3.1
+       ],
+       "mat": "Stone",
+       "jag": 0.03
+      },
+      "walls": {
+       "geo": "box",
+       "at": [
+        0,
+        1.45,
+        0
+       ],
+       "size": [
+        3.3,
+        2,
+        2.7
+       ],
+       "mat": "Plaster"
+      },
+      "roof": {
+       "geo": "cone",
+       "at": [
+        0,
+        3.35,
+        0
+       ],
+       "size": [
+        3.1,
+        2.1,
+        2.7
+       ],
+       "mat": "RoofTile",
+       "seg": 4,
+       "turn": [
+        0,
+        0.785,
+        0
+       ]
+      },
+      "door": {
+       "geo": "box",
+       "at": [
+        0,
+        1.1,
+        1.37
+       ],
+       "size": [
+        0.75,
+        1.4,
+        0.1
+       ],
+       "mat": "Wood"
+      },
+      "arch": {
+       "geo": "ball",
+       "at": [
+        0,
+        1.8,
+        1.37
+       ],
+       "size": [
+        0.38,
+        0.3,
+        0.06
+       ],
+       "mat": "Wood"
+      },
+      "win1": {
+       "geo": "box",
+       "at": [
+        -1.05,
+        1.55,
+        1.37
+       ],
+       "size": [
+        0.55,
+        0.6,
+        0.08
+       ],
+       "mat": "LampGlass"
+      },
+      "win2": {
+       "geo": "box",
+       "at": [
+        1.05,
+        1.55,
+        1.37
+       ],
+       "size": [
+        0.55,
+        0.6,
+        0.08
+       ],
+       "mat": "LampGlass"
+      },
+      "beam1": {
+       "geo": "box",
+       "at": [
+        -1.62,
+        1.45,
+        1.32
+       ],
+       "size": [
+        0.14,
+        2,
+        0.14
+       ],
+       "mat": "Wood"
+      },
+      "beam2": {
+       "geo": "box",
+       "at": [
+        1.62,
+        1.45,
+        1.32
+       ],
+       "size": [
+        0.14,
+        2,
+        0.14
+       ],
+       "mat": "Wood"
+      },
+      "chimney": {
+       "geo": "box",
+       "at": [
+        1,
+        3.7,
+        -0.3
+       ],
+       "size": [
+        0.42,
+        1.5,
+        0.42
+       ],
+       "mat": "Stone"
+      },
+      "step": {
+       "geo": "box",
+       "at": [
+        0,
+        0.1,
+        1.9
+       ],
+       "size": [
+        1.1,
+        0.2,
+        0.6
+       ],
+       "mat": "Stone"
+      },
+      "pot": {
+       "geo": "ball",
+       "at": [
+        -1.05,
+        1.15,
+        1.5
+       ],
+       "size": [
+        0.4,
+        0.13,
+        0.13
+       ],
+       "mat": "RedPetal"
+      }
+     }
+    }
+   }
+  },
+  "BlueCottageShape": {
+   "is": "CottageShape",
+   "set": {
+    "Parts": {
+     "list": {
+      "roof": {
+       "mat": "BlueRoof"
+      },
+      "pot": {
+       "mat": "BluePetal"
+      }
+     }
+    }
+   }
+  },
+  "FireShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "stones": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.1,
+        0
+       ],
+       "size": [
+        0.17,
+        0.13,
+        0.17
+       ],
+       "mat": "Stone",
+       "ring": {
+        "n": 8,
+        "r": 0.6
+       }
+      },
+      "log1": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.18,
+        0
+       ],
+       "size": [
+        0.09,
+        1,
+        0.09
+       ],
+       "mat": "Wood",
+       "turn": [
+        1.4,
+        0.5,
+        0
+       ]
+      },
+      "log2": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.18,
+        0
+       ],
+       "size": [
+        0.09,
+        1,
+        0.09
+       ],
+       "mat": "Wood",
+       "turn": [
+        1.4,
+        2.1,
+        0
+       ]
+      },
+      "f1": {
+       "geo": "cone",
+       "at": [
+        0,
+        0.6,
+        0
+       ],
+       "size": [
+        0.26,
+        0.95,
+        0.26
+       ],
+       "mat": "Flame",
+       "sway": 1.2
+      },
+      "f2": {
+       "geo": "cone",
+       "at": [
+        0.14,
+        0.45,
+        0.1
+       ],
+       "size": [
+        0.15,
+        0.6,
+        0.15
+       ],
+       "mat": "Flame",
+       "sway": 1.4
+      },
+      "f3": {
+       "geo": "cone",
+       "at": [
+        -0.12,
+        0.42,
+        -0.08
+       ],
+       "size": [
+        0.15,
+        0.55,
+        0.15
+       ],
+       "mat": "Flame",
+       "sway": 1.4
+      }
+     }
+    }
+   }
+  },
+  "PadShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "stem": {
+       "geo": "tube",
+       "at": [
+        0,
+        0.95,
+        0
+       ],
+       "size": [
+        0.2,
+        1.95,
+        0.2
+       ],
+       "mat": "Stem"
+      },
+      "leaf": {
+       "geo": "tube",
+       "at": [
+        0,
+        2.02,
+        0
+       ],
+       "size": [
+        2.1,
+        0.16,
+        2.1
+       ],
+       "mat": "Leaf",
+       "seg": 9,
+       "jag": 0.05
+      },
+      "rim": {
+       "geo": "ring",
+       "at": [
+        0,
+        2.06,
+        0
+       ],
+       "size": [
+        2.05,
+        2.05,
+        0.5
+       ],
+       "mat": "Stem",
+       "turn": [
+        1.57,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "CageShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "wall": {
+       "geo": "cone",
+       "at": [
+        0,
+        1.3,
+        0
+       ],
+       "size": [
+        0.32,
+        2.9,
+        0.32
+       ],
+       "mat": "Ice",
+       "seg": 5,
+       "ring": {
+        "n": 9,
+        "r": 1.5
+       }
+      },
+      "tall": {
+       "geo": "cone",
+       "at": [
+        0,
+        1.9,
+        -1.3
+       ],
+       "size": [
+        0.55,
+        4.2,
+        0.55
+       ],
+       "mat": "Ice",
+       "seg": 5
+      }
+     }
+    }
+   }
+  },
+  "DenShape": {
+   "is": "Shape",
+   "set": {
+    "Parts": {
+     "list": {
+      "mound": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.5,
+        0
+       ],
+       "size": [
+        2.4,
+        1.5,
+        2
+       ],
+       "mat": "Moss",
+       "jag": 0.12
+      },
+      "hole": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.62,
+        1.45
+       ],
+       "size": [
+        0.75,
+        0.72,
+        0.6
+       ],
+       "mat": "Bark"
+      },
+      "arch": {
+       "geo": "ring",
+       "at": [
+        0,
+        0.62,
+        1.72
+       ],
+       "size": [
+        0.78,
+        0.78,
+        1
+       ],
+       "mat": "RedBark"
+      },
+      "straw": {
+       "geo": "ball",
+       "at": [
+        0,
+        0.1,
+        2.1
+       ],
+       "size": [
+        0.8,
+        0.1,
+        0.5
+       ],
+       "mat": "Straw",
+       "jag": 0.3
+      }
+     }
+    }
+   }
+  },
+  "Light": {
+   "is": [
+    "Item",
+    "Glowing"
+   ],
+   "abstract": true,
+   "about": "Found by the hero. Enough of them wake the gate.",
+   "needs": [
+    "Collect"
+   ],
+   "set": {
+    "Collect": {},
+    "Look": {
+     "vary": 0
+    }
+   }
+  },
+  "SpiritLantern": {
+   "is": "Light",
+   "links": {
+    "looks_like": [
+     "LanternShape"
+    ]
+   }
+  },
+  "StormLantern": {
+   "is": "SpiritLantern",
+   "about": "Still burning in the rain.",
+   "links": {
+    "looks_like": [
+     "StormLanternShape"
+    ]
+   }
+  },
+  "FrostLantern": {
+   "is": "SpiritLantern",
+   "set": {
+    "Look": {
+     "halo": "#a4ecff"
+    }
+   },
+   "links": {
+    "looks_like": [
+     "FrostLanternShape"
+    ]
+   }
+  },
+  "SunSeed": {
+   "is": "Light",
+   "about": "The shrine lamp burns these.",
+   "set": {
+    "Look": {
+     "glow": 1.7,
+     "halo": "#ffc64a"
+    }
+   },
+   "links": {
+    "looks_like": [
+     "SeedShape"
+    ]
+   }
+  },
+  "DenGift": {
+   "is": "Light",
+   "abstract": true,
+   "about": "Something soft, dry or warm.",
+   "set": {
+    "Look": {
+     "glow": 0.7,
+     "size": 1.5
+    }
+   }
+  },
+  "FeatherGift": {
+   "is": "DenGift",
+   "links": {
+    "looks_like": [
+     "FeatherShape"
+    ]
+   }
+  },
+  "MossGift": {
+   "is": "DenGift",
+   "links": {
+    "looks_like": [
+     "MossBundleShape"
+    ]
+   }
+  },
+  "WarmStone": {
+   "is": "DenGift",
+   "links": {
+    "looks_like": [
+     "WarmStoneShape"
+    ]
+   }
+  },
+  "Doorway": {
+   "is": "Structure",
+   "abstract": true,
+   "about": "A way on.",
+   "needs": [
+    "Gate"
+   ],
+   "set": {
+    "Gate": {}
+   }
+  },
+  "SpiritGate": {
+   "is": "Doorway",
+   "links": {
+    "looks_like": [
+     "GateShape"
+    ]
+   }
+  },
+  "Den": {
+   "is": "Doorway",
+   "about": "A hollow under the cherry tree.",
+   "links": {
+    "looks_like": [
+     "DenShape"
+    ]
+   }
+  },
+  "Cottage": {
+   "is": "Structure",
+   "set": {
+    "Look": {
+     "size": 1.15
+    },
+    "Solid": {
+     "radius": 2.1,
+     "height": 4
+    }
+   },
+   "links": {
+    "looks_like": [
+     "CottageShape"
+    ]
+   }
+  },
+  "BlueCottage": {
+   "is": "Cottage",
+   "links": {
+    "looks_like": [
+     "BlueCottageShape"
+    ]
+   }
+  },
+  "Campfire": {
+   "is": [
+    "Structure",
+    "Glowing"
+   ],
+   "set": {
+    "Look": {
+     "glow": 2.4,
+     "halo": "#ff9a3c"
+    },
+    "Heat": {},
+    "Solid": {
+     "radius": 0.55,
+     "height": 0.6
+    }
+   },
+   "links": {
+    "looks_like": [
+     "FireShape"
+    ]
+   }
+  },
+  "LeafPad": {
+   "is": "Plant",
+   "about": "Strong enough for two foxes.",
+   "set": {
+    "Look": {
+     "vary": 0
+    },
+    "Platform": {
+     "radius": 2.1,
+     "height": 2.1
+    }
+   },
+   "links": {
+    "looks_like": [
+     "PadShape"
+    ]
+   }
+  },
+  "IceCage": {
+   "is": "Mineral",
+   "about": "Melts when the lights are found.",
+   "set": {
+    "Melts": {},
+    "Look": {
+     "vary": 0,
+     "glow": 0.6,
+     "halo": "#a4ecff"
+    },
+    "Solid": {
+     "radius": 1.9,
+     "height": 4
+    }
+   },
+   "links": {
+    "looks_like": [
+     "CageShape"
+    ]
+   }
+  },
+  "Rowan": {
+   "is": [
+    "RedFox",
+    "Companion"
+   ],
+   "about": "Follows a scent and does not let go.",
+   "links": {
+    "loves": [
+     "Lark"
+    ],
+    "cares_for": []
+   }
+  },
+  "Lark": {
+   "is": [
+    "RedFox",
+    "Companion"
+   ],
+   "about": "Keeper of the mountain light. Hums when scared.",
+   "set": {
+    "Look": {
+     "tint": "#ffb09c",
+     "size": 0.86
+    },
+    "Jump": {
+     "height": 3.1
+    }
+   },
+   "links": {
+    "wears": [
+     "BluebellShape"
+    ],
+    "guards": [
+     "SpiritLantern"
+    ]
+   }
+  },
+  "Pipkin": {
+   "is": "FoxCub",
+   "about": "The first cub of Lark and Rowan.",
+   "links": {
+    "knows": [
+     "Lark",
+     "Rowan"
+    ]
+   }
+  },
+  "Spring": {
+   "is": "Trait",
+   "abstract": true,
+   "set": {
+    "Sky": {
+     "top": "#74b6e0",
+     "edge": "#fbd9d6",
+     "sun": "#fff0d2",
+     "power": 3.1,
+     "fill": 1.7,
+     "angle": 0.75,
+     "motes": "pollen"
+    },
+    "Terrain": {
+     "low": "#76b04a",
+     "high": "#a5c45a",
+     "path": "#d2a878"
+    }
+   }
+  },
+  "Autumn": {
+   "is": "Trait",
+   "abstract": true,
+   "set": {
+    "Sky": {
+     "top": "#6a9ccb",
+     "edge": "#ffd08a",
+     "sun": "#ffc67a",
+     "power": 3.6,
+     "fill": 1.35,
+     "angle": 0.34,
+     "motes": "leaves"
+    },
+    "Terrain": {
+     "low": "#7f9a38",
+     "high": "#c19a35",
+     "path": "#c58f55"
+    }
+   }
+  },
+  "Winter": {
+   "is": "Trait",
+   "abstract": true,
+   "set": {
+    "Sky": {
+     "top": "#4a86b5",
+     "edge": "#e4d4ea",
+     "sun": "#ffd9c4",
+     "power": 2.6,
+     "fill": 1.7,
+     "angle": 0.3,
+     "far": 120,
+     "motes": "snow"
+    },
+    "Terrain": {
+     "low": "#e6eff5",
+     "high": "#ffffff",
+     "steep": "#8fa9b8",
+     "path": "#c6d8e2",
+     "sea": "#7cc6d6",
+     "grass": 0.06
+    },
+    "Weather": {
+     "cold": 1.6
+    }
+   }
+  },
+  "Realm": {
+   "is": "Place",
+   "abstract": true,
+   "about": "One of the lands of Aurelia Basin.",
+   "set": {
+    "Goal": {
+     "lights": 5
+    }
+   }
+  },
+  "FoxValley": {
+   "is": [
+    "Autumn",
+    "Realm"
+   ],
+   "about": "Sheltered, golden, full of lanterns.",
+   "links": {
+    "leads_to": [
+     "Wildlands"
+    ]
+   },
+   "set": {
+    "Terrain": {
+     "hills": 13,
+     "river": 7
+    },
+    "Scatter": {
+     "items": {
+      "home1": {
+       "type": "Cottage",
+       "at": [
+        -8.5,
+        -2,
+        0.9,
+        0
+       ],
+       "gap": 5
+      },
+      "home2": {
+       "type": "BlueCottage",
+       "at": [
+        9,
+        -7,
+        -0.7,
+        0
+       ],
+       "gap": 5
+      },
+      "home3": {
+       "type": "Cottage",
+       "at": [
+        -11,
+        -15,
+        1.2,
+        0
+       ],
+       "gap": 5
+      },
+      "fire": {
+       "type": "Campfire",
+       "at": [
+        3.8,
+        -1.5,
+        0,
+        0
+       ],
+       "gap": 2
+      },
+      "gate": {
+       "type": "SpiritGate",
+       "at": [
+        -2.4,
+        -62,
+        0,
+        0
+       ],
+       "gap": 6
+      },
+      "lights": {
+       "type": "SpiritLantern",
+       "count": 5,
+       "fixed": true,
+       "even": true,
+       "from": 20,
+       "to": 60,
+       "gap": 6
+      },
+      "stones": {
+       "type": "Monolith",
+       "count": 5,
+       "from": 40,
+       "gap": 5
+      },
+      "maples": {
+       "type": "Maple",
+       "count": 70,
+       "gap": 2.6,
+       "grove": 3
+      },
+      "birch": {
+       "type": "Birch",
+       "count": 60,
+       "gap": 2.2,
+       "grove": 11
+      },
+      "oaks": {
+       "type": "Oak",
+       "count": 45,
+       "gap": 2.8
+      },
+      "pines": {
+       "type": "Pine",
+       "count": 70,
+       "gap": 2.4,
+       "from": 45
+      },
+      "rocks": {
+       "type": "Boulder",
+       "count": 50
+      },
+      "bushes": {
+       "type": "BerryBush",
+       "count": 45
+      },
+      "ferns": {
+       "type": "Fern",
+       "count": 70,
+       "gap": 0.7
+      },
+      "daisies": {
+       "type": "Daisy",
+       "count": 260,
+       "gap": 0.25,
+       "from": 5,
+       "grove": 7
+      },
+      "poppies": {
+       "type": "Poppy",
+       "count": 160,
+       "gap": 0.25,
+       "from": 5,
+       "grove": 21
+      },
+      "shrooms": {
+       "type": "Mushroom",
+       "count": 40,
+       "gap": 0.4
+      },
+      "rabbits": {
+       "type": "Rabbit",
+       "count": 14
+      },
+      "deer": {
+       "type": "Deer",
+       "count": 7,
+       "from": 28
+      },
+      "stag": {
+       "type": "Stag",
+       "count": 2,
+       "from": 36
+      },
+      "swallows": {
+       "type": "Swallow",
+       "count": 10,
+       "wet": false
+      }
+     }
+    }
+   }
+  },
+  "Wildlands": {
+   "is": "Realm",
+   "about": "Wide, wild and wet.",
+   "links": {
+    "leads_to": [
+     "Frostspine"
+    ]
+   },
+   "set": {
+    "Sky": {
+     "top": "#7c95ad",
+     "edge": "#d9d3bd",
+     "sun": "#ffe0b0",
+     "power": 2.5,
+     "fill": 1.7,
+     "angle": 0.5,
+     "far": 125,
+     "motes": "none"
+    },
+    "Terrain": {
+     "hills": 24,
+     "river": 10,
+     "low": "#5f8547",
+     "high": "#8f8a4c",
+     "path": "#a58960",
+     "sea": "#3e7684"
+    },
+    "Weather": {
+     "every": 75,
+     "lasts": 22,
+     "cold": 0,
+     "storm_cold": 5
+    },
+    "Scatter": {
+     "items": {
+      "gate": {
+       "type": "SpiritGate",
+       "at": [
+        -2.4,
+        -62,
+        0,
+        0
+       ],
+       "gap": 6
+      },
+      "fire0": {
+       "type": "Campfire",
+       "at": [
+        3.5,
+        -3,
+        0,
+        0
+       ],
+       "gap": 2
+      },
+      "fires": {
+       "type": "Campfire",
+       "count": 6,
+       "fixed": true,
+       "even": true,
+       "from": 26,
+       "to": 58,
+       "gap": 3
+      },
+      "lights": {
+       "type": "StormLantern",
+       "count": 5,
+       "fixed": true,
+       "even": true,
+       "from": 26,
+       "to": 70,
+       "gap": 6
+      },
+      "pines": {
+       "type": "Pine",
+       "count": 190,
+       "gap": 2.3
+      },
+      "oaks": {
+       "type": "Oak",
+       "count": 35,
+       "gap": 3
+      },
+      "stones": {
+       "type": "Monolith",
+       "count": 11,
+       "from": 20,
+       "gap": 5
+      },
+      "rocks": {
+       "type": "Boulder",
+       "count": 90
+      },
+      "crystals": {
+       "type": "CrystalCluster",
+       "count": 26,
+       "gap": 2
+      },
+      "ferns": {
+       "type": "Fern",
+       "count": 120,
+       "gap": 0.7
+      },
+      "bluebells": {
+       "type": "Bluebell",
+       "count": 260,
+       "gap": 0.25,
+       "grove": 5
+      },
+      "deer": {
+       "type": "Deer",
+       "count": 18
+      },
+      "stags": {
+       "type": "Stag",
+       "count": 5
+      },
+      "rabbits": {
+       "type": "Rabbit",
+       "count": 12
+      },
+      "owls": {
+       "type": "Owl",
+       "count": 5
+      },
+      "cranes": {
+       "type": "Crane",
+       "count": 5
+      }
+     }
+    }
+   }
+  },
+  "Frostspine": {
+   "is": [
+    "Winter",
+    "Realm"
+   ],
+   "about": "Glaciers, and something humming inside one.",
+   "links": {
+    "leads_to": [
+     "SunbeamCanopy"
+    ]
+   },
+   "set": {
+    "Terrain": {
+     "hills": 30,
+     "bumps": 1.8,
+     "river": 9
+    },
+    "Weather": {
+     "every": 80,
+     "lasts": 24,
+     "storm_cold": 4
+    },
+    "Scatter": {
+     "items": {
+      "gate": {
+       "type": "SpiritGate",
+       "at": [
+        -2.4,
+        -62,
+        0,
+        0
+       ],
+       "gap": 6
+      },
+      "fire0": {
+       "type": "Campfire",
+       "at": [
+        3.5,
+        -3,
+        0,
+        0
+       ],
+       "gap": 2
+      },
+      "fires": {
+       "type": "Campfire",
+       "count": 9,
+       "fixed": true,
+       "even": true,
+       "from": 24,
+       "to": 62,
+       "gap": 3
+      },
+      "lights": {
+       "type": "FrostLantern",
+       "count": 5,
+       "fixed": true,
+       "even": true,
+       "from": 26,
+       "to": 68,
+       "gap": 6
+      },
+      "pines": {
+       "type": "FrostPine",
+       "count": 150,
+       "gap": 2.4
+      },
+      "spires": {
+       "type": "IceSpire",
+       "count": 75,
+       "gap": 2.2
+      },
+      "rocks": {
+       "type": "FrostBoulder",
+       "count": 80
+      },
+      "stones": {
+       "type": "Monolith",
+       "count": 6,
+       "from": 24,
+       "gap": 5
+      },
+      "crystals": {
+       "type": "CrystalCluster",
+       "count": 22,
+       "gap": 2
+      },
+      "hares": {
+       "type": "SnowHare",
+       "count": 14
+      },
+      "owls": {
+       "type": "SnowOwl",
+       "count": 7
+      },
+      "foxes": {
+       "type": "SnowFox",
+       "count": 0
+      }
+     }
+    }
+   }
+  },
+  "SunbeamCanopy": {
+   "is": "Realm",
+   "about": "The High Shrine stands above the clouds.",
+   "links": {
+    "leads_to": [
+     "HomeValley"
+    ]
+   },
+   "set": {
+    "Sky": {
+     "top": "#4f8fc0",
+     "edge": "#ffe3a3",
+     "sun": "#ffd98c",
+     "power": 3.3,
+     "fill": 1.5,
+     "angle": 0.8,
+     "far": 130,
+     "motes": "fireflies"
+    },
+    "Terrain": {
+     "hills": 18,
+     "low": "#4d8a45",
+     "high": "#8fae4b",
+     "path": "#b9935a"
+    },
+    "Scatter": {
+     "items": {
+      "gate": {
+       "type": "SpiritGate",
+       "at": [
+        -2.4,
+        -62,
+        0,
+        0
+       ],
+       "gap": 6
+      },
+      "giants": {
+       "type": "SkyTree",
+       "count": 26,
+       "gap": 6,
+       "from": 16
+      },
+      "pads": {
+       "type": "LeafPad",
+       "count": 16,
+       "fixed": true,
+       "even": true,
+       "from": 14,
+       "to": 62,
+       "gap": 3.2
+      },
+      "lights": {
+       "type": "SunSeed",
+       "count": 5,
+       "on": "LeafPad"
+      },
+      "ferns": {
+       "type": "Fern",
+       "count": 260,
+       "gap": 0.6
+      },
+      "shrooms": {
+       "type": "Mushroom",
+       "count": 130,
+       "gap": 0.4
+      },
+      "bluebells": {
+       "type": "Bluebell",
+       "count": 240,
+       "gap": 0.25,
+       "grove": 9
+      },
+      "bushes": {
+       "type": "Bush",
+       "count": 70
+      },
+      "rocks": {
+       "type": "Boulder",
+       "count": 40
+      },
+      "crystals": {
+       "type": "CrystalCluster",
+       "count": 12,
+       "gap": 2
+      },
+      "swallows": {
+       "type": "Swallow",
+       "count": 16
+      },
+      "cranes": {
+       "type": "Crane",
+       "count": 6
+      },
+      "rabbits": {
+       "type": "Rabbit",
+       "count": 10
+      },
+      "deer": {
+       "type": "Deer",
+       "count": 6
+      }
+     }
+    }
+   }
+  },
+  "HomeValley": {
+   "is": [
+    "Spring",
+    "FoxValley"
+   ],
+   "about": "The same valley, half a year later. It has two parents: Spring and Fox Valley.",
+   "links": {
+    "leads_to": []
+   },
+   "set": {
+    "Goal": {
+     "lights": 6
+    },
+    "Scatter": {
+     "items": {
+      "gate": {
+       "type": "Den",
+       "at": [
+        -2.4,
+        -30,
+        0,
+        0
+       ],
+       "gap": 6
+      },
+      "cherry0": {
+       "type": "CherryTree",
+       "at": [
+        -6,
+        -32.5,
+        0,
+        0
+       ],
+       "gap": 2
+      },
+      "cherry1": {
+       "type": "CherryTree",
+       "at": [
+        2,
+        -33.5,
+        0,
+        0
+       ],
+       "gap": 2
+      },
+      "lights": null,
+      "maples": {
+       "type": "CherryTree"
+      },
+      "birch": {
+       "type": "Oak"
+      },
+      "poppies": {
+       "type": "Bluebell"
+      },
+      "feathers": {
+       "type": "FeatherGift",
+       "count": 2,
+       "fixed": true,
+       "even": true,
+       "from": 14,
+       "to": 42,
+       "gap": 5
+      },
+      "moss": {
+       "type": "MossGift",
+       "count": 2,
+       "fixed": true,
+       "even": true,
+       "from": 14,
+       "to": 42,
+       "gap": 5
+      },
+      "stones2": {
+       "type": "WarmStone",
+       "count": 2,
+       "fixed": true,
+       "even": true,
+       "from": 14,
+       "to": 42,
+       "gap": 5
+      }
+     }
+    }
+   }
+  },
+  "TheLampWentOut": {
+   "is": "Chapter",
+   "set": {
+    "Tale": {
+     "number": 1,
+     "title": "The lamp went out",
+     "opening": "A light always burned on the mountain. Every herd found its way home by it. Last night it went out. {love} ran up to light it again, and did not come back.",
+     "task": "Find the lanterns {love} left behind",
+     "lines": {
+      "1": "A lantern, still warm. {love} was here.",
+      "2": "Small paw prints, going north, in a hurry.",
+      "3": "{love} hums when scared. Even the grass here is humming.",
+      "4": "A bluebell on a stone. That is our sign. It means: follow me.",
+      "5": "The last lantern. Far off, something heavy is waking up."
+     },
+     "opened": "The old gate is open. Go north.",
+     "ending": "Behind the gate, the wind smells of rain."
+    }
+   },
+   "links": {
+    "set_in": [
+     "FoxValley"
+    ],
+    "then": [
+     "TheLongRain"
+    ]
+   }
+  },
+  "TheLongRain": {
+   "is": "Chapter",
+   "set": {
+    "Tale": {
+     "number": 2,
+     "title": "The long rain",
+     "opening": "Past the valley the weather has no manners. Watch the deer. When they run for the trees, a storm is close. A fire will keep you warm.",
+     "task": "Follow the lanterns through the rain",
+     "lines": {
+      "1": "This one was lit in a storm. {love} has steady paws.",
+      "2": "A tuft of red fur on a thorn. No blood. Good.",
+      "3": "Someone slept here, beside the fire, for one hour at most.",
+      "4": "Three bluebells now. The sign is getting louder.",
+      "5": "The last one is almost out. {love} was running out of oil."
+     },
+     "opened": "The gate is open. The air behind it is white.",
+     "ending": "The rain turns to snow in the middle of a step."
+    }
+   },
+   "links": {
+    "set_in": [
+     "Wildlands"
+    ],
+    "then": [
+     "WhatTheIceKept"
+    ]
+   }
+  },
+  "WhatTheIceKept": {
+   "is": "Chapter",
+   "set": {
+    "Tale": {
+     "number": 3,
+     "title": "What the ice kept",
+     "opening": "The trail stops at a wall of ice beside the gate. Behind it, very quietly, somebody is humming.",
+     "task": "Light the frozen lanterns to melt the ice",
+     "lines": {
+      "1": "The first flame takes. The humming stops, as if to listen.",
+      "2": "Now it starts again. Louder.",
+      "3": "A crack runs through the ice, thin as a whisker.",
+      "4": "Two eyes behind the ice. They have seen you.",
+      "5": "The ice is singing. Get to the gate!"
+     },
+     "opened": "The ice breaks. {love} is free!",
+     "ending": "\"You took your time,\" says {love}. Then neither of them says anything for a while.",
+     "frees": true
+    }
+   },
+   "links": {
+    "set_in": [
+     "Frostspine"
+    ],
+    "then": [
+     "TheHighShrine"
+    ]
+   }
+  },
+  "TheHighShrine": {
+   "is": "Chapter",
+   "set": {
+    "Tale": {
+     "number": 4,
+     "title": "The High Shrine",
+     "opening": "The mountain lamp cannot be lit by one fox. That is why it went out. This time there are two of you.",
+     "task": "Gather sun seeds from the great leaves. Hold jump to glide",
+     "lines": {
+      "1": "{love} catches the husk before it falls. \"One.\"",
+      "2": "From up here you can see the valley. It is very dark.",
+      "3": "{love} shows you how to lean on the wind.",
+      "4": "\"I left the lanterns for the herds,\" says {love}. \"And a bit for you.\"",
+      "5": "Five seeds. Enough for a hundred winters."
+     },
+     "opened": "The shrine is awake. Light it together.",
+     "ending": "The light runs down the mountain, over the ice, over the rain, all the way home."
+    }
+   },
+   "links": {
+    "set_in": [
+     "SunbeamCanopy"
+    ],
+    "then": [
+     "AHomeForThree"
+    ]
+   }
+  },
+  "AHomeForThree": {
+   "is": "Chapter",
+   "set": {
+    "Tale": {
+     "number": 5,
+     "title": "A home for three",
+     "opening": "The winter let go of the valley on the day they came back. Under the cherry trees there is a hollow, just big enough. It should be soft, and dry, and warm.",
+     "task": "Gather soft and warm things for the den",
+     "lines": {
+      "1": "Soft enough. {love} tries it out at once.",
+      "2": "\"More,\" says {love}, turning around in it twice.",
+      "3": "The valley smells of rain and blossom, and nobody is afraid of it.",
+      "4": "{love} is humming. Not scared this time.",
+      "5": "One more. {love} has gone very quiet.",
+      "6": "Hurry home!"
+     },
+     "opened": "Go to the den. Someone wants to meet you.",
+     "ending": "This is Pipkin. Pipkin arrived first and has been first at everything ever since. Up on the mountain, the light is burning."
+    }
+   },
+   "links": {
+    "set_in": [
+     "HomeValley"
+    ],
+    "brings": [
+     "Pipkin"
+    ]
+   }
+  }
+ }
+}

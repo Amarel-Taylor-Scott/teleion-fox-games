@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 228" role="img" aria-label="Foxfire">
+<defs>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffdf1"/><stop offset=".76" stop-color="#fff3d2"/><stop offset="1" stop-color="#ffc57b"/></linearGradient>
+ <path id="f" d="M-6 7L115 0 97 28 43 34 38 61 89 55 70 81 34 87 20 150 -3 156 3 131 -9 155 15 35 -15 39 10 24 -25 29Z"/>
+ <g id="letters" fill-rule="evenodd">
+ <use href="#f" x="51" y="17"/>
+ <path d="M192 17Q247 12 232 85Q217 166 166 170Q113 173 122 109Q129 52 156 29L148 46Z M192 43Q170 49 159 98Q151 150 174 143Q193 133 201 85Q209 38 192 43Z"/>
+ <path d="M229 9L277 19 292 66 342 2 328 31 369 0 307 91 332 157 293 148 281 114 217 188 241 148 213 167 269 87 246 28Z"/>
+ <use href="#f" x="364" y="9"/>
+ <path d="M478 49L518 43 488 157 458 168 464 130 455 147Z"/>
+ <path d="M525 17Q644 -2 620 63Q614 85 582 96L631 180 597 154 604 173 551 104 538 157 505 167 532 43 514 44 534 32 510 34Z M561 40L553 78Q581 71 588 53Q591 36 561 40Z"/>
+ <path d="M637 20L761 15 730 28 756 27 725 47 675 47 668 76 724 70 698 96 663 100 657 130 745 122 717 146 737 144 693 160 608 166 642 46 625 48 640 35 616 38Z"/>
+ </g>
+</defs>
+<g transform="translate(11 21) rotate(-2 380 90)">
+ <path d="M42 183Q310 137 738 178L681 181 756 200Q498 160 243 192L327 178 22 201 89 185Z" fill="#e34b26"/>
+ <path d="M78 199L282 175 159 195ZM550 182L740 196 662 198Z" fill="#ffad54"/>
+ <use href="#letters" transform="translate(3 8)" fill="#361a18" stroke="#321a17" stroke-width="9" stroke-linejoin="round"/>
+ <use href="#letters" fill="url(#paper)"/>
+ <path d="M479 34C466 12 502 9 506 -14Q520 1 506 14L524 7Q526 38 487 39Z" fill="#ff612d"/>
+ <path d="M486 33Q482 23 504 12Q495 26 511 20Q505 39 486 33" fill="#ffce5c"/>
+ <g fill="#482224" opacity=".84"><path d="M48 120L69 97 55 118Z M141 64L175 39 154 57ZM303 105L316 130 309 124ZM372 66L383 51 371 78ZM641 145L697 136 661 144ZM490 73L509 57 500 70ZM535 58L547 50 530 72Z"/></g>
+ <path d="M6 43L46 34 18 42ZM68 15L146 8 95 16ZM293 139L318 168 306 161ZM366 5L443 2 409 6ZM617 47L641 35 634 46ZM686 13L751 9 730 14Z" fill="#fff7dc"/>
+</g></svg>

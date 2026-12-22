@@ -1,0 +1,6 @@
+// how alive is a place? metres walked, time perched, time spent doing something. life.mjs PLACE [time]
+import {onto} from './sim.mjs';import {World} from '../src/engine/sim.mjs';
+export function life(o,place,time='now',secs=60){const w=new World(o,place,'fox',{hero:'Rowan'});if(time!=='now')w.turn(time);const S={};let odd=0;
+  for(let i=0;i<60*secs;i++){w.step({});if(i%60)continue;for(const e of w.movers)if(e!==w.player&&e.on){const s=S[e.type]??={n:0,far:0,sit:0,busy:0,ids:{},named:!!w.info(e.type).Act};s.n++;s.sit+=e.sit>0;s.busy+=!!(e.doing&&e.stay>0);const q=s.ids[e.id]??=[e.dist,0];q[1]=e.dist-q[0];if(!w.info(e.type).Fly&&w.land.height(e.x,e.z)<w.water-.6&&!w.info(e.type).Swim)odd++}}
+  for(const s of Object.values(S)){const d=Object.values(s.ids).map(q=>q[1]);s.count=d.length;s.metres=d.reduce((a,b)=>a+b,0)/d.length;s.sit/=s.n;s.busy/=s.n}return{S,odd}}
+if(process.argv[1]===new URL(import.meta.url).pathname){const o=onto(),L=process.argv[2]?[process.argv[2]]:o.below('Realm').filter(t=>!o.types[t].abstract);for(const p of L){const {S,odd}=life(o,p,process.argv[3]);console.log(p,'in deep water:',odd);for(const [k,s] of Object.entries(S))if(process.argv[2]||s.named||s.metres<1)console.log('  ',k.padEnd(15),'x'+s.count,s.metres.toFixed(0)+' m','perched',Math.round(s.sit*100)+'%','busy',Math.round(s.busy*100)+'%')}}

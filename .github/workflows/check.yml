@@ -1,0 +1,21 @@
+name: check
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: node --test tests/packs.test.mjs tests/rules.test.mjs tests/versions.test.mjs tests/continuity.test.mjs tests/bodies.test.mjs tests/address.test.mjs tests/gallery.test.mjs tests/container.test.mjs
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t teleion-games .
+      - run: docker run -d --name games -p 8080:8080 teleion-games && for i in $(seq 30); do curl -sf localhost:8080/api/health && exit 0; sleep 1; done; docker logs games; exit 1

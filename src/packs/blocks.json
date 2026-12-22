@@ -1,0 +1,69 @@
+{
+ "id": "blocks",
+ "version": "1.0.0",
+ "title": "Building",
+ "about": "Things a fox can build, and what they are made of.",
+ "needs": [
+  "core",
+  "nature",
+  "basin"
+ ],
+ "types": {
+  "BuiltFire": {
+   "is": [
+    "Structure",
+    "Glowing"
+   ],
+   "about": "A fire you made. It warms like any other.",
+   "set": {
+    "Heat": {
+     "radius": 5,
+     "power": 24
+    },
+    "Rests": {},
+    "Look": {
+     "glow": 1.6,
+     "halo": "#ff9a3c"
+    }
+   }
+  },
+  "BuiltBed": {
+   "is": "Structure",
+   "about": "A bed you made.",
+   "set": {
+    "Rests": {}
+   }
+  },
+  "BuiltLamp": {
+   "is": [
+    "Structure",
+    "Glowing"
+   ],
+   "about": "A lamp you made.",
+   "set": {
+    "Look": {
+     "glow": 1,
+     "halo": "#ffc66a"
+    }
+   }
+  },
+  "Timber": {
+   "is": "PackItem",
+   "about": "Good for building. Swing your tail near a tree.",
+   "set": {
+    "Carry": {
+     "icon": "🪵"
+    }
+   }
+  },
+  "Cobble": {
+   "is": "PackItem",
+   "about": "Good for building. Swing your tail near a rock.",
+   "set": {
+    "Carry": {
+     "icon": "🪨"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,5 @@
+// Two players meet in a room on a running server, one loses the line and comes back. room_look.mjs URL
+const tab={};globalThis.sessionStorage??={getItem:k=>tab[k]??null,setItem:(k,v)=>{tab[k]=v},removeItem:k=>{delete tab[k]}};const {Net}=await import('../src/net.mjs');
+const base=process.argv[2].replace(/\/$/,''),until=async(f,w,ms=15000)=>{const t=Date.now();while(!f()){if(Date.now()-t>ms){console.log('BAD',w);process.exit(1)}await new Promise(r=>setTimeout(r,30))}console.log('ok ',w,Date.now()-t,'ms')};
+const a=new Net({base}),b=new Net({base}),code=await a.create('world','fox');await b.join(code);await until(()=>a.room.players.length===2,'two players in one room');let g=0;a.on('gesture',()=>g++);b.do('gesture',{g:'wave'});await until(()=>g===1,'a wave arrives');
+const seat=b.me;b.cut();await until(()=>b.state!=='on','the line is cut');await until(()=>b.state==='on'&&b.me===seat,'back on the same seat');const r=await(await fetch(base+'/api/grove')).json();console.log('ok  the grove has',r.trees.length,'trees');a.leave();b.leave();setTimeout(()=>process.exit(0),500);

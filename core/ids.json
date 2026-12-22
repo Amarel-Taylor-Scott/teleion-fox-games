@@ -1,0 +1,272 @@
+{
+ "places": [
+  "BackYards",
+  "BoulderDay",
+  "BranchRun",
+  "BucketBrigade",
+  "CacheThieves",
+  "CanopyRings",
+  "CommonGrove",
+  "CrystalCaverns",
+  "CrystalMirrors",
+  "DeepEcho",
+  "EchoStones",
+  "EmberWorld",
+  "Emberwood",
+  "FerryValley",
+  "FireflyMarsh",
+  "FireflyRound",
+  "FoxSoccer",
+  "FoxValley",
+  "FreezeOwl",
+  "FrostMirrors",
+  "Frostspine",
+  "GlassWorld",
+  "HareRace",
+  "HolidayLake",
+  "HomeValley",
+  "HoneyRun",
+  "IceSlide",
+  "Kingdom",
+  "KitMeadow",
+  "LanternMarsh",
+  "LilyHop",
+  "MossWorld",
+  "MouseRush",
+  "OwlWatch",
+  "PieNight",
+  "QuietWorld",
+  "RabbitPile",
+  "RiverStones",
+  "SalmonLeap",
+  "SkyRings",
+  "SpireWorld",
+  "StillRiver",
+  "StoneRoll",
+  "StormRings",
+  "SunbeamCanopy",
+  "TailTag",
+  "ThinIce",
+  "TideWorld",
+  "TrailRun",
+  "TruffleHunt",
+  "WaterWays",
+  "Wildlands",
+  "WindyCanopy",
+  "WinterStores"
+ ],
+ "games": {
+  "BackYards": {
+   "seconds": 110
+  },
+  "BoulderDay": {
+   "seconds": 170
+  },
+  "BranchRun": {
+   "seconds": 32
+  },
+  "BucketBrigade": {
+   "seconds": 120
+  },
+  "CacheThieves": {
+   "seconds": 100
+  },
+  "CanopyRings": {
+   "seconds": 85
+  },
+  "CrystalMirrors": {
+   "seconds": 120
+  },
+  "DeepEcho": {
+   "seconds": 200
+  },
+  "EchoStones": {
+   "seconds": 150
+  },
+  "FireflyRound": {
+   "seconds": 120
+  },
+  "FoxSoccer": {
+   "seconds": 90
+  },
+  "FreezeOwl": {
+   "seconds": 80
+  },
+  "FrostMirrors": {
+   "seconds": 150
+  },
+  "HareRace": {
+   "seconds": 80
+  },
+  "HoneyRun": {
+   "seconds": 32
+  },
+  "IceSlide": {
+   "seconds": 40
+  },
+  "LilyHop": {
+   "seconds": 90
+  },
+  "MouseRush": {
+   "seconds": 60
+  },
+  "OwlWatch": {
+   "seconds": 120
+  },
+  "PieNight": {
+   "seconds": 120
+  },
+  "RabbitPile": {
+   "seconds": 90
+  },
+  "RiverStones": {
+   "seconds": 190
+  },
+  "SalmonLeap": {
+   "seconds": 70
+  },
+  "SkyRings": {
+   "seconds": 75
+  },
+  "StoneRoll": {
+   "seconds": 150
+  },
+  "StormRings": {
+   "seconds": 90
+  },
+  "TailTag": {
+   "seconds": 90
+  },
+  "ThinIce": {
+   "seconds": 75
+  },
+  "TrailRun": {
+   "seconds": 32
+  },
+  "TruffleHunt": {
+   "seconds": 100
+  },
+  "WaterWays": {
+   "seconds": 150
+  },
+  "WinterStores": {
+   "seconds": 100
+  }
+ },
+ "tasks": [
+  "AllLamps",
+  "BackYardsTask",
+  "BoulderDayTask",
+  "BranchRunTask",
+  "BringFireflies",
+  "BucketBrigadeTask",
+  "CacheThievesTask",
+  "CanopyRingsTask",
+  "CaveChimes",
+  "CaveGames",
+  "CrystalMirrorsTask",
+  "DamLevers",
+  "DeepEchoTask",
+  "DenThings",
+  "EchoStonesTask",
+  "EmberGames",
+  "FallenStars",
+  "FavorCanopy",
+  "FavorCliffs",
+  "FavorHollow",
+  "FavorLodge",
+  "FavorMarket",
+  "FavorMeadow",
+  "FavorPeaks",
+  "FavorRidge",
+  "FavorWarren",
+  "FensFeathers",
+  "FindCores",
+  "FindPegs",
+  "FindShards",
+  "FindStar",
+  "FireflyRoundTask",
+  "FirstSteps",
+  "FixBridge",
+  "ForestBells",
+  "FoxSoccerTask",
+  "FreezeOwlTask",
+  "FrostGames",
+  "FrostLights",
+  "FrostMirrorsTask",
+  "HareRaceTask",
+  "HazelsBerries",
+  "HoneyRunTask",
+  "IceSlideTask",
+  "KitsBerries",
+  "LearnToFox",
+  "LightCanopy",
+  "LightCliffs",
+  "LightDoor",
+  "LightHollow",
+  "LightLamp",
+  "LightLodge",
+  "LightMarket",
+  "LightMeadow",
+  "LightPeaks",
+  "LightRidge",
+  "LightWarren",
+  "LilyHopTask",
+  "LockPlates",
+  "MarshGames",
+  "MarshTruffles",
+  "MeetBram",
+  "MeetCanopy",
+  "MeetCliffs",
+  "MeetCrane",
+  "MeetFen",
+  "MeetHollow",
+  "MeetKeeper",
+  "MeetLodge",
+  "MeetMarket",
+  "MeetMeadow",
+  "MeetMiko",
+  "MeetPeaks",
+  "MeetPim",
+  "MeetPlop",
+  "MeetRidge",
+  "MeetThorn",
+  "MeetWarren",
+  "MeltIce",
+  "MouseRushTask",
+  "OwlWatchTask",
+  "PieNightTask",
+  "PlantAcorns",
+  "RabbitPileTask",
+  "RiverGames",
+  "RiverStonesTask",
+  "RunUphill",
+  "SalmonLeapTask",
+  "SaveKits",
+  "SkyGames",
+  "SkyRingsTask",
+  "StoneRollTask",
+  "StopFire",
+  "StormGames",
+  "StormKits",
+  "StormLights",
+  "StormRingsTask",
+  "SunSeeds",
+  "TailTagTask",
+  "ThinIceTask",
+  "TrailRunTask",
+  "TruffleHuntTask",
+  "TullysMushrooms",
+  "ValleyGames",
+  "ValleyLanterns",
+  "WaterWaysTask",
+  "WinterStoresTask"
+ ],
+ "looks": [
+  "Burdock",
+  "Lark",
+  "Rowan",
+  "Skitter",
+  "Tumble"
+ ]
+}

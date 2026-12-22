@@ -1,0 +1,121 @@
+[
+ {
+  "id": "original",
+  "title": "The original",
+  "text": "The game as it was made."
+ },
+ {
+  "id": "gentle",
+  "title": "Gentle",
+  "text": "No hunger, no thirst, no hurry. Just walk.",
+  "change": {
+   "Fox.Needs.food": 0,
+   "Fox.Needs.drink": 0,
+   "Fox.Needs.rest": 0
+  },
+  "pace": 1
+ },
+ {
+  "id": "wild",
+  "title": "Wild",
+  "text": "Hunger three times as fast, and snow in the valley. For people who like to plan.",
+  "change": {
+   "Fox.Needs.food": 0.62,
+   "Fox.Needs.drink": 0.75,
+   "Fox.Needs.rest": 0.4
+  },
+  "packs": [
+   "snowfall"
+  ]
+ },
+ {
+  "id": "swift",
+  "title": "Swift",
+  "text": "Fast paws, high jumps, long glides.",
+  "change": {
+   "Fox.Move.run": 12.5,
+   "Fox.Jump.height": 4.6,
+   "DimNow.Laws.glide": 0.55
+  }
+ },
+ {
+  "id": "moonfall",
+  "title": "Moonfall",
+  "text": "Night, lanterns, and almost no weight.",
+  "change": {
+   "DimNow.Laws.gravity": 0.34,
+   "DimNow.Laws.jump": 1.35,
+   "DimNow.Laws.glide": 0.6
+  },
+  "packs": [
+   "night"
+  ]
+ },
+ {
+  "id": "acorn",
+  "title": "Acorn size",
+  "text": "You are as small as a mouse. The valley is enormous.",
+  "change": {
+   "DimNow.Laws.size": 0.36,
+   "DimNow.Laws.speed": 0.66,
+   "DimNow.Laws.jump": 0.6
+  }
+ },
+ {
+  "id": "giants",
+  "title": "Big cousins",
+  "text": "Everybody else has grown.",
+  "packs": [
+   "giants"
+  ]
+ },
+ {
+  "id": "gale",
+  "title": "Gale",
+  "text": "The wind never stops. Lean on it and fly.",
+  "change": {
+   "DimNow.Laws.wind": 2.8,
+   "DimNow.Laws.glide": 0.34,
+   "DimNow.Laws.jump": 1.6
+  }
+ },
+ {
+  "id": "ice",
+  "title": "Black ice",
+  "text": "Every river is a road, and nothing stops quickly.",
+  "change": {
+   "DimNow.Laws.ice": true,
+   "DimNow.Laws.slip": 0.86
+  },
+  "packs": [
+   "snowfall"
+  ]
+ },
+ {
+  "id": "neon",
+  "title": "Neon chase",
+  "text": "Lights out, full speed.",
+  "change": {
+   "Fox.Move.run": 11.5,
+   "Fox.Needs.food": 0,
+   "Fox.Needs.drink": 0,
+   "Fox.Needs.rest": 0
+  },
+  "packs": [
+   "night"
+  ],
+  "look": "neon"
+ },
+ {
+  "id": "paper",
+  "title": "Paper tale",
+  "text": "A slow walk through a pop-up book.",
+  "change": {
+   "Fox.Needs.food": 0.08,
+   "Fox.Needs.drink": 0.1,
+   "Fox.Needs.rest": 0.05
+  },
+  "look": "paper",
+  "pace": 0.8
+ }
+]

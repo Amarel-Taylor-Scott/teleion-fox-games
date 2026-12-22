@@ -1,0 +1,12 @@
+{
+ "about": "The only place that knows where things live. SITE_ORIGIN, ARCADE_MEGA and ARCADE_PAGES in the environment win over this file at build time. site.local.json, if there is one, wins too and is never committed.",
+ "origin": "https://games.teleionlabs.com",
+ "also": [
+  "https://teleion-world-foundry.ta-amps.workers.dev"
+ ],
+ "arcade": {
+  "mega": "https://teleion-fox-mega-arcade.ta-amps.workers.dev",
+  "pages": "https://teleion-fox-arcade.pages.dev"
+ },
+ "news": ""
+}

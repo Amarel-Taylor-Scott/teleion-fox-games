@@ -1,0 +1,60 @@
+{
+ "id": "snowfall",
+ "version": "1.0.0",
+ "title": "First snow",
+ "about": "Snow everywhere. One change to Plant puts snow on every tree, bush and flower. The rest is the ground and the sky.",
+ "optional": true,
+ "needs": [
+  "basin"
+ ],
+ "types": {},
+ "patches": {
+  "Moss": {
+   "set": {
+    "Paint": {
+     "color": "#e9f1f5",
+     "mix": "#ffffff"
+    }
+   }
+  },
+  "Realm": {
+   "set": {
+    "Weather": {
+     "cold": 0.8
+    }
+   }
+  },
+  "Autumn": {
+   "set": {
+    "Sky": {
+     "motes": "snow",
+     "edge": "#f1e0dc"
+    },
+    "Terrain": {
+     "low": "#dfe7e4",
+     "high": "#fbfcfa",
+     "grass": 0.2
+    }
+   }
+  },
+  "Spring": {
+   "set": {
+    "Sky": {
+     "motes": "snow"
+    },
+    "Terrain": {
+     "low": "#e3ece8",
+     "high": "#ffffff",
+     "grass": 0.2
+    }
+   }
+  },
+  "Plant": {
+   "set": {
+    "Look": {
+     "whiten": 0.55
+    }
+   }
+  }
+ }
+}

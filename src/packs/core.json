@@ -1,0 +1,1974 @@
+{
+ "id": "core",
+ "version": "1.0.0",
+ "title": "Core",
+ "about": "The words every other pack builds on.",
+ "components": {
+  "Look": {
+   "about": "How big it is and how it stands out",
+   "fields": {
+    "size": {
+     "type": "number",
+     "default": 1,
+     "min": 0.05,
+     "max": 20,
+     "edit": true,
+     "label": "Size"
+    },
+    "vary": {
+     "type": "number",
+     "default": 0.15,
+     "min": 0,
+     "max": 0.6,
+     "edit": true,
+     "label": "Size difference"
+    },
+    "glow": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 4,
+     "edit": true,
+     "label": "Glow"
+    },
+    "halo": {
+     "type": "color",
+     "default": "#ffd27a",
+     "label": "Glow color"
+    },
+    "whiten": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 1,
+     "edit": true,
+     "label": "White coat"
+    },
+    "tint": {
+     "type": "color",
+     "default": "#ffffff",
+     "edit": true,
+     "label": "Color tint"
+    }
+   }
+  },
+  "Rig": {
+   "about": "A jointed body that is posed by code",
+   "fields": {
+    "kind": {
+     "type": "choice",
+     "of": [
+      "fox"
+     ],
+     "default": "fox"
+    }
+   }
+  },
+  "Parts": {
+   "about": "The pieces a shape is built from",
+   "fields": {
+    "list": {
+     "type": "parts",
+     "default": {}
+    }
+   }
+  },
+  "Paint": {
+   "about": "The color of a material",
+   "fields": {
+    "color": {
+     "type": "color",
+     "default": "#888888",
+     "edit": true,
+     "label": "Color"
+    },
+    "mix": {
+     "type": "color",
+     "default": "#888888",
+     "edit": true,
+     "label": "Second color"
+    },
+    "glow": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 3,
+     "edit": true,
+     "label": "Glow"
+    }
+   }
+  },
+  "Credit": {
+   "about": "Who made it and on what terms",
+   "fields": {
+    "by": {
+     "type": "text",
+     "default": "Teleion"
+    },
+    "terms": {
+     "type": "text",
+     "default": "Original work"
+    }
+   }
+  },
+  "Move": {
+   "about": "Walking and running",
+   "fields": {
+    "walk": {
+     "type": "number",
+     "default": 1.5,
+     "min": 0,
+     "max": 20,
+     "edit": true,
+     "label": "Walking speed"
+    },
+    "run": {
+     "type": "number",
+     "default": 4,
+     "min": 0,
+     "max": 30,
+     "edit": true,
+     "label": "Running speed"
+    },
+    "turn": {
+     "type": "number",
+     "default": 4,
+     "min": 0.1,
+     "max": 30
+    },
+    "hop": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 2,
+     "edit": true,
+     "label": "Hop height"
+    }
+   }
+  },
+  "Jump": {
+   "about": "Jumping and gliding",
+   "fields": {
+    "height": {
+     "type": "number",
+     "default": 2,
+     "min": 0,
+     "max": 12,
+     "edit": true,
+     "label": "Jump height"
+    },
+    "glide": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 10,
+     "label": "Falling speed in a glide"
+    }
+   }
+  },
+  "Wander": {
+   "about": "Strolls around its home spot",
+   "fields": {
+    "radius": {
+     "type": "number",
+     "default": 8,
+     "min": 0,
+     "max": 60,
+     "edit": true,
+     "label": "How far it strolls"
+    },
+    "rest": {
+     "type": "number",
+     "default": 0.4,
+     "min": 0,
+     "max": 1,
+     "label": "Share of time resting"
+    }
+   }
+  },
+  "Follow": {
+   "about": "Stays beside the one it follows",
+   "fields": {
+    "beside": {
+     "type": "number",
+     "default": 1.7
+    },
+    "behind": {
+     "type": "number",
+     "default": -0.5
+    }
+   }
+  },
+  "Signal": {
+   "about": "Goes to shelter before a storm, so watch it",
+   "fields": {
+    "before": {
+     "type": "number",
+     "default": 25,
+     "min": 0,
+     "max": 120
+    }
+   }
+  },
+  "Fly": {
+   "about": "Stays in the air",
+   "fields": {
+    "height": {
+     "type": "number",
+     "default": 6,
+     "min": 0,
+     "max": 60,
+     "edit": true,
+     "label": "Flying height"
+    },
+    "bob": {
+     "type": "number",
+     "default": 0.8
+    }
+   }
+  },
+  "Solid": {
+   "about": "Cannot be walked through",
+   "fields": {
+    "radius": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.05,
+     "max": 12
+    },
+    "height": {
+     "type": "number",
+     "default": 6,
+     "min": 0.1,
+     "max": 80
+    }
+   }
+  },
+  "Platform": {
+   "about": "Can be stood on",
+   "fields": {
+    "radius": {
+     "type": "number",
+     "default": 2,
+     "min": 0.2,
+     "max": 20
+    },
+    "height": {
+     "type": "number",
+     "default": 2,
+     "min": 0.1,
+     "max": 40
+    }
+   }
+  },
+  "Heat": {
+   "about": "Warms whoever is near",
+   "fields": {
+    "radius": {
+     "type": "number",
+     "default": 6,
+     "min": 0,
+     "max": 40
+    },
+    "power": {
+     "type": "number",
+     "default": 24,
+     "min": 0,
+     "max": 100
+    }
+   }
+  },
+  "Warm": {
+   "about": "Can get cold",
+   "fields": {
+    "most": {
+     "type": "number",
+     "default": 100,
+     "min": 1,
+     "max": 1000
+    },
+    "loss": {
+     "type": "number",
+     "default": 1,
+     "min": 0,
+     "max": 5
+    }
+   }
+  },
+  "Collect": {
+   "about": "Can be picked up by the hero",
+   "fields": {
+    "value": {
+     "type": "number",
+     "default": 1,
+     "min": 0,
+     "max": 10
+    },
+    "radius": {
+     "type": "number",
+     "default": 1.8,
+     "min": 0.3,
+     "max": 6
+    },
+    "reach": {
+     "type": "number",
+     "default": 1.5
+    }
+   }
+  },
+  "Gate": {
+   "about": "Opens when enough lights are found",
+   "fields": {
+    "kind": {
+     "type": "text",
+     "default": "arch"
+    }
+   }
+  },
+  "Melts": {
+   "about": "Disappears when the gate opens",
+   "fields": {
+    "seconds": {
+     "type": "number",
+     "default": 2
+    }
+   }
+  },
+  "Waits": {
+   "about": "Joins the hero when the gate opens",
+   "fields": {
+    "line": {
+     "type": "text",
+     "default": ""
+    }
+   }
+  },
+  "Terrain": {
+   "about": "The shape and color of the ground",
+   "fields": {
+    "hills": {
+     "type": "number",
+     "default": 14,
+     "min": 0,
+     "max": 60,
+     "edit": true,
+     "label": "Hill height"
+    },
+    "bumps": {
+     "type": "number",
+     "default": 1.2,
+     "min": 0,
+     "max": 8
+    },
+    "home": {
+     "type": "number",
+     "default": 1.2
+    },
+    "water": {
+     "type": "number",
+     "default": -1.2
+    },
+    "river": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 30
+    },
+    "low": {
+     "type": "color",
+     "default": "#7ea043"
+    },
+    "high": {
+     "type": "color",
+     "default": "#a39e33"
+    },
+    "steep": {
+     "type": "color",
+     "default": "#8a7a5c"
+    },
+    "path": {
+     "type": "color",
+     "default": "#c99a5c"
+    },
+    "sea": {
+     "type": "color",
+     "default": "#3f8f9c"
+    },
+    "grass": {
+     "type": "number",
+     "default": 1,
+     "min": 0,
+     "max": 2,
+     "edit": true,
+     "label": "Grass"
+    },
+    "shape": {
+     "type": "choice",
+     "of": [
+      "basin",
+      "arena",
+      "lake",
+      "slope"
+     ],
+     "default": "basin"
+    },
+    "size": {
+     "type": "number",
+     "default": 112,
+     "min": 10,
+     "max": 140
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0.28
+    },
+    "isle": {
+     "type": "number",
+     "default": 24
+    },
+    "start_water": {
+     "type": "number",
+     "default": 0
+    },
+    "scale": {
+     "type": "number",
+     "default": 1,
+     "min": 1,
+     "max": 3
+    },
+    "regions": {
+     "type": "map",
+     "default": {}
+    }
+   }
+  },
+  "Sky": {
+   "about": "Light, air and time of day",
+   "fields": {
+    "top": {
+     "type": "color",
+     "default": "#5fa3d8",
+     "edit": true,
+     "label": "Sky"
+    },
+    "edge": {
+     "type": "color",
+     "default": "#f3d9a8",
+     "edit": true,
+     "label": "Horizon"
+    },
+    "sun": {
+     "type": "color",
+     "default": "#ffe2b0"
+    },
+    "power": {
+     "type": "number",
+     "default": 3,
+     "min": 0,
+     "max": 8,
+     "edit": true,
+     "label": "Sunlight"
+    },
+    "fill": {
+     "type": "number",
+     "default": 1.3,
+     "min": 0,
+     "max": 6
+    },
+    "angle": {
+     "type": "number",
+     "default": 0.5,
+     "min": 0.02,
+     "max": 1.5
+    },
+    "far": {
+     "type": "number",
+     "default": 150,
+     "min": 20,
+     "max": 400,
+     "edit": true,
+     "label": "How far you see"
+    },
+    "stars": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 1
+    },
+    "motes": {
+     "type": "choice",
+     "of": [
+      "none",
+      "pollen",
+      "snow",
+      "leaves",
+      "fireflies"
+     ],
+     "default": "pollen"
+    },
+    "smoke": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 1
+    },
+    "clouds": {
+     "type": "number",
+     "default": 1,
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  "Weather": {
+   "about": "Storms and cold",
+   "fields": {
+    "every": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 600
+    },
+    "lasts": {
+     "type": "number",
+     "default": 18,
+     "min": 0,
+     "max": 200
+    },
+    "cold": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 20
+    },
+    "storm_cold": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 30
+    }
+   }
+  },
+  "Scatter": {
+   "about": "What grows and lives here",
+   "fields": {
+    "items": {
+     "type": "scatter",
+     "default": {}
+    }
+   }
+  },
+  "Goal": {
+   "about": "Lights needed to open the gate",
+   "fields": {
+    "lights": {
+     "type": "number",
+     "default": 5,
+     "min": 1,
+     "max": 50
+    }
+   }
+  },
+  "Tale": {
+   "about": "The words of a place",
+   "fields": {
+    "title": {
+     "type": "text",
+     "default": ""
+    },
+    "opening": {
+     "type": "text",
+     "default": ""
+    },
+    "ending": {
+     "type": "text",
+     "default": ""
+    }
+   }
+  },
+  "Powers": {
+   "about": "What this fox can do beyond running",
+   "fields": {
+    "spirit": {
+     "type": "number",
+     "default": 0
+    },
+    "calls": {
+     "type": "number",
+     "default": 1
+    },
+    "curl": {
+     "type": "number",
+     "default": 5
+    },
+    "shift": {
+     "type": "number",
+     "default": 0
+    },
+    "twice": {
+     "type": "number",
+     "default": 0
+    },
+    "slots": {
+     "type": "number",
+     "default": 6
+    },
+    "forage": {
+     "type": "number",
+     "default": 1
+    },
+    "sense": {
+     "type": "number",
+     "default": 0
+    },
+    "stealth": {
+     "type": "number",
+     "default": 1
+    }
+   }
+  },
+  "When": {
+   "about": "Belongs to one time only",
+   "fields": {
+    "time": {
+     "type": "choice",
+     "of": [
+      "now",
+      "then",
+      "dream"
+     ],
+     "default": "now"
+    }
+   }
+  },
+  "Then": {
+   "about": "How this place looked long ago",
+   "fields": {
+    "top": {
+     "type": "color",
+     "default": "#ffb27a"
+    },
+    "edge": {
+     "type": "color",
+     "default": "#ffe9c9"
+    },
+    "sun": {
+     "type": "color",
+     "default": "#fff0c0"
+    },
+    "water": {
+     "type": "number",
+     "default": 0
+    }
+   }
+  },
+  "Shift": {
+   "about": "A way into another dimension",
+   "fields": {
+    "to": {
+     "type": "text",
+     "default": "then"
+    }
+   }
+  },
+  "Laws": {
+   "about": "How a dimension works. The same laws hold in every realm",
+   "fields": {
+    "id": {
+     "type": "text",
+     "default": "now"
+    },
+    "title": {
+     "type": "text",
+     "default": ""
+    },
+    "icon": {
+     "type": "text",
+     "default": ""
+    },
+    "about": {
+     "type": "text",
+     "default": ""
+    },
+    "gravity": {
+     "type": "number",
+     "default": 1,
+     "min": 0.1,
+     "max": 3,
+     "edit": true,
+     "label": "Weight"
+    },
+    "jump": {
+     "type": "number",
+     "default": 1,
+     "min": 0.1,
+     "max": 3,
+     "edit": true,
+     "label": "Jump"
+    },
+    "glide": {
+     "type": "number",
+     "default": 1,
+     "min": 0.1,
+     "max": 3,
+     "edit": true,
+     "label": "Falling"
+    },
+    "speed": {
+     "type": "number",
+     "default": 1,
+     "min": 0.2,
+     "max": 3,
+     "edit": true,
+     "label": "Speed"
+    },
+    "size": {
+     "type": "number",
+     "default": 1,
+     "min": 0.2,
+     "max": 3,
+     "edit": true,
+     "label": "Size"
+    },
+    "solid": {
+     "type": "flag",
+     "default": true
+    },
+    "ice": {
+     "type": "flag",
+     "default": false,
+     "edit": true,
+     "label": "Ice"
+    },
+    "slip": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 1,
+     "edit": true,
+     "label": "Slippery"
+    },
+    "wind": {
+     "type": "number",
+     "default": 0,
+     "min": 0,
+     "max": 8,
+     "edit": true,
+     "label": "Wind"
+    },
+    "flip": {
+     "type": "flag",
+     "default": false
+    },
+    "calm": {
+     "type": "flag",
+     "default": false
+    },
+    "seconds": {
+     "type": "number",
+     "default": 0
+    },
+    "top": {
+     "type": "text",
+     "default": ""
+    },
+    "edge": {
+     "type": "text",
+     "default": ""
+    },
+    "sun": {
+     "type": "text",
+     "default": ""
+    },
+    "tint": {
+     "type": "vec3",
+     "default": [
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "Crawl": {
+   "about": "Only somebody very small fits through",
+   "fields": {
+    "below": {
+     "type": "number",
+     "default": 0.5
+    }
+   }
+  },
+  "Shard": {
+   "about": "One for every realm in every dimension",
+   "fields": {
+    "of": {
+     "type": "text",
+     "default": "now"
+    }
+   }
+  },
+  "Note": {
+   "about": "A letter somebody left",
+   "fields": {
+    "line": {
+     "type": "text",
+     "default": ""
+    }
+   }
+  },
+  "Skill": {
+   "about": "Something a fox can learn",
+   "fields": {
+    "cost": {
+     "type": "number",
+     "default": 1
+    },
+    "x": {
+     "type": "number",
+     "default": 0
+    },
+    "y": {
+     "type": "number",
+     "default": 0
+    },
+    "icon": {
+     "type": "text",
+     "default": ""
+    },
+    "branch": {
+     "type": "text",
+     "default": ""
+    },
+    "changes": {
+     "type": "map",
+     "default": {}
+    }
+   }
+  },
+  "Shots": {
+   "about": "A film scene, shot by shot. Every number can move, so a scene is parametric",
+   "fields": {
+    "title": {
+     "type": "text",
+     "default": ""
+    },
+    "list": {
+     "type": "map",
+     "default": {}
+    }
+   }
+  },
+  "Voice": {
+   "about": "How somebody sounds",
+   "fields": {
+    "voice": {
+     "type": "text",
+     "default": "bf_emma"
+    },
+    "speed": {
+     "type": "number",
+     "default": 1,
+     "min": 0.5,
+     "max": 2
+    }
+   }
+  },
+  "Task": {
+   "about": "Something to do, and how it is done",
+   "fields": {
+    "kind": {
+     "type": "choice",
+     "of": [
+      "light",
+      "gather",
+      "win",
+      "use",
+      "order",
+      "reach",
+      "guide",
+      "douse",
+      "push",
+      "beam",
+      "channel",
+      "echo",
+      "herd",
+      "hop",
+      "slide",
+      "fly",
+      "race",
+      "dig",
+      "learn",
+      "bring",
+      "strike",
+      "trail",
+      "soccer",
+      "mice",
+      "salmon",
+      "thinice",
+      "tag",
+      "freeze",
+      "cache"
+     ],
+     "default": "gather"
+    },
+    "label": {
+     "type": "text",
+     "default": ""
+    },
+    "count": {
+     "type": "number",
+     "default": 1,
+     "min": 1,
+     "max": 99
+    },
+    "of": {
+     "type": "type",
+     "to": "Object",
+     "default": ""
+    },
+    "to": {
+     "type": "type",
+     "to": "Object",
+     "default": ""
+    },
+    "at": {
+     "type": "type",
+     "to": "Object",
+     "default": ""
+    },
+    "level": {
+     "type": "number",
+     "default": 3
+    },
+    "reach": {
+     "type": "number",
+     "default": 20
+    },
+    "item": {
+     "type": "type",
+     "to": "Item",
+     "default": ""
+    },
+    "asks": {
+     "type": "text",
+     "default": ""
+    },
+    "thanks": {
+     "type": "text",
+     "default": ""
+    },
+    "gives": {
+     "type": "type",
+     "to": "Item",
+     "default": ""
+    },
+    "many": {
+     "type": "number",
+     "default": 1
+    }
+   }
+  },
+  "Effect": {
+   "about": "What changes in the world when a task is done",
+   "fields": {
+    "water": {
+     "type": "number",
+     "default": 0
+    },
+    "water_on": {
+     "type": "flag",
+     "default": false
+    },
+    "smoke": {
+     "type": "number",
+     "default": 0
+    },
+    "smoke_on": {
+     "type": "flag",
+     "default": false
+    },
+    "rain": {
+     "type": "number",
+     "default": 0
+    },
+    "grow": {
+     "type": "flag",
+     "default": false
+    },
+    "glow": {
+     "type": "number",
+     "default": 0
+    },
+    "gone": {
+     "type": "type",
+     "to": "Object",
+     "default": ""
+    },
+    "frees": {
+     "type": "flag",
+     "default": false
+    },
+    "say": {
+     "type": "text",
+     "default": ""
+    }
+   }
+  },
+  "Arena": {
+   "about": "A small place made for one game",
+   "fields": {
+    "title": {
+     "type": "text",
+     "default": ""
+    },
+    "how": {
+     "type": "text",
+     "default": ""
+    },
+    "seconds": {
+     "type": "number",
+     "default": 90,
+     "min": 5,
+     "max": 600
+    },
+    "hero": {
+     "type": "text",
+     "default": ""
+    }
+   }
+  },
+  "Portal": {
+   "about": "Step in to play",
+   "fields": {
+    "tint": {
+     "type": "color",
+     "default": "#7ff0d8"
+    }
+   }
+  },
+  "Act": {
+   "about": "Something happens when the hero acts here",
+   "fields": {
+    "prompt": {
+     "type": "text",
+     "default": "Look"
+    },
+    "line": {
+     "type": "text",
+     "default": ""
+    },
+    "name": {
+     "type": "text",
+     "default": ""
+    }
+   }
+  },
+  "Burns": {
+   "about": "Can catch fire",
+   "fields": {
+    "heat": {
+     "type": "number",
+     "default": 1
+    }
+   }
+  },
+  "Fills": {
+   "about": "Gives water for the bucket",
+   "fields": {
+    "sips": {
+     "type": "number",
+     "default": 3
+    }
+   }
+  },
+  "Lead": {
+   "about": "Lost. Follows the hero home",
+   "fields": {
+    "brave": {
+     "type": "number",
+     "default": 1
+    }
+   }
+  },
+  "Pushed": {
+   "about": "Can be rolled",
+   "fields": {
+    "weight": {
+     "type": "number",
+     "default": 1
+    }
+   }
+  },
+  "Holds": {
+   "about": "Somebody is caught inside",
+   "fields": {
+    "tight": {
+     "type": "flag",
+     "default": true
+    }
+   }
+  },
+  "Watches": {
+   "about": "Sweeps the ground with its eyes",
+   "fields": {
+    "range": {
+     "type": "number",
+     "default": 9,
+     "min": 1,
+     "max": 40,
+     "edit": true,
+     "label": "How far it sees"
+    },
+    "angle": {
+     "type": "number",
+     "default": 0.42
+    },
+    "pace": {
+     "type": "number",
+     "default": 0.7
+    },
+    "sweep": {
+     "type": "number",
+     "default": 1.1
+    }
+   }
+  },
+  "Hides": {
+   "about": "A fox can hide in it",
+   "fields": {
+    "well": {
+     "type": "flag",
+     "default": true
+    }
+   }
+  },
+  "Needs": {
+   "about": "Gets hungry, thirsty and tired",
+   "fields": {
+    "food": {
+     "type": "number",
+     "default": 0.2,
+     "min": 0,
+     "max": 5,
+     "edit": true,
+     "label": "Hunger"
+    },
+    "drink": {
+     "type": "number",
+     "default": 0.26,
+     "min": 0,
+     "max": 5,
+     "edit": true,
+     "label": "Thirst"
+    },
+    "rest": {
+     "type": "number",
+     "default": 0.14,
+     "min": 0,
+     "max": 5,
+     "edit": true,
+     "label": "Tiredness"
+    }
+   }
+  },
+  "Food": {
+   "about": "Can be eaten",
+   "fields": {
+    "food": {
+     "type": "number",
+     "default": 20
+    },
+    "drink": {
+     "type": "number",
+     "default": 0
+    },
+    "warm": {
+     "type": "number",
+     "default": 0
+    }
+   }
+  },
+  "Carry": {
+   "about": "Fits in the pack",
+   "fields": {
+    "icon": {
+     "type": "text",
+     "default": ""
+    }
+   }
+  },
+  "Picks": {
+   "about": "Food or herbs grow on it",
+   "fields": {
+    "item": {
+     "type": "type",
+     "to": "Item",
+     "default": ""
+    },
+    "prompt": {
+     "type": "text",
+     "default": "Pick"
+    },
+    "left": {
+     "type": "number",
+     "default": 3
+    }
+   }
+  },
+  "Prey": {
+   "about": "Caught with a pounce",
+   "fields": {
+    "item": {
+     "type": "type",
+     "to": "Item",
+     "default": ""
+    }
+   }
+  },
+  "Pile": {
+   "about": "Bursts when a fox lands on it",
+   "fields": {
+    "item": {
+     "type": "type",
+     "to": "Item",
+     "default": ""
+    }
+   }
+  },
+  "Rests": {
+   "about": "A good place to sleep",
+   "fields": {
+    "soft": {
+     "type": "number",
+     "default": 1
+    }
+   }
+  },
+  "Struck": {
+   "about": "Answers to a tail",
+   "fields": {
+    "line": {
+     "type": "text",
+     "default": ""
+    },
+    "opens": {
+     "type": "type",
+     "to": "Object",
+     "default": ""
+    }
+   }
+  },
+  "Secret": {
+   "about": "Not on any map",
+   "fields": {
+    "title": {
+     "type": "text",
+     "default": ""
+    },
+    "line": {
+     "type": "text",
+     "default": ""
+    }
+   }
+  },
+  "Wear": {
+   "about": "The fox can wear it",
+   "fields": {
+    "slot": {
+     "type": "choice",
+     "of": [
+      "head",
+      "back"
+     ],
+     "default": "head"
+    },
+    "at": {
+     "type": "vec3",
+     "default": [
+      0,
+      0,
+      0
+     ]
+    },
+    "size": {
+     "type": "number",
+     "default": 1
+    }
+   }
+  },
+  "Spot": {
+   "about": "Where it is on the world map",
+   "fields": {
+    "x": {
+     "type": "number",
+     "default": 50
+    },
+    "y": {
+     "type": "number",
+     "default": 50
+    },
+    "icon": {
+     "type": "text",
+     "default": ""
+    }
+   }
+  },
+  "Spins": {
+   "about": "Turns when water runs",
+   "fields": {
+    "pace": {
+     "type": "number",
+     "default": 1
+    }
+   }
+  },
+  "Fur": {
+   "about": "Soft all over",
+   "fields": {
+    "length": {
+     "type": "number",
+     "default": 0.03,
+     "min": 0,
+     "max": 0.3,
+     "edit": true,
+     "label": "Fur length"
+    }
+   }
+  },
+  "StarDoor": {
+   "about": "A door between the stars",
+   "fields": {
+    "home": {
+     "type": "flag",
+     "default": false
+    }
+   }
+  },
+  "Body": {
+   "about": "What makes this body different from a fox",
+   "fields": {
+    "dye": {
+     "type": "map",
+     "default": {}
+    },
+    "ears": {
+     "type": "vec3",
+     "default": [
+      1,
+      1,
+      1
+     ]
+    },
+    "earsApart": {
+     "type": "number",
+     "default": 1
+    },
+    "head": {
+     "type": "number",
+     "default": 1
+    },
+    "girth": {
+     "type": "number",
+     "default": 1
+    },
+    "tall": {
+     "type": "number",
+     "default": 1
+    },
+    "legs": {
+     "type": "number",
+     "default": 1
+    },
+    "tail": {
+     "type": "map",
+     "default": {}
+    },
+    "mask": {
+     "type": "flag",
+     "default": false
+    },
+    "tufts": {
+     "type": "flag",
+     "default": false
+    }
+   }
+  },
+  "Lesson": {
+   "about": "What a teacher says, step by step",
+   "fields": {
+    "list": {
+     "type": "map",
+     "default": {}
+    }
+   }
+  },
+  "Hero": {
+   "about": "Somebody you can be",
+   "fields": {
+    "icon": {
+     "type": "text",
+     "default": ""
+    },
+    "line": {
+     "type": "text",
+     "default": ""
+    }
+   }
+  },
+  "Relay": {
+   "about": "Light comes in here, and goes on",
+   "fields": {
+    "lamp": {
+     "type": "flag",
+     "default": false
+    },
+    "source": {
+     "type": "flag",
+     "default": false
+    },
+    "head": {
+     "type": "number",
+     "default": 4.6
+    }
+   }
+  },
+  "Hurt": {
+   "about": "Do not touch",
+   "fields": {
+    "radius": {
+     "type": "number",
+     "default": 1
+    },
+    "height": {
+     "type": "number",
+     "default": 1.1
+    },
+    "cost": {
+     "type": "number",
+     "default": 11
+    },
+    "why": {
+     "type": "text",
+     "default": "thorns"
+    }
+   }
+  },
+  "Bounce": {
+   "about": "Throws you up",
+   "fields": {
+    "power": {
+     "type": "number",
+     "default": 13
+    },
+    "radius": {
+     "type": "number",
+     "default": 1.3
+    }
+   }
+  },
+  "Vent": {
+   "about": "Hot air, now and then",
+   "fields": {
+    "every": {
+     "type": "number",
+     "default": 5
+    },
+    "lasts": {
+     "type": "number",
+     "default": 1.5
+    },
+    "power": {
+     "type": "number",
+     "default": 12.5
+    }
+   }
+  },
+  "Swarm": {
+   "about": "Bees, and what they guard",
+   "fields": {
+    "secs": {
+     "type": "number",
+     "default": 8
+    },
+    "item": {
+     "type": "text",
+     "default": "HoneyJar"
+    }
+   }
+  },
+  "Falls": {
+   "about": "Something loose up there",
+   "fields": {
+    "every": {
+     "type": "number",
+     "default": 7
+    },
+    "body": {
+     "type": "text",
+     "default": "FallenRock"
+    },
+    "why": {
+     "type": "text",
+     "default": "rock"
+    }
+   }
+  },
+  "Boost": {
+   "about": "Eat it and be somebody else for a while",
+   "fields": {
+    "id": {
+     "type": "text",
+     "default": ""
+    },
+    "title": {
+     "type": "text",
+     "default": ""
+    },
+    "text": {
+     "type": "text",
+     "default": ""
+    },
+    "secs": {
+     "type": "number",
+     "default": 25
+    },
+    "size": {
+     "type": "number",
+     "default": 1
+    },
+    "run": {
+     "type": "number",
+     "default": 1
+    },
+    "jump": {
+     "type": "number",
+     "default": 1
+    },
+    "glide": {
+     "type": "number",
+     "default": 1
+    },
+    "flaps": {
+     "type": "number",
+     "default": 0
+    },
+    "smash": {
+     "type": "flag",
+     "default": false
+    },
+    "stone": {
+     "type": "flag",
+     "default": false
+    }
+   }
+  }
+ },
+ "relations": {
+  "touches": {
+   "from": "Object",
+   "to": "Object",
+   "say": "has to do with"
+  },
+  "looks_like": {
+   "from": "Object",
+   "to": "Shape",
+   "max": 1,
+   "say": "looks like"
+  },
+  "wears": {
+   "from": "Object",
+   "to": "Shape",
+   "say": "wears"
+  },
+  "fears": {
+   "is": "touches",
+   "from": "Living",
+   "to": "Living",
+   "say": "runs from",
+   "fields": {
+    "distance": {
+     "type": "number",
+     "default": 6,
+     "min": 0,
+     "max": 60
+    }
+   }
+  },
+  "flees_from": {
+   "is": "touches",
+   "from": "Living",
+   "to": "Living",
+   "max": 1,
+   "live": true,
+   "say": "is running from"
+  },
+  "eats": {
+   "is": "touches",
+   "from": "Living",
+   "to": "Object",
+   "say": "eats"
+  },
+  "shelters_under": {
+   "is": "touches",
+   "from": "Living",
+   "to": "Object",
+   "say": "shelters under"
+  },
+  "shelters_at": {
+   "is": "touches",
+   "from": "Living",
+   "to": "Object",
+   "max": 1,
+   "live": true,
+   "say": "is sheltering at"
+  },
+  "follows": {
+   "is": "touches",
+   "from": "Living",
+   "to": "Living",
+   "max": 1,
+   "live": true,
+   "say": "is following"
+  },
+  "carries": {
+   "is": "touches",
+   "from": "Living",
+   "to": "Object",
+   "live": true,
+   "say": "carries"
+  },
+  "guards": {
+   "is": "touches",
+   "from": "Object",
+   "to": "Object",
+   "say": "keeps"
+  },
+  "knows": {
+   "is": "touches",
+   "from": "Living",
+   "to": "Living",
+   "say": "knows"
+  },
+  "loves": {
+   "is": "knows",
+   "from": "Living",
+   "to": "Living",
+   "both": true,
+   "say": "loves"
+  },
+  "cares_for": {
+   "is": "knows",
+   "from": "Living",
+   "to": "Living",
+   "say": "cares for"
+  },
+  "leads_to": {
+   "from": "Place",
+   "to": "Place",
+   "say": "leads to"
+  },
+  "shows": {
+   "from": "Thing",
+   "to": "Film",
+   "max": 1,
+   "say": "plays the scene"
+  },
+  "ends_with": {
+   "from": "Place",
+   "to": "Film",
+   "max": 1,
+   "say": "ends with the scene"
+  },
+  "visits": {
+   "is": "touches",
+   "from": "Living",
+   "to": "Object",
+   "say": "goes to",
+   "fields": {
+    "secs": {
+     "type": "number",
+     "default": 6
+    },
+    "does": {
+     "type": "text",
+     "default": "look"
+    }
+   }
+  },
+  "perches_on": {
+   "is": "touches",
+   "from": "Living",
+   "to": "Object",
+   "say": "sits on"
+  },
+  "plays_with": {
+   "is": "knows",
+   "from": "Living",
+   "to": "Living",
+   "say": "plays with"
+  },
+  "heads_for": {
+   "is": "touches",
+   "from": "Living",
+   "to": "Object",
+   "max": 1,
+   "live": true,
+   "say": "is on the way to"
+  },
+  "enters": {
+   "from": "Structure",
+   "to": "Dimension",
+   "max": 1,
+   "say": "opens into"
+  },
+  "needs_skill": {
+   "from": "Skill",
+   "to": "Skill",
+   "loops": false,
+   "say": "needs"
+  },
+  "has_task": {
+   "from": "Place",
+   "to": "Task",
+   "say": "asks you to"
+  },
+  "has_side": {
+   "from": "Place",
+   "to": "Task",
+   "say": "also asks you to"
+  },
+  "after": {
+   "from": "Task",
+   "to": "Task",
+   "loops": false,
+   "say": "comes after"
+  },
+  "opens": {
+   "is": "touches",
+   "from": "Object",
+   "to": "Place",
+   "max": 1,
+   "say": "opens"
+  },
+  "gives": {
+   "from": "Place",
+   "to": "Item",
+   "say": "gives you"
+  },
+  "sends_water_to": {
+   "from": "Place",
+   "to": "Place",
+   "say": "sends water to"
+  },
+  "shines_to": {
+   "from": "Structure",
+   "to": "Structure",
+   "say": "can send light to",
+   "fields": {
+    "right": {
+     "type": "flag",
+     "default": false
+    }
+   }
+  }
+ },
+ "types": {
+  "Thing": {
+   "abstract": true,
+   "about": "Everything there is."
+  },
+  "Trait": {
+   "is": "Thing",
+   "abstract": true,
+   "about": "A quality that can be shared by very different things."
+  },
+  "Asset": {
+   "is": "Thing",
+   "abstract": true,
+   "about": "Something made once and used many times.",
+   "needs": [
+    "Credit"
+   ],
+   "set": {
+    "Credit": {}
+   }
+  },
+  "Material": {
+   "is": "Asset",
+   "abstract": true,
+   "needs": [
+    "Paint"
+   ],
+   "about": "A color and surface."
+  },
+  "Shape": {
+   "is": "Asset",
+   "abstract": true,
+   "needs": [
+    "Parts"
+   ],
+   "about": "A form built from parts."
+  },
+  "Object": {
+   "is": "Thing",
+   "abstract": true,
+   "about": "Something that can be in the world.",
+   "set": {
+    "Look": {}
+   }
+  },
+  "Living": {
+   "is": "Object",
+   "abstract": true,
+   "about": "It is alive."
+  },
+  "Scenery": {
+   "is": "Object",
+   "abstract": true,
+   "about": "It stands still."
+  },
+  "Item": {
+   "is": "Object",
+   "abstract": true,
+   "about": "It can be found and carried."
+  },
+  "Structure": {
+   "is": "Scenery",
+   "abstract": true,
+   "about": "Somebody built it.",
+   "set": {
+    "Look": {
+     "vary": 0
+    }
+   }
+  },
+  "Place": {
+   "is": "Thing",
+   "abstract": true,
+   "about": "Somewhere to be.",
+   "needs": [
+    "Terrain",
+    "Sky"
+   ]
+  },
+  "Glowing": {
+   "is": "Trait",
+   "abstract": true,
+   "about": "Gives light.",
+   "set": {
+    "Look": {
+     "glow": 1.2
+    }
+   }
+  },
+  "Skittish": {
+   "is": "Trait",
+   "abstract": true,
+   "about": "Rests little and turns fast.",
+   "set": {
+    "Wander": {
+     "rest": 0.25
+    },
+    "Move": {
+     "turn": 9
+    }
+   }
+  },
+  "Weatherwise": {
+   "is": "Trait",
+   "abstract": true,
+   "about": "Feels a storm coming and goes to shelter.",
+   "set": {
+    "Signal": {
+     "before": 25
+    }
+   }
+  },
+  "Flying": {
+   "is": "Trait",
+   "abstract": true,
+   "about": "Lives in the air.",
+   "set": {
+    "Fly": {
+     "height": 6
+    }
+   }
+  },
+  "Snowborn": {
+   "is": "Trait",
+   "abstract": true,
+   "about": "White coat, hardly feels the cold.",
+   "set": {
+    "Look": {
+     "whiten": 0.85
+    }
+   }
+  },
+  "Companion": {
+   "is": "Trait",
+   "abstract": true,
+   "about": "Walks beside someone.",
+   "set": {
+    "Follow": {}
+   }
+  },
+  "Skill": {
+   "is": "Thing",
+   "abstract": true,
+   "about": "A small change to the hero. Skills need other skills, so they form a graph.",
+   "needs": [
+    "Skill"
+   ]
+  },
+  "Film": {
+   "is": "Thing",
+   "abstract": true,
+   "about": "A scene played in the world itself.",
+   "needs": [
+    "Shots"
+   ]
+  },
+  "Task": {
+   "is": "Thing",
+   "abstract": true,
+   "about": "Something the story asks of you.",
+   "needs": [
+    "Task"
+   ]
+  },
+  "Neighbour": {
+   "is": "Trait",
+   "abstract": true,
+   "about": "Has a home, things to do, and something to say.",
+   "needs": [
+    "Act"
+   ],
+   "set": {
+    "Act": {
+     "prompt": "Talk"
+    },
+    "Wander": {
+     "radius": 3,
+     "rest": 0.6
+    }
+   }
+  },
+  "Lost": {
+   "is": "Trait",
+   "abstract": true,
+   "about": "Waits to be brought home.",
+   "set": {
+    "Lead": {},
+    "Wander": {
+     "radius": 1.5,
+     "rest": 0.7
+    },
+    "Look": {
+     "glow": 0.35,
+     "halo": "#ffe9a8"
+    }
+   }
+  }
+ }
+}

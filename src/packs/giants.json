@@ -1,0 +1,41 @@
+{
+ "id": "giants",
+ "version": "1.0.0",
+ "title": "Big cousins",
+ "about": "One change to Mammal makes every deer and rabbit huge. Foxes keep their own size, because Fox sets its own.",
+ "optional": true,
+ "needs": [
+  "basin"
+ ],
+ "types": {},
+ "patches": {
+  "Mammal": {
+   "set": {
+    "Look": {
+     "size": 2.6
+    }
+   }
+  },
+  "Rabbit": {
+   "set": {
+    "Look": {
+     "size": 4
+    }
+   }
+  },
+  "Mushroom": {
+   "set": {
+    "Look": {
+     "size": 7
+    }
+   }
+  },
+  "Flower": {
+   "set": {
+    "Look": {
+     "size": 3
+    }
+   }
+  }
+ }
+}

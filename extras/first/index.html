@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The first telling: The Lamp on the Mountain</title><meta name="description" content="A fox story you can play, and a game world you can open up and look inside.">
+<meta property="og:title" content="The Lamp on the Mountain"><meta property="og:description" content="A fox story you can play, and a game world you can open up and look inside."><meta name="theme-color" content="#143a35">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 5l7 5h10l7-5-2 14-10 9L6 19z' fill='%23f26b21'/><path d='M16 28l-6-8 6 2 6-2z' fill='%23fff1cf'/></svg>">
+<link rel="stylesheet" href="./style.css"><script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script></head>
+<body><canvas id="view" aria-label="The game world" tabindex="0"></canvas><div id="veil"></div>
+<header id="top" hidden><div><b id="placeName"></b><span id="task"></span></div><div id="lights" aria-live="polite"></div></header>
+<div id="warm" hidden><span>Warmth</span><i><u></u></i></div>
+<p id="line" role="status"></p>
+<nav id="bar" hidden><button id="hold">Pause</button><button id="inside">Look inside</button><button id="watch" aria-pressed="false">Watch</button><button id="sound" aria-pressed="false">Sound: off</button><button id="share">Share</button></nav>
+<button id="jump" hidden>Jump</button>
+<main id="card"></main>
+<aside id="panel" hidden aria-label="Look inside"><div id="tabs" role="tablist"></div><button id="close" aria-label="Close">Close</button><section id="page"></section></aside>
+<script type="module" src="./app.mjs"></script></body></html>

@@ -1,0 +1,25 @@
+# The whole site on one server, on any provider that gives you a machine with Docker:
+#   DOMAIN=games.example.com docker compose up -d
+# Caddy fetches and renews the certificate by itself. Point the domain's A record at this machine first.
+# Try it at home without a domain:  docker compose up games   and open http://localhost:8080
+services:
+  games:
+    image: ${IMAGE:-teleion-games:dev}
+    build: ../..
+    restart: unless-stopped
+    environment: {TRUST_PROXY: "1", PUBLIC_ORIGIN: "${PUBLIC_ORIGIN:-}"}
+    volumes: ["games:/data"]
+    ports: ["127.0.0.1:8080:8080"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 5s
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN:-localhost} --to games:8080
+    ports: ["80:80", "443:443"]
+    volumes: ["certificates:/data"]
+    depends_on: {games: {condition: service_healthy}}
+volumes: {games: {}, certificates: {}}
