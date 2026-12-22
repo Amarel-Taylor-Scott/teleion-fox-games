@@ -38,7 +38,8 @@ export function party(A,net){
   const inBox=box=>{let yaw=null;return(v,dt)=>{const p=W().player,b=box.getBoundingClientRect();yaw??=p.rot;let d=(p.rot-yaw+PI)%(2*PI);if(d<0)d+=2*PI;yaw+=(d-PI)*min(1,dt*1.6);const r=8.5,x=p.x+sin(yaw)*r,z=p.z+cos(yaw)*r;v.cam.position.set(x,max(p.y+4,W().land.height(x,z)+1),z);v.cam.fov=50;v.cam.aspect=b.width/b.height;v.cam.lookAt(p.x,p.y+.8,p.z);v.cam.setViewOffset(b.width,b.height,-b.left,-b.top,innerWidth,innerHeight)}};
 
   // ---- the board in the world
-  const pos=(n,i)=>{const q=B.spaces[n],a=i*PI/4+.4;return{x:q.x+cos(a)*.85,z:q.z+sin(a)*.85,y:bw.land.height(q.x,q.z)+(q.y??0)+.3}};
+  // who shares a space stands side by side, facing the way on; five and more make two rows. Nobody stands inside somebody
+  const pos=(n,i)=>{const q=B.spaces[n],z=B.spaces[q.next[0]]??q,here=(net.room?.players??[]).filter(p=>p.at===n||p.i===i).map(p=>p.i).sort((a,b)=>a-b),k=Math.max(0,here.indexOf(i)),all=Math.max(1,here.length),rows=all>4?2:1,per=Math.ceil(all/rows),row=Math.floor(k/per),inRow=Math.min(per,all-row*per),side=(k%per-(inRow-1)/2)*.68,back=rows>1?(row-.5)*1.8:0,l=hypot(z.x-q.x,z.z-q.z)||1,ux=(z.x-q.x)/l,uz=(z.z-q.z)/l;return{x:q.x-uz*side-ux*back,z:q.z+ux*side-uz*back,y:bw.land.height(q.x,q.z)+(q.y??0)+.3}};
   const big=look=>onto().part(look,'Look')?.size??1;
   const paint=(f,i)=>{if(!f)return;const seen=new Set();f.root.traverse(m=>{if(!m.isMesh||!(m.material?.map||m.userData.fur)||seen.has(m.material))return;seen.add(m.material);m.material.color.multiply(m.material.color.clone().set(COAT[i]))})};
   const redraw=(...types)=>{for(const s of view.sets)if(!types.length||types.includes(s.im.userData.type)||types.some(t=>typeof t==='function'&&t(s)))view.place(s)};

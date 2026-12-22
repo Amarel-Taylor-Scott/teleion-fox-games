@@ -10,6 +10,7 @@ Each one asks one question a player would ask, measures it, and fails loudly. `t
 | Whole game | Can every land and small game be finished? | `tests/all` |
 | Continuity | Are people where the story says? One name for one person? Are the numbers true? | `tests/continuity`, `docs/CONTINUITY.md` |
 | Newcomer | Does every door begin with the lesson and lead to what was chosen? | `tests/newcomer.py` |
+| Lesson | Can the first lesson be finished through the real pages? | `tests/lesson_look.py` |
 | Start | One question at a time, at most four answers, nothing cut off? | `tests/front_look.py` |
 | Front page | Do search, kinds and links work at four sizes? | `tests/gallery_look.py` |
 | Side games | Start, end, lose, pause, sound, touch, way back? | `tests/extras_look.py` |

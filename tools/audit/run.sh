@@ -11,6 +11,7 @@ do_ hosting    node --test tests/container.test.mjs tests/address.test.mjs tests
 do_ links      python3 tools/audit/links.py "$U/"
 do_ start      python3 tests/front_look.py "$U/fox" $O/front look
 do_ newcomers  python3 tests/newcomer.py "$U/fox" $O/new
+do_ lesson     python3 tests/lesson_look.py "$U/fox"
 do_ front_page python3 tests/gallery_look.py "$U/"
 do_ side_games python3 tests/extras_look.py "$U"
 do_ rooms      node tests/room_look.mjs "$U"

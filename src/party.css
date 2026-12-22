@@ -45,3 +45,4 @@
 .p-page.side{padding-bottom:0}.p-page.side>.go{background:linear-gradient(0deg,#0c2723 70%,#0c272300);padding:22px 0 14px;margin-top:0}
 
 .p-page>.go:last-child{position:sticky;bottom:0;z-index:2;background:linear-gradient(0deg,#0c2723 72%,#0c272300);padding:20px 0 14px}
+.p-page>button.go,.p-page.side>button.go,.p-page>button.go:last-child{background:var(--ember);padding:18px 28px}.p-page>button.go:hover{background:#ffb35f}.p-page>button.go:disabled{background:#3a5a52;color:#fff4dd}

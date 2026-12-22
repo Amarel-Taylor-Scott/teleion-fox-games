@@ -115,19 +115,23 @@ function brush(parent,mat){
   const g=mesh.geometry,attr=g.attributes.position,src=attr.array.slice();
   attr.setUsage(T.DynamicDrawUsage);g.boundingSphere=new T.Sphere(V(0,0,.66),1.47);
   const centers=Array.from({length:rings},()=>new T.Vector3());
-  const dir=V(0,0,0),right=V(0,0,0),up=V(0,0,0);
-  return (t,phase,run,jump,lean,hero)=>{
+  const dir=V(0,0,0),right=V(0,0,0),up=V(0,0,0),yaws=new Float32Array(rings);
+  return (t,phase,run,jump,lean,hero,rest=0,tuck=0,flat=false,back=1e9)=>{
     // Integrate fixed-length sections so the plume bends without stretching.
     for(let i=1;i<rings;i++){
       const q=i/(rings-1);
-      const yaw=(hero?-.73:.12)*(1.2-q)+.35*sin(2.5*t-q*2.7)*(.52+q)+run*.155*sin(phase-q*2.7)-lean*.65*q+jump*.19;
-      const pitch=(-.77+1.45*q)*(1-run*.8)+sin(3*t-q*3)*.125+run*.18*sin(phase-2.35*q)+jump*(.18-.31*q)+curl*(1.75-1.15*q-(-.77+1.45*q)*(1-run*.8))*(1-.45*run);
+      let yaw=(hero?-.73:.12)*(1.2-q)+.35*sin(2.5*t-q*2.7)*(.52+q)+run*.155*sin(phase-q*2.7)-lean*.65*q+jump*.19;
+      let pitch=(-.77+1.45*q)*(1-run*.8)+sin(3*t-q*3)*.125+run*.18*sin(phase-2.35*q)+jump*(.18-.31*q)+curl*(1.75-1.15*q-(-.77+1.45*q)*(1-run*.8))*(1-.45*run);
+      if(rest>0){const k=clamp(q*1.9);yaw+=(PI*k*k*(3-2*k)+.04*sin(t*1.3-q*2)-yaw)*rest;pitch+=(-.5*(1-clamp(q*3))-pitch)*rest}
+      if(tuck>0){yaw*=1-tuck;pitch+=(-.5-2.9*clamp(q*1.5)-pitch)*tuck}
+      yaws[i]=yaw;
       dir.set(sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch));
-      centers[i].copy(centers[i-1]).addScaledVector(dir,LEN/(rings-1));
+      centers[i].copy(centers[i-1]).addScaledVector(dir,LEN/(rings-1));if(flat)centers[i].y=Math.max(centers[i].y,-.66+profile[i]*.9);
+      const over=centers[i].z+.446+profile[i]-back;if(over>0){centers[i].z-=over;centers[i].y+=over}
     }
     for(let i=0;i<rings;i++){
       dir.subVectors(centers[Math.min(i+1,rings-1)],centers[Math.max(i-1,0)]).normalize();
-      right.set(dir.z,0,-dir.x).normalize();up.crossVectors(dir,right);
+      if(tuck>0)right.set(cos(yaws[i]),0,-sin(yaws[i]));else right.set(dir.z,0,-dir.x).normalize();up.crossVectors(dir,right);
       for(let j=0;j<n;j++){
         const k=3*(i*n+j),x=src[k],y=src[k+1],z=src[k+2]-i*LEN/(rings-1);
         for(let a=0;a<3;a++)attr.array[k+a]=centers[i].getComponent(a)+x*right.getComponent(a)+y*up.getComponent(a)+z*dir.getComponent(a);
@@ -203,6 +207,7 @@ export function makeFox(body=null){
       [s*.105,.335,-.01,.003,.005,coal]],10);
     pin.lock([s*.009,.059,-.103],[s*.049,.165,-.096],.042,ivory,warm);
     pin.lock([s*.062,.064,-.099],[s*.097,.138,-.112],.033,ivory,amber);
+    if(BODY.tufts)for(let j=0;j<3;j++)pin.lock([s*(.1+.018*j),.33,.03],[s*(.14+.055*j),.76-.08*j,.1],.05,fur,copper); // on the ear, so they turn with it
     pin.mount(ear,'Velvet ear '+s,matte);
     const eye=group(neck,'Blink '+s,s*.163,.025,-.231);eyes.push(eye);
     eye.rotation.y=-s*.475;eye.rotation.z=s*.069;
@@ -215,7 +220,6 @@ export function makeFox(body=null){
       .oval(.006,-.058,-.046,.012,.005,.006,0xffb947,8).mount(eye,'Reflected lantern '+s,glint).castShadow=false;
   }
   if(BODY.mask)for(const s of [-1,1]){crown.oval(s*.185,.012,-.196,.15,.098,.068,ink);crown.oval(s*.3,-.04,-.1,.1,.075,.1,ink)}
-  if(BODY.tufts)for(const s of [-1,1])for(let j=0;j<3;j++)crown.lock([s*(.22+.03*j),.36,.01],[s*(.25+.04*j),.62-.05*j,.05],.03,fur,copper);
   crown.lock([-.027,.247,-.044],[.117,.335,.121],.068,fur,flame);
   crown.lock([.04,.221,.012],[.184,.303,.143],.049,flame,amber);
   crown.mount(neck,'Mask, whisker pads and split ruff',matte);
@@ -275,7 +279,7 @@ export function makeFox(body=null){
   // leaves the ground still moving back, and meets it already moving back
   const swing=(h,m,u)=>h*(4*u*u*u-6*u*u+1)+m*(2*u*u*u-3*u*u+u);
   let turns=0,before=null;
-  const pose=({time=0,distance=0,speed=0,pace=speed,air=0,lean=0,hero=false,swim=0}={})=>{
+  const pose=({time=0,distance=0,speed=0,pace=speed,air=0,lean=0,hero=false,swim=0,rest=0,tuck=0,flat=false,back=1e9}={})=>{ // rest: lying curled up, 0 to 1. tuck: rolled into a ball, 0 to 1. flat: the ground is right under the feet, the tail stays on it. back: how much room there is behind, the tail bends up before it
     const run=hero?0:clamp(speed/2.9),jump=clamp(air),stride=run*(1-jump);
     const cycle=clamp(.95+.42*pace,.95,3.74),stance=Math.min(.64,.84/cycle),go=clamp(pace/.4)*(1-jump)*(hero?0:1)*(1-.45*swim),g0=clamp((pace-2.6)/2),gallop=g0*g0*(3-2*g0);
     if(before!==null&&Math.abs(distance-before)<2)turns+=(distance-before)/cycle;before=distance;
@@ -283,12 +287,14 @@ export function makeFox(body=null){
     const bank=clamp(lean,-1,1);
     const sway=sin(phase+.87),bob=.041*stride*sway+.0095*breathe*(1-run);
     const pitch=.059*stride*sin(phase+.41)+jump*.041;
-    torso.position.set(.03*bank,bob,0);
+    torso.position.set(.03*bank,bob-.33*rest,0);
     torso.rotation.set(pitch,bank*-.095,-bank*.125);
-    torso.scale.set(girth*(1+.012*breathe*(1-run)),tall,1+.023*cos(phase)*stride);neck.scale.set(headSize/girth,headSize/tall,headSize);
+    torso.scale.set(girth*(1+.012*breathe*(1-run)),tall,(1+.023*cos(phase)*stride)*(1-.2*tuck));neck.position.set(0,1.041-.24*rest-.3*tuck,-.611-.1*rest+.06*tuck);neck.scale.set(headSize/girth,headSize/tall,headSize);
     neck.rotation.set(.018+.082*stride*cos(phase+1.03)+.11*jump+(hero?.024*sin(2*time):0),
       hero?-.124+.087*sin(time*1.2):-.19*bank+.031*stride*sin(phase),
       (hero?.112+.067*sin(time*.94):-.074*bank)-.033*stride*sway);
+    if(rest>0){neck.rotation.x+=(-.12-neck.rotation.x)*rest;neck.rotation.y+=(-.95+.03*breathe-neck.rotation.y)*rest;neck.rotation.z+=(.1-neck.rotation.z)*rest}
+    if(tuck>0){neck.rotation.x+=(-1.35-neck.rotation.x)*tuck;neck.rotation.y*=1-tuck;neck.rotation.z*=1-tuck}
     const pulse=(period,at,duration)=>Math.max(0,1-Math.abs(time%period-at)/duration);
     const close=Math.max(pulse(4.97,2.32,.115),pulse(8.27,6.56,.097));
     for(const eye of eyes)eye.scale.y=1-.945*close;
@@ -299,7 +305,7 @@ export function makeFox(body=null){
         -s*(.038+.058*run+.093*flick)+.034*sin(time*2+s));
     }
     bell.rotation.set(-.2-.21*stride*cos(phase+.86),0,.47*bank+.13*sin(phase)*stride);
-    wag(time,phase,run,jump,bank,hero);
+    wag(time,phase,run,jump,bank,hero,rest,tuck,flat,back);
     torso.updateMatrix();
     for(const {hip,knee,ankle,distal,paw,hock,a,b,front,s} of legs){
       resting.set(s*(front?.146:.155),.671,front?-.396:.377).applyMatrix4(torso.matrix);
@@ -314,8 +320,10 @@ export function makeFox(body=null){
       // Outside–inside pass during collection keeps the rear paws off the heels.
       hip.position.x+=s*(front?-.018:.044)*high*lift;
       if(!front)dz+=high*lift*.082;
-      if(hero)dz+=(front?.071:-.045)*s;
-      const footY=.056+lift*(front?.236:.193)*high+jump*(front?.166:.122);
+      if(hero)dz+=(front?.071:-.045)*s*(1-rest);
+      if(rest>0)dz-=(front?.16:.1)*rest;
+      if(tuck>0)dz+=((front?.2:-.24)-dz)*tuck;
+      const footY=.056+.3*tuck+lift*(front?.236:.193)*high+jump*(front?.166:.122);
       const angle=(front?.1:.575)+.18*high*lift-.28*jump;
       const down=hip.position.y-footY-hock*cos(angle);
       const forward=-dz-hock*sin(angle);

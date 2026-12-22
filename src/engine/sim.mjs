@@ -128,7 +128,8 @@ export class World{
   drop(item,n=1){if(!((this.pack[item]??0)>=n))return false;this.pack[item]-=n;if(!this.pack[item])delete this.pack[item];return true}
   eat(item){const F=this.o.part(item,'Food'),p=this.player;if(!F||!this.drop(item))return false;p.food=min(100,p.food+F.food);p.drink=min(100,p.drink+F.drink);p.warm=min(100,p.warm+F.warm);this.did.eat=true;this.say('eat',{item});return true}
   get active(){return this.tasks.filter(t=>t.state==='on')}
-  hint(){for(const t of this.active.sort((a,b)=>a.side-b.side)){if(t.side&&this.tasks.some(x=>!x.side&&x.state!=='done')&&t!==this.follow)continue;const k=KINDS[t.kind],h=(k.point??k.target)?.call(k,this,t,t.s);if(h)return hypot(h.x-this.player.x,h.z-this.player.z)<(k.point?9:0)?null:h}return this.open&&!this.done&&this.gate?this.gate:null}
+  hint(){if(this.open&&!this.done&&!this.saved&&this.gate&&this.follow?.state!=='on')return this.gate; // the way on comes before favors, unless you chose to follow one
+    for(const t of this.active.sort((a,b)=>a.side-b.side)){if(t.side&&this.tasks.some(x=>!x.side&&x.state!=='done')&&t!==this.follow)continue;const k=KINDS[t.kind],h=(k.point??k.target)?.call(k,this,t,t.s);if(h)return hypot(h.x-this.player.x,h.z-this.player.z)<(k.point?9:0)?null:h}return this.open&&!this.done&&this.gate?this.gate:null}
   near(L,r,ok=()=>true){let b=r,v=null;const p=this.player;for(const e of L)if(e.on&&ok(e)){const d=hypot(e.x-p.x,e.z-p.z);if(d<b){b=d;v=e}}return v}
   step(input={}){
     this.tick++;const t=this.tick*STEP,p=this.player,I=this.heroInfo,dt=STEP;input=this.powers(input,p,I,dt);
@@ -260,8 +261,8 @@ export class World{
     e.y=A.Fly?h+A.Fly.height*(A.Fly.height>3?e.size:1)+sin(t*1.3+e.id)*A.Fly.bob:h+e.hopY
   }
   // everybody makes room for everybody, also while standing. In small games bodies may touch: there it is part of the play
-  room(){const L=this.crowd=this.movers.filter(e=>e.on!==false&&!this.info(e.type).Fly&&!this.info(e.type).Falls);if(this.player&&!L.includes(this.player))L.push(this.player);
-    for(const e of L){if(e===this.player||e.held)continue;const [x,z]=apart(this,e);if(!x&&!z)continue;const ox=e.x,oz=e.z;e.x+=x;e.z+=z;this.push(e,.3);if(this.land.height(e.x,e.z)<this.water-this.wet(e.type)*e.size&&this.land.height(ox,oz)>=this.water-this.wet(e.type)*e.size){e.x=ox;e.z=oz}else e.y+=max(this.land.height(e.x,e.z),this.water-.3)-max(this.land.height(ox,oz),this.water-.3)}}
+  room(){const L=this.crowd=this.movers.filter(e=>e.on!==false&&!this.info(e.type).Falls&&(!this.info(e.type).Fly||e.sit>0&&e.y<this.land.height(e.x,e.z)+.8));if(this.player&&!L.includes(this.player))L.push(this.player);
+    for(const e of L){if(e===this.player||e.held||this.info(e.type).Fly)continue;const [x,z]=apart(this,e);if(!x&&!z)continue;const ox=e.x,oz=e.z;e.x+=x;e.z+=z;this.push(e,.3);if(this.land.height(e.x,e.z)<this.water-this.wet(e.type)*e.size&&this.land.height(ox,oz)>=this.water-this.wet(e.type)*e.size){e.x=ox;e.z=oz}else e.y+=max(this.land.height(e.x,e.z),this.water-.3)-max(this.land.height(ox,oz),this.water-.3)}}
   busy(t){this.busyOf??=new Map();let v=this.busyOf.get(t);if(v===undefined){v=this.o.links(t,'visits').length>0||this.o.links(t,'plays_with').length>0;this.busyOf.set(t,v)}return v}
   spots(t,rel){const k=t+rel;this.spotOf??=new Map();let v=this.spotOf.get(k);if(!v){const ok=new Map();v=this.list.filter(s=>{let b=ok.get(s.type);if(b===undefined)ok.set(s.type,b=!!this.o.between(t,rel,s.type));return b});this.spotOf.set(k,v)}return v}
   shelters(t){this.shade??=new Map();let v=this.shade.get(t);if(!v){const ok=new Map();v=this.list.filter(s=>{let k=ok.get(s.type);if(k===undefined)ok.set(s.type,k=!!this.o.between(t,'shelters_under',s.type));return k});this.shade.set(t,v)}return v}
