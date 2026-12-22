@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-213",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Spring Valley. Trail 13 of 25. From the smallest kit to Grandmother. The first spring at home. Everything is in flower and nobody looks where they are going.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Please send more mud. Ours is finished.",
+ "answer": "Can I keep the tadpole in my bucket. He has promised to be quiet.",
+ "by": "haiku"
+}

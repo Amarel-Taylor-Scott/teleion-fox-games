@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-208",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Spring Valley. Trail 8 of 25. From Moss to Tully. The first spring at home. Everything is in flower and nobody looks where they are going.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Please send more mud. Ours is finished.",
+ "answer": "The big puddle has a frog who yells the time. He is always one minute late.",
+ "by": "haiku"
+}

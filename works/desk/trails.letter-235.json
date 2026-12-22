@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-235",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Far Coast. Trail 10 of 25, a race against a hare. From the lighthouse otter to Kit. Beyond the mountain the land ends. Wet stones, sea wind, and a very long way home.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "We light a small lamp too. It answers yours.",
+ "answer": "The hare says he can swim faster than you. He is wrong, but please bring a float.",
+ "by": "haiku"
+}

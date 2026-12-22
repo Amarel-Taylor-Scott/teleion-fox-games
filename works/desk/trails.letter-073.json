@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-073",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Emberwood. Trail 23 of 25. From a small hedgehog to the kits of Emberwood. The forest that burned and grows again. Round logs roll down the slopes.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The bells ring at noon now. You can hear them from your hill.",
+ "answer": "Your kite is stuck in my oak. It has a tail of bread crumbs.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-258",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Kingdom Road. Trail 8 of 25. From the judge owl to the rabbit warrens. The old road into the Fox Realms, past tall hedges and rolling barrels on market day.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The gate is open. Wipe your paws.",
+ "answer": "The market sold out of turnips before noon. Please keep your carrots in a sack.",
+ "by": "haiku"
+}

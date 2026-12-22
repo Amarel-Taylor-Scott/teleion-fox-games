@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-156",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Frostspine. Trail 6 of 25. From a very cold owl to Miko. Snow and ice on the high pass, and ravines a fox can only glide over.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Bring warm socks. Four of them.",
+ "answer": "I counted forty snowflakes on my beak before breakfast. I have lost count.",
+ "by": "haiku"
+}

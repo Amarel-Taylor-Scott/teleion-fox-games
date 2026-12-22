@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-200",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Sunbeam Canopy. Trail 25 of 25. From Kit to everybody below. High in the great trees, close to the lamp. Bridges, long glides, warm light.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Two of us light it now. It goes much better.",
+ "answer": "I can see the whole forest from here. The little trees look like broccoli.",
+ "by": "haiku"
+}

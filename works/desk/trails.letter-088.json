@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-088",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Firefly Marsh. Trail 13 of 25. From Old Plop to Miko. Night, small lights, and mushrooms that throw you into the air.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Your light is back in its tree. It asks about you.",
+ "answer": "I have a sack of marsh pears. They taste of pepper and make you hum.",
+ "by": "haiku"
+}

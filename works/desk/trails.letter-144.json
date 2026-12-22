@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-144",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Wildlands. Trail 19 of 25. From the owl post to the shepherd. Wide grass, side wind, and herds that cross the path when they please.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "A storm is coming, but a small one.",
+ "answer": "The shepherd's dog has learned to sit. He sits on my letters and then reads them.",
+ "by": "haiku"
+}

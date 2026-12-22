@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-111",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Crystal Caverns. Trail 11 of 25. From the echo to Kit. Under the mountain. The path splits, and both ways sparkle.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Say hello loudly when you come in. The cave likes to answer.",
+ "answer": "The bats are having a party in the high cave. They have asked for cheese and quiet.",
+ "by": "haiku"
+}

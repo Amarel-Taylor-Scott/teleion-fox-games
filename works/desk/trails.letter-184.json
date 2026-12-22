@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-184",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Sunbeam Canopy. Trail 9 of 25. From the swallows to everybody below. High in the great trees, close to the lamp. Bridges, long glides, warm light.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The swallows took the short way. You are still faster.",
+ "answer": "We are flying south early to see the sea. Save us a seat on the warm rock.",
+ "by": "haiku"
+}

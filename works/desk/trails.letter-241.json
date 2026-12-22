@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-241",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Far Coast. Trail 16 of 25. From the lighthouse otter to Tully. Beyond the mountain the land ends. Wet stones, sea wind, and a very long way home.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The sea is very big. I shouted your name and it was polite about it.",
+ "answer": "I counted nine lights over the sea. The tenth is hiding behind a cloud.",
+ "by": "haiku"
+}

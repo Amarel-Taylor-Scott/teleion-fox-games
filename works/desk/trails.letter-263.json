@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-263",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Kingdom Road. Trail 13 of 25. From the market squirrel to the First Lamp. The old road into the Fox Realms, past tall hedges and rolling barrels on market day.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The gate is open. Wipe your paws.",
+ "answer": "The fishmonger has a cough and a big bag of fish. Please bring a handkerchief.",
+ "by": "haiku"
+}

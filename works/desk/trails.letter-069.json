@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-069",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Emberwood. Trail 19 of 25. From a small hedgehog to the kits of Emberwood. The forest that burned and grows again. Round logs roll down the slopes.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I planted a tree for you. It is as tall as my nose.",
+ "answer": "The kits asked me for a story. I told them about the hedgehog who never sleeps, and they fell asleep instead.",
+ "by": "haiku"
+}

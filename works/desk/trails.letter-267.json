@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-267",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Kingdom Road. Trail 17 of 25. From the market squirrel to the First Lamp. The old road into the Fox Realms, past tall hedges and rolling barrels on market day.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "One honey pie, still warm. Do not stop to smell it.",
+ "answer": "My cart has a new wheel made of cheese. It squeaks when it rolls.",
+ "by": "haiku"
+}

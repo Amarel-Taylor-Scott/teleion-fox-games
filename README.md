@@ -11,6 +11,7 @@ A family of fox games on one small engine of our own. No game engine underneath,
 | [Saving the Fox Realms](https://games.teleionlabs.com/fox/#open=kingdom) | Nine dark towers, one small light, mirrors on every hill |
 | [The Lamp on the Mountain](https://games.teleionlabs.com/fox/) | The first story: nine lands, one missing fox |
 | [Land of the day](https://games.teleionlabs.com/fox/#open=today) | A new land every day with two changed rules, the same for everybody |
+| [Fox Trails](https://games.teleionlabs.com/trails/) | A runner with 300 trails in twelve lands, one to three minutes each |
 | [Fox Party](https://games.teleionlabs.com/fox/#open=party) | A board game with 24 small games. Alone or with friends online |
 | [The shared grove](https://games.teleionlabs.com/fox/#open=grove) | Plant a tree. It grows in real days, and strangers can water it |
 | `extras/` | Platformers, a rally, a flying game, a snowstorm and older foxes |
@@ -36,6 +37,9 @@ Then open http://localhost:8080 . Without Docker: Node 22.13 or newer, `npm ci &
 | Hosts | `adapters/` | Cloudflare, or a plain container on any server |
 
 A pack is one JSON file. `src/packs/giants.json` is the shortest: it makes every other animal grow. A **realm** is a place. A **dimension** is a set of laws for a place. All nine dimensions work in every land.
+
+## The workshop
+`works/` holds five engines that make levels, prove them and repair them, and that look for faults. A small model, a person or nobody at all can drive them. Start with [works/README.md](works/README.md).
 
 ## Checks
 

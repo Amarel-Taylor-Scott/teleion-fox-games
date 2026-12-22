@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-083",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Firefly Marsh. Trail 8 of 25. From Dew to Hazel. Night, small lights, and mushrooms that throw you into the air.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Your light is back in its tree. It asks about you.",
+ "answer": "I need a bigger lantern. The one I have only lights my nose.",
+ "by": "haiku"
+}

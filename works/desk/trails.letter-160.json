@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-160",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Frostspine. Trail 10 of 25, a race against a hare. From Old Frost to Miko. Snow and ice on the high pass, and ravines a fox can only glide over.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Tea is ready. It has been ready since yesterday.",
+ "answer": "The hare says he will beat you to the cairn. Bring your longest scarf anyway.",
+ "by": "haiku"
+}

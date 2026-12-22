@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-125",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Crystal Caverns. Trail 25 of 25. From Miko to Old Frost. Under the mountain. The path splits, and both ways sparkle.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The mirrors are clean. My paws are not.",
+ "answer": "This is the last turn before the open sky. Bring the blanket, the snacks and a cushion for the wait.",
+ "by": "haiku"
+}

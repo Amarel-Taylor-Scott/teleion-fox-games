@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-122",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Crystal Caverns. Trail 22 of 25. From Miko to Old Plop. Under the mountain. The path splits, and both ways sparkle.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I took a photograph of the dark. It came out very well.",
+ "answer": "I found an old map of the caves. It shows the way out and a small drawing of a cake.",
+ "by": "haiku"
+}

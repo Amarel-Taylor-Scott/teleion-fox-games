@@ -1,6 +1,6 @@
 import {apart} from './bodies.mjs';
 import {prepare as movesPrepare,before as movesFirst,after as movesAfter,roll as rollNow} from './moves.mjs';
-import {KINDS,watch,careful} from './kinds.mjs';
+import {KINDS,watch,careful} from './kinds.mjs';import {roundOf,lay} from './rounds.mjs';
 // World Foundry simulation. Fixed 60 steps a second, seeded, no drawing. The same seed and input give the same world.
 import {Graph} from './graph.mjs';import {gait} from './gait.mjs';
 export const STEP=1/60, RADIUS=112, LOW=1.7; // solids lower than LOW can be stood on
@@ -43,8 +43,10 @@ export function land(seed,T){
 export class World{
   // A world is one place with its things, its tasks and one hero. Realms and minigames are both places.
   constructor(onto,place,seed='fox',opts={}){
-    this.o=onto;this.place=place;this.seed=seedOf(seed+'|'+place+'|'+(opts.round??0));this.rand=rng(this.seed);
+    this.o=onto;this.place=place;this.seed=seedOf(seed+'|'+place+'|'+(opts.round??0)+(opts.stage===undefined?'':'|round '+opts.stage));this.rand=rng(this.seed);
     for(const [k,c] of [['terrain','Terrain'],['sky','Sky'],['weather','Weather'],['arena','Arena'],['tale','Tale']])this[k]=onto.part(place,c);
+    // played alone, a small game has rounds: see rounds.mjs. Without `stage` nothing here changes
+    const G=this.stage=opts.stage===undefined||!this.arena?null:roundOf(place,onto.part(onto.links(place,'has_task')[0],'Task').kind,opts.stage);if(G){this.round=opts.stage;this.arena={...this.arena,seconds:G.seconds};this.terrain={...this.terrain,...G.terrain};this.sky={...this.sky,...G.sky}}
     if(opts.star){const h=k=>seedOf(opts.star+'#'+k)/4294967296;this.star={address:opts.star,gravity:[.32,.5,.75,1,1.35][floor(h(1)*5)],hue:h(2)};this.terrain={...this.terrain,hills:this.terrain.hills*(.5+h(3)*1.2)}}
     this.land=land(this.seed,{...this.terrain,relief:onto.part(place,'Relief')?.list});this.tick=0;this.events=[];this.list=[];this.rain=0;this.stormIn=Infinity;this.done=false;this.won=new Set(opts.won??[]);this.pack=opts.pack??{};this.found=opts.found??[];this.did={};this.sideDone=new Set(opts.side??[]);this.saved=!!opts.saved;
     const T=this.terrain;this.water=this.saved||T.start_water===0?T.water:T.start_water;this.waterTo=this.water;this.smoke=this.saved?0:this.sky.smoke;this.smokeTo=this.smoke;this.glow=0;this.beam=null;this.scent=0;
@@ -56,12 +58,12 @@ export class World{
     const nest=this.list.find(e=>e.type==='Nest');if(nest){this.nest=nest;nest.on=!!opts.nest;if(opts.nest){[nest.x,nest.z]=opts.nest;nest.y=this.land.height(nest.x,nest.z);if(opts.wake){p.x=nest.x;p.z=nest.z+1.2;p.y=this.land.height(p.x,p.z);this.start=[p.x,p.z]}}}
     this.love=onto.links(p.type,'loves')[0]??null;(opts.company??[]).forEach((c,i)=>this.join(this.add(c,sx-1.4+2.8*i,sz+2)));
     const cage=this.list.find(e=>this.info(e.type).Holds);if(cage&&this.love&&!this.saved&&!opts.company?.length){this.captive=this.add(this.love,cage.x,cage.z,2);this.captive.held=true}
-    this.tasks=[...onto.links(place,'has_task').map(id=>[id,false]),...onto.links(place,'has_side').map(id=>[id,true])].map(([id,side])=>({id,side,...onto.part(id,'Task'),after:onto.links(id,'after'),effect:onto.part(id,'Effect'),n:0,state:'wait'}));
+    this.tasks=[...onto.links(place,'has_task').map(id=>[id,false]),...onto.links(place,'has_side').map(id=>[id,true])].map(([id,side])=>({id,side,...onto.part(id,'Task'),...this.stage?.task,after:onto.links(id,'after'),effect:onto.part(id,'Effect'),n:0,state:'wait'}));
     if(this.saved){for(const t of this.tasks)if(!t.side){t.state='done';t.n=t.count}for(const e of this.list)if(this.info(e.type).Melts)e.on=false}for(const t of this.tasks){if(this.sideDone.has(t.id))t.state='done';if(t.state==='done')continue;t.s={};KINDS[t.kind].prepare?.(this,t,t.s)}
     for(const t of this.tasks)if(opts.finished?.includes(t.id)&&t.state!=='done')this.quiet(t);
     for(const e of this.list){const S=this.info(e.type).Secret;if(S&&this.found.includes(e.type))e.on=false}
     movesPrepare(this);this.index();
-    this.tag=null;this.dims=Object.fromEntries(onto.below('Dimension').map(d=>onto.part(d,'Laws')).map(L=>[L.id,L]));this.law=this.dims.now??{gravity:1,jump:1,glide:1,speed:1,size:1,solid:true};p.size0=p.size;if(this.star)this.dims.now=this.law={...this.law,gravity:this.star.gravity,jump:this.star.gravity<.6?1.2:1};this.time='now';this.turn('now',true);if(!this.arena)for(const e of this.list){const S=this.info(e.type).Shard;if(S&&opts.shards?.[S.of]){e.on=false;e.slept=false;e.got=true}}
+    this.tag=null;this.dims=Object.fromEntries(onto.below('Dimension').map(d=>onto.part(d,'Laws')).map(L=>[L.id,L]));this.law=this.dims.now??{gravity:1,jump:1,glide:1,speed:1,size:1,solid:true};p.size0=p.size;if(this.stage)this.dims.now=this.law={...this.law,...this.stage.law};if(this.star)this.dims.now=this.law={...this.law,gravity:this.star.gravity,jump:this.star.gravity<.6?1.2:1};this.time='now';this.turn('now',true);if(!this.arena)for(const e of this.list){const S=this.info(e.type).Shard;if(S&&opts.shards?.[S.of]){e.on=false;e.slept=false;e.got=true}}
     if(this.pendingJoin)this.join(this.pendingJoin);this.open=this.saved;this.wake()
   }
   index(){const has=c=>this.list.filter(e=>this.info(e.type)[c]);Object.assign(this,{movers:has('Move'),items:has('Collect'),fires:has('Heat'),pads:has('Platform'),acts:has('Act'),portals:has('Portal'),lost:has('Lead'),wells:has('Fills'),burn:has('Burns'),bushes:has('Picks'),prey:has('Prey'),piles:has('Pile'),beds:has('Rests'),hit:has('Struck'),secrets:has('Secret'),gate:this.list.find(e=>this.info(e.type).Gate)});
@@ -74,7 +76,7 @@ export class World{
   add(type,x,z,turnY=0,lift=0){const L=this.info(type).Look,s=(L?.size??1)*(1+(this.rand()-.5)*2*(L?.vary??0)),e={id:this.list.length,type,x,z,y:this.land.height(x,z)+lift,lift,rot:turnY,size:s,home:[x,z],go:0,speed:0,dist:0,seed:this.rand(),on:true,fire:0,char:0,lit:0};if(this.tag){e.when=this.tag.when;e.deed=this.tag.deed}this.list.push(e);return e}
   all(kind){return this.list.filter(e=>this.o.isA(e.type,kind))}
   scatter(scale){
-    const S=this.info(this.place).Scatter?.items??{},placed=new Map(),r=this.rand,T=this.terrain,wet=T.water,key=(x,z)=>floor(x/6)+','+floor(z/6);
+    const S=this.stage?lay(this.info(this.place).Scatter?.items??{},this.stage.items):this.info(this.place).Scatter?.items??{},placed=new Map(),r=this.rand,T=this.terrain,wet=T.water,key=(x,z)=>floor(x/6)+','+floor(z/6);
     const clear=(x,z,g)=>{for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const p of placed.get(key(x+i*6,z+j*6))??[])if(hypot(p[0]-x,p[1]-z)<g+p[2])return false;return true},mark=(x,z,g)=>(placed.get(key(x,z))??placed.set(key(x,z),[]).get(key(x,z))).push([x,z,g]);
     const rank=s=>!s?9:s.at||s.river?0:s.on?2:s.fixed?1:3; // what the story needs is placed before what only decorates
     if(T.shape==='slope')mark(0,T.size*.88,7);else if(this.arena)mark(0,T.shape==='lake'?T.isle:T.size*.55,4);

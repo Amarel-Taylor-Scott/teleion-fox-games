@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-183",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Sunbeam Canopy. Trail 8 of 25. From the lamp keeper to Old Crane. High in the great trees, close to the lamp. Bridges, long glides, warm light.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "You can see nine lands from here, and one of them is your kitchen.",
+ "answer": "The lamp needs a new wick. Could you bring one from the nest on the tallest tree.",
+ "by": "haiku"
+}

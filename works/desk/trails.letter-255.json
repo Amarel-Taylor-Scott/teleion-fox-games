@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-255",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Kingdom Road. Trail 5 of 25, lost kits wait on the way. From the market squirrel to the First Lamp. The old road into the Fox Realms, past tall hedges and rolling barrels on market day.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The market closes at dusk. Save me a plum.",
+ "answer": "A lost kit is sitting on my barrow and will not get off. Please come and take him home.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-168",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Frostspine. Trail 18 of 25. From a very cold owl to Miko. Snow and ice on the high pass, and ravines a fox can only glide over.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "From up here your valley looks like one small lamp.",
+ "answer": "My sister laid three eggs in a snowbank. They are cold and proud.",
+ "by": "haiku"
+}

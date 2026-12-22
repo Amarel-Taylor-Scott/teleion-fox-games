@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-079",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Firefly Marsh. Trail 4 of 25. From Dew to Hazel. Night, small lights, and mushrooms that throw you into the air.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The big mushroom is free on Tuesdays.",
+ "answer": "The mushrooms threw my cousin into a tree. She is fine, but she is still up there.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-074",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Emberwood. Trail 24 of 25. From Moss to Fen. The forest that burned and grows again. Round logs roll down the slopes.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I planted a tree for you. It is as tall as my nose.",
+ "answer": "I found a snail with a bigger house than mine. It says the rent is cheap.",
+ "by": "haiku"
+}

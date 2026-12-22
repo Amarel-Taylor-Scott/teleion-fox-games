@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-167",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Frostspine. Trail 17 of 25. From the snow hares to Kit. Snow and ice on the high pass, and ravines a fox can only glide over.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The ice is thick today. I sent my brother first.",
+ "answer": "Come to the hollow before the wind starts. We saved you the soft moss.",
+ "by": "haiku"
+}

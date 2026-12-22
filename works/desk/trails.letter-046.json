@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-046",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Still River. Trail 21 of 25. From Bram to Bee. Water everywhere since the dam opened. Mud on the banks, planks over the brook.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The bridge holds now. I jumped on it twice.",
+ "answer": "I sang to the river all morning. It did not clap, but it did splash twice.",
+ "by": "haiku"
+}

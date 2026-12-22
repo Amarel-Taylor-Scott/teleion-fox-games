@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-020",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Fox Valley. Trail 20 of 25, a race against a hare. From Dew to Tully. Autumn. Home. The first letters after the long dark.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "We kept a chair for you. It still squeaks.",
+ "answer": "The hare is slow today. He has a sore foot and a sad face. Come and cheer him up.",
+ "by": "haiku"
+}

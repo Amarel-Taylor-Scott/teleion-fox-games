@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-140",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Wildlands. Trail 15 of 25, the dark comes behind you. From the owl post to the shepherd. Wide grass, side wind, and herds that cross the path when they please.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I am not lost. I am having a long walk.",
+ "answer": "The sun is going behind the hill. I have brought a sack of lanterns and a long story.",
+ "by": "haiku"
+}

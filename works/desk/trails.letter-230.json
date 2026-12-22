@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-230",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Far Coast. Trail 5 of 25, lost kits wait on the way. From a gull to the mountain. Beyond the mountain the land ends. Wet stones, sea wind, and a very long way home.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "We light a small lamp too. It answers yours.",
+ "answer": "A small crab has taken the path to the top. He says he is the mayor.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-004",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Fox Valley. Trail 4 of 25. From Bee to Thorn. Autumn. Home. The first letters after the long dark.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Come for soup. I made far too much, as always.",
+ "answer": "The honey jar is sticky again. I have licked the lid twice and the lid is not sorry.",
+ "by": "haiku"
+}

@@ -7,6 +7,8 @@ do_ story      node --test tests/continuity.test.mjs tests/kingdom.test.mjs
 do_ bodies     node --test tests/bodies.test.mjs tests/clip.test.mjs
 do_ movement   node --test tests/life.test.mjs tests/gait.test.mjs tests/feet.test.mjs tests/moves.test.mjs
 do_ whole_game node --test tests/all.test.mjs tests/evolving.test.mjs
+do_ trails     node --test tests/trails.test.mjs
+do_ workshop   node --test tests/works.test.mjs
 do_ hosting    node --test tests/container.test.mjs tests/address.test.mjs tests/gallery.test.mjs
 do_ links      python3 tools/audit/links.py "$U/"
 do_ start      python3 tests/front_look.py "$U/fox" $O/front look

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-058",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Emberwood. Trail 8 of 25. From Moss to Fen. The forest that burned and grows again. Round logs roll down the slopes.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The bells ring at noon now. You can hear them from your hill.",
+ "answer": "Fresh mushrooms came up under the old stump. They taste like pepper and smell like boots.",
+ "by": "haiku"
+}

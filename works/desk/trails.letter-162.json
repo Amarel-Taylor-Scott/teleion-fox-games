@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-162",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Frostspine. Trail 12 of 25. From a very cold owl to Fen. Snow and ice on the high pass, and ravines a fox can only glide over.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The ice is thick today. I sent my brother first.",
+ "answer": "I sat on a warm stone by mistake. It left a hole in the snow shaped like me.",
+ "by": "haiku"
+}

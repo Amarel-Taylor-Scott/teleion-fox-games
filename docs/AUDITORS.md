@@ -8,6 +8,10 @@ Each one asks one question a player would ask, measures it, and fails loudly. `t
 | Movement | Do paws slide? Do turns look natural? | `tests/feet`, `tests/gait` |
 | Life | Does every character have something to do? | `tests/life` |
 | Whole game | Can every land and small game be finished? | `tests/all` |
+| Fox Trails | Can each of the 300 levels be finished? Is water wet? Do dangers really stop somebody? | `tests/trails` |
+| Workshop | Do the judges say no when something is broken on purpose? | `tests/works` |
+| Fault hunt | What breaks when somebody plays in a way nobody planned? | `node works/works.mjs many hunts 0 100 --minutes=10`, faults in `works/found` |
+| Small games | Can all five rounds of each be won, and do they last long enough? | `tests/rounds` (`PART=0/12` for a part) |
 | Continuity | Are people where the story says? One name for one person? Are the numbers true? | `tests/continuity`, `docs/CONTINUITY.md` |
 | Newcomer | Does every door begin with the lesson and lead to what was chosen? | `tests/newcomer.py` |
 | Lesson | Can the first lesson be finished through the real pages? | `tests/lesson_look.py` |
@@ -18,6 +22,9 @@ Each one asks one question a player would ask, measures it, and fails loudly. `t
 | Hosting | The same rooms on every host? | `tests/live`, `tests/container` |
 | Films | Black, frozen or silent parts? Too loud? | `tools/audit/film.py` |
 | Publishing | Is anything private in the public copy? | a script of our own, not in this repository |
+
+## Proof is not a picture
+The first 60 levels of Fox Trails were "proven" while brooks, bridges and ice were missing: a wrong number had put their end before their beginning, for the player and for the judge alike. The pictures showed it. So every auditor that plays needs one that looks, and a test that plants a fault.
 
 ## What no auditor can do yet
 Hear whether the music is good, feel whether a jump is fun, or hold a real phone. People have to.

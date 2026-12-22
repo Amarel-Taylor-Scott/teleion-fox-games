@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-172",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Frostspine. Trail 22 of 25. From Old Frost to Miko. Snow and ice on the high pass, and ravines a fox can only glide over.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The ice is thick today. I sent my brother first.",
+ "answer": "Tell the goat that the bridge is safe now. I stood on it twice.",
+ "by": "haiku"
+}

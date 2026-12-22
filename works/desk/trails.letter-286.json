@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-286",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Star Road. Trail 11 of 25. From the evening star to the morning. The last trail runs where the sky comes down to the ground. Everything you have learned, under the stars.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "You ran a long way to bring this. Sit down for a moment.",
+ "answer": "I have left a bowl of warm milk by your door. The cat has been told not to drink it.",
+ "by": "haiku"
+}

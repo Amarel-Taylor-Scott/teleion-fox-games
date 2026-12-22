@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-086",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Firefly Marsh. Trail 11 of 25. From a sleepy owl to the frogs next door. Night, small lights, and mushrooms that throw you into the air.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "We practiced the song. The third voice still croaks.",
+ "answer": "Your snails came for supper and stayed for the night. I did not know snails could snore.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-106",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Crystal Caverns. Trail 6 of 25. From a miner mouse to Old Plop. Under the mountain. The path splits, and both ways sparkle.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Say hello loudly when you come in. The cave likes to answer.",
+ "answer": "The cave wall has a face. It winks when I walk past, and I keep forgetting to wink back.",
+ "by": "haiku"
+}

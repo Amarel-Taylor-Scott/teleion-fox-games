@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-300",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Star Road. Trail 25 of 25. From somebody far away to you. The last trail runs where the sky comes down to the ground. Everything you have learned, under the stars.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The road does not end here. It only gets quiet.",
+ "answer": "This is the last road of the valley. Walk slowly, the view is wide and the wind is kind.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-120",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Crystal Caverns. Trail 20 of 25, a race against a hare. From the echo to the surface. Under the mountain. The path splits, and both ways sparkle.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The mirrors are clean. My paws are not.",
+ "answer": "The hare ran off ahead of me up the steps. Please count the steps for me, I lost track at forty.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-080",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Firefly Marsh. Trail 5 of 25, lost kits wait on the way. From Old Plop to Miko. Night, small lights, and mushrooms that throw you into the air.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I counted the stars for you. I lost count at a frog.",
+ "answer": "Three tiny firefly kits are stuck in a jar. They want out and I want my jar back.",
+ "by": "haiku"
+}

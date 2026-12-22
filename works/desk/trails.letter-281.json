@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-281",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Star Road. Trail 6 of 25. From a traveler to whoever is awake. The last trail runs where the sky comes down to the ground. Everything you have learned, under the stars.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "You ran a long way to bring this. Sit down for a moment.",
+ "answer": "Please leave the gate open. My donkey does not like closed gates.",
+ "by": "haiku"
+}

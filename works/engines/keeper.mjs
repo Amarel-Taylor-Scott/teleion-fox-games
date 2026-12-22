@@ -1,0 +1,15 @@
+// KEEPER: the one who runs the workshop. It does not make things itself. It looks what is missing, gives each order to the engine that did best lately,
+// checks the answer, sends it to another engine when it is not good enough, and leaves a question on the desk when all of them fail.
+import {Belief} from '../lib/belief.mjs';import {shelf} from '../lib/memory.mjs';import {desk} from '../lib/desk.mjs';import {run} from '../lib/run.mjs';import {catalogue} from '../nodes.mjs';
+import * as pathfinder from './pathfinder.mjs';import * as grower from './grower.mjs';import * as mosaic from './mosaic.mjs';import * as swarm from './swarm.mjs';
+export const about='looks what is missing, hands each order to the engine with the best record, checks, tries another, asks when stuck';
+export const MAKERS={pathfinder,grower,mosaic,swarm};
+export async function make(engine,D,order,c){const x={...c,order,engine,D},g=MAKERS[engine].compile(x);return{g,...await run(g,catalogue(D,swarm.extra(D)),x)}}
+export const extra=D=>({
+ look:{kind:'rule',about:'what is not on the shelf yet',takes:{},gives:'orders',run(c,t,set,n,val){const have=new Set(shelf.all(D.id,c.home).map(x=>x.id)),skip=c.skip??=new Set(),L=c.orders.filter(o=>!have.has(o.id)&&!skip.has(o.id));return{out:L,say:L.length?'more':'done'}}},
+ choose:{kind:'histogram',about:'which engine gets the next order',takes:{orders:'orders'},gives:'job',run(c,{orders}){if(!orders.length)return{out:null};const o=orders[0],T=c.tried??={},was=T[o.id]??=[],left=Object.keys(MAKERS).filter(k=>!was.includes(k)&&(k!=='swarm'||was.length>1||c.rand()<.08));
+   if(!left.length||was.length>=4){c.skip.add(o.id);desk.put({id:`${D.id}.stuck-${o.id}`,domain:D.id,ask:`No engine could make ${o.id}. What should change?`,about:`Order: ${JSON.stringify(o).slice(0,400)}`,choices:['easier','shorter','drop the wanted step','leave it out'],usual:'easier'},c.home);return{out:null,note:'left a question for '+o.id}}
+   const e=left.map(k=>[k,(c.mem.made[k]??new Belief()).draw(c.rand)]).sort((a,b)=>b[1]-a[1])[0][0];was.push(e);return{out:{engine:e,order:o},note:e}}},
+ make:{kind:'graph',about:'builds a graph with that engine and runs it',takes:{job:'job'},gives:'made',async run(c,{job}){if(!job)return{out:null};const r=await make(job.engine,D,job.order,c);c.say?.(`${job.order.id} ${job.engine} ${r.say??'no'} ${r.level??0} ${r.val?.judge?.out?`tries ${r.val.judge.out.strength} ${JSON.stringify(r.val.judge.out.measures)}`:r.why}`);return{out:r,level:r.level}}},
+ report:{kind:'rule',about:'goes on, or stops when nothing is left',takes:{made:'made',orders:'orders'},gives:'report',run:(c,{orders})=>({out:{left:orders.length},say:orders.length?'more':'done'})}});
+export function compile({D,orders}){return{id:D.id+'-keeper',engine:'keeper',domain:D.id,nodes:[{id:'look',does:'look'},{id:'choose',does:'choose',from:{orders:'look'}},{id:'make',does:'make',from:{job:'choose'}},{id:'report',does:'report',from:{made:'make',orders:'look'}}],loops:[{after:'report',when:'more',to:'look',most:500}],out:'report'}}

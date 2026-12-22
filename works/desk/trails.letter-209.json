@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-209",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Spring Valley. Trail 9 of 25. From the smallest kit to Grandmother. The first spring at home. Everything is in flower and nobody looks where they are going.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "We named a snail after you. It is a fast one.",
+ "answer": "I planted a carrot upside down. The top is green and the bottom is angry.",
+ "by": "haiku"
+}

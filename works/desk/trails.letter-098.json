@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-098",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Firefly Marsh. Trail 23 of 25. From a sleepy owl to the frogs next door. Night, small lights, and mushrooms that throw you into the air.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Your light is back in its tree. It asks about you.",
+ "answer": "I wrote you a poem about a mushroom. It rhymes with nothing, which is the point.",
+ "by": "haiku"
+}

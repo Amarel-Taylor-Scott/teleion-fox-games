@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-180",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Sunbeam Canopy. Trail 5 of 25, lost kits wait on the way. From the lamp keeper to everybody below. High in the great trees, close to the lamp. Bridges, long glides, warm light.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Two of us light it now. It goes much better.",
+ "answer": "I dropped my spoon off the top branch. Please catch it if you are underneath.",
+ "by": "haiku"
+}

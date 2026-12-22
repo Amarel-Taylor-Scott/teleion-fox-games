@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-270",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Kingdom Road. Trail 20 of 25, a race against a hare. From the judge owl to the rabbit warrens. The old road into the Fox Realms, past tall hedges and rolling barrels on market day.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The market closes at dusk. Save me a plum.",
+ "answer": "The hare says he will win the sack race. I have said the sack has a hole in it.",
+ "by": "haiku"
+}

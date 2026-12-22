@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-037",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Still River. Trail 12 of 25. From the ferry fox to the mill. Water everywhere since the dam opened. Mud on the banks, planks over the brook.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Please bring back my good spoon.",
+ "answer": "I need a new pole to push the ferry. Please bring the long one with the knot.",
+ "by": "haiku"
+}

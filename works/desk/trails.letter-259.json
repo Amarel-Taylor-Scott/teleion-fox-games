@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-259",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Kingdom Road. Trail 9 of 25. From the market squirrel to the First Lamp. The old road into the Fox Realms, past tall hedges and rolling barrels on market day.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Nine towers are lit. I counted twice, it was a pleasure.",
+ "answer": "I found a gold ring in the flour sack. I will give it back if you say it is yours.",
+ "by": "haiku"
+}

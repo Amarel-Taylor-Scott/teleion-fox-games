@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-141",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Wildlands. Trail 16 of 25. From Pip to Thorn. Wide grass, side wind, and herds that cross the path when they please.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The herd moves tomorrow. Look both ways.",
+ "answer": "The big wind has moved my house down the hill. I am now living next to the goat, which is loud.",
+ "by": "haiku"
+}

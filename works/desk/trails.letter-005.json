@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-005",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Fox Valley. Trail 5 of 25, lost kits wait on the way. From Dew to Tully. Autumn. Home. The first letters after the long dark.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "We kept a chair for you. It still squeaks.",
+ "answer": "The cold came early and my puddle froze. Please bring your big spoon to crack it.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-231",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Far Coast. Trail 6 of 25. From the shell collector to Kit. Beyond the mountain the land ends. Wet stones, sea wind, and a very long way home.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The sea is very big. I shouted your name and it was polite about it.",
+ "answer": "Your net is full of seaweed again. I put the crabs back, all except the bossy one.",
+ "by": "haiku"
+}

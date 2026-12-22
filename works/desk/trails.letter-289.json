@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-289",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Star Road. Trail 14 of 25. From the evening star to whoever is awake. The last trail runs where the sky comes down to the ground. Everything you have learned, under the stars.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "If you read this, the post works everywhere now.",
+ "answer": "The night is soft and the frogs are in tune. Come out and listen before it ends.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-008",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Fox Valley. Trail 8 of 25. From Moss to the beavers. Autumn. Home. The first letters after the long dark.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Three eggs for you. Please run gently.",
+ "answer": "I have counted forty leaves in my soup and I am not sure who put them there.",
+ "by": "haiku"
+}

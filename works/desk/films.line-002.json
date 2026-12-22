@@ -1,0 +1,12 @@
+{
+ "domain": "films",
+ "id": "films.line-002",
+ "ask": "Write the words at the start of this short film. At most eight words.",
+ "about": "Theme: One fox, twelve lands. A fox runs with letters through twelve lands.",
+ "words": {
+  "min": 8,
+  "max": 48,
+  "unique": "line"
+ },
+ "usual": "One fox, twelve lands"
+}

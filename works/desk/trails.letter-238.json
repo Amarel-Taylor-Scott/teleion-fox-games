@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-238",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Far Coast. Trail 13 of 25. From the lighthouse otter to the mountain. Beyond the mountain the land ends. Wet stones, sea wind, and a very long way home.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "High water at six. Run at five.",
+ "answer": "The seals are sleeping on the rock. Please walk quietly, one of them snores like a kettle.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-197",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Sunbeam Canopy. Trail 22 of 25. From Kit to the last boat. High in the great trees, close to the lamp. Bridges, long glides, warm light.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Look up at sunset. I will wave with the light.",
+ "answer": "A seagull landed on my head and stole my biscuit. I want it back.",
+ "by": "haiku"
+}

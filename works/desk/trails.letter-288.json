@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-288",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Star Road. Trail 13 of 25. From somebody far away to you. The last trail runs where the sky comes down to the ground. Everything you have learned, under the stars.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Nobody has written to us before. Thank you for the paper.",
+ "answer": "My cousin sent a jar of pickles and a stern note. The pickles are excellent.",
+ "by": "haiku"
+}

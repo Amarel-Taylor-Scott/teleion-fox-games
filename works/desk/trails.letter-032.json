@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-032",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Still River. Trail 7 of 25. From the youngest beaver to the mill. Water everywhere since the dam opened. Mud on the banks, planks over the brook.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Please bring back my good spoon.",
+ "answer": "I have built a dam shaped like a heart. Do not tell the others it is a heart.",
+ "by": "haiku"
+}

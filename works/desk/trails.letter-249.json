@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-249",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Far Coast. Trail 24 of 25. From the shell collector to Tully. Beyond the mountain the land ends. Wet stones, sea wind, and a very long way home.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "A whale came by. It asked for the way to Still River.",
+ "answer": "Your boat has a hole in the back. I have plugged it with seaweed and a biscuit.",
+ "by": "haiku"
+}

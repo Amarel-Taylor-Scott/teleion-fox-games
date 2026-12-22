@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-082",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Firefly Marsh. Trail 7 of 25. From a sleepy owl to the frogs next door. Night, small lights, and mushrooms that throw you into the air.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Do not hurry. Nothing in the marsh ever does.",
+ "answer": "The frogs next door took my hammock and made it a boat. I want it back by Sunday.",
+ "by": "haiku"
+}

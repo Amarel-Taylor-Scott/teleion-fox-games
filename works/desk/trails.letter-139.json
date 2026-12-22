@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-139",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Wildlands. Trail 14 of 25. From the herd to Ripple. Wide grass, side wind, and herds that cross the path when they please.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "A storm is coming, but a small one.",
+ "answer": "The herd is walking the wrong way. I have been following them for three days, and they like me.",
+ "by": "haiku"
+}

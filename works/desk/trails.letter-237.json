@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-237",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Far Coast. Trail 12 of 25. From the shell collector to Tully. Beyond the mountain the land ends. Wet stones, sea wind, and a very long way home.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I put the sound of a wave in this shell.",
+ "answer": "I left a pink shell on your step. It is for keeping your toes company.",
+ "by": "haiku"
+}

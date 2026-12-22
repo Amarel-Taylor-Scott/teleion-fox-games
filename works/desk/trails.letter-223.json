@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-223",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Spring Valley. Trail 23 of 25. From Hazel to Old Crane. The first spring at home. Everything is in flower and nobody looks where they are going.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Please send more mud. Ours is finished.",
+ "answer": "The wind blew my picnic cloth into the pond. The duck is using it as a sail.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-118",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Crystal Caverns. Trail 18 of 25. From a miner mouse to Old Plop. Under the mountain. The path splits, and both ways sparkle.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Go left for quick, go right for berries.",
+ "answer": "I have made a bridge of pinecones over the drop. It holds one mouse and a snack.",
+ "by": "haiku"
+}

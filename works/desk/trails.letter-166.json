@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-166",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Frostspine. Trail 16 of 25. From Old Frost to Fen. Snow and ice on the high pass, and ravines a fox can only glide over.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Bring warm socks. Four of them.",
+ "answer": "I have a new walking stick. It is a frozen carrot and it works well.",
+ "by": "haiku"
+}

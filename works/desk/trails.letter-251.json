@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-251",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Kingdom Road. Trail 1 of 25. From the market squirrel to the First Lamp. The old road into the Fox Realms, past tall hedges and rolling barrels on market day.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The barrels got loose again. Sorry in advance.",
+ "answer": "Your barrel of nuts rolled into the hedge. I have sent a mouse to fetch it back.",
+ "by": "haiku"
+}

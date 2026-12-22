@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-068",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Emberwood. Trail 18 of 25. From the bell ringer to Dew. The forest that burned and grows again. Round logs roll down the slopes.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The bells ring at noon now. You can hear them from your hill.",
+ "answer": "I made a bell from an old teapot. It sounds like a hiccup.",
+ "by": "haiku"
+}

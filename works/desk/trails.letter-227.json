@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-227",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Far Coast. Trail 2 of 25. From a gull to Kit. Beyond the mountain the land ends. Wet stones, sea wind, and a very long way home.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I put the sound of a wave in this shell.",
+ "answer": "I have taken three chips from the pier. I am sorry, but they were warm.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-212",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Spring Valley. Trail 12 of 25. From Moss to Tully. The first spring at home. Everything is in flower and nobody looks where they are going.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The cherry tree is awake. Come quickly, it only lasts a week.",
+ "answer": "The grass has grown past my knees. I think it is showing off.",
+ "by": "haiku"
+}

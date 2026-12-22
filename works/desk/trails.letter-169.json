@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-169",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Frostspine. Trail 19 of 25. From Old Frost to the warm valleys. Snow and ice on the high pass, and ravines a fox can only glide over.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I knitted this for you. It may be a scarf.",
+ "answer": "Your honey jar cracked on the way. The bees are sorry and so am I.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-240",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Far Coast. Trail 15 of 25, the dark comes behind you. From the shell collector to the ferry fox. Beyond the mountain the land ends. Wet stones, sea wind, and a very long way home.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "We light a small lamp too. It answers yours.",
+ "answer": "The sky went purple and the boats are late. Please turn on the red light at the end of the pier.",
+ "by": "haiku"
+}

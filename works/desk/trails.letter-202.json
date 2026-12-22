@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-202",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Spring Valley. Trail 2 of 25. From Bee to Bram. The first spring at home. Everything is in flower and nobody looks where they are going.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The cherry tree is awake. Come quickly, it only lasts a week.",
+ "answer": "The clover patch is full of pollen. Save me a pinch of the yellow kind.",
+ "by": "haiku"
+}

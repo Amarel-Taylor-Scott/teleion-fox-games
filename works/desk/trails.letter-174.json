@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-174",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Frostspine. Trail 24 of 25. From a very cold owl to Fen. Snow and ice on the high pass, and ravines a fox can only glide over.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I knitted this for you. It may be a scarf.",
+ "answer": "I have eaten nine turnips and a boot. I do not recommend the boot.",
+ "by": "haiku"
+}

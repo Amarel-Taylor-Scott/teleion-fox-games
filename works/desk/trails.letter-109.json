@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-109",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Crystal Caverns. Trail 9 of 25. From a miner mouse to Old Frost. Under the mountain. The path splits, and both ways sparkle.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I send you one small crystal. It hums when it is happy.",
+ "answer": "My pickaxe is too heavy for me. I dropped it on my own foot and now I hop.",
+ "by": "haiku"
+}

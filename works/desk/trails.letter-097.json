@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-097",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Firefly Marsh. Trail 22 of 25. From the firefly choir to Tully. Night, small lights, and mushrooms that throw you into the air.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Do not hurry. Nothing in the marsh ever does.",
+ "answer": "The fireflies have lent me their lights. Please return them by Friday, they are cross when late.",
+ "by": "haiku"
+}

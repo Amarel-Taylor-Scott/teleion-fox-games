@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-076",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Firefly Marsh. Trail 1 of 25. From Old Plop to Miko. Night, small lights, and mushrooms that throw you into the air.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "We practiced the song. The third voice still croaks.",
+ "answer": "The lights came on over the reeds at dusk. I counted nineteen, and the nineteenth one winked at me.",
+ "by": "haiku"
+}

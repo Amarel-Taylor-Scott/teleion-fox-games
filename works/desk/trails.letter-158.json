@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-158",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Frostspine. Trail 8 of 25. From the snow hares to Fen. Snow and ice on the high pass, and ravines a fox can only glide over.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "From up here your valley looks like one small lamp.",
+ "answer": "Our biggest hare fell in a drift and only his ears showed. We pulled him out by them.",
+ "by": "haiku"
+}

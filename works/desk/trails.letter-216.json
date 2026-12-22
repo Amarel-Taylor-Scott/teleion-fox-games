@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-216",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Spring Valley. Trail 16 of 25. From Moss to Tully. The first spring at home. Everything is in flower and nobody looks where they are going.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I lost a tooth. It is in this letter.",
+ "answer": "The first swallow came back today. It told me the news and then left.",
+ "by": "haiku"
+}

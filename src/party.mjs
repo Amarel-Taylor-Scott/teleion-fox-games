@@ -5,7 +5,7 @@ import {icon,spaceIcon} from './party-icons.mjs';
 const COAT=['#ffffff','#ff8f86','#8fb4ff','#a6f08a','#ffe25a','#c993ff','#7fe8dc','#ffa3cf'],PEN=['#ff9d3c','#ff6a5a','#6fa8ff','#8fe06a','#ffd24a','#c78aff','#5fe0d0','#ff8fc0'];
 const {sin,cos,atan2,hypot,PI,min,max,tan}=Math,touch=matchMedia('(pointer:coarse)').matches;
 // the keys each kind of small game uses, besides walking
-const KEYS={race:['jump'],trail:['jump'],slide:['jump'],fly:['jump'],hop:['jump'],thinice:['jump'],douse:['act'],dig:['act'],channel:['act'],beam:['act'],echo:['act'],cache:['act','sniff'],soccer:['tail'],mice:['pounce'],salmon:['pounce','tail'],tag:['pounce'],push:[],herd:[],gather:[],freeze:[]};
+import {BUTTONS as KEYS} from './engine/rounds.mjs';
 const KEY={move:['WASD','Walk and steer'],jump:['Space','Jump'],act:['E','Use'],pounce:['Q','Pounce'],tail:['F','Tail'],sniff:['Z','Sniff (hold)']};
 const SAY={home:'Home. Four coins.',coin:'Coins!',thorn:'Ouch, thorns.',gift:'A present!',plain:'A quiet spot.',spot:'A star place. Not today.',luck:'Luck!',duel:'A duel!',shop:'The shop.',warp:'Down the fox hole.',mud:'Mud. Sticky paws.',secret:'A secret! Eight coins.'};
 

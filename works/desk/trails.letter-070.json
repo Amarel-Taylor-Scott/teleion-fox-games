@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-070",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Emberwood. Trail 20 of 25, a race against a hare. From Moss to Fen. The forest that burned and grows again. Round logs roll down the slopes.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Mind the round logs. They are in a hurry.",
+ "answer": "A hare is coming and he wants to race. Please stand at the big stone and wave your cap.",
+ "by": "haiku"
+}

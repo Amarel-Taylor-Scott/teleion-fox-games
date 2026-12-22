@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-047",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Still River. Trail 22 of 25. From Tully to the mill. Water everywhere since the dam opened. Mud on the banks, planks over the brook.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Please bring back my good spoon.",
+ "answer": "The mill wheel squeaks when it turns. I have named it Gerald and it hates that.",
+ "by": "haiku"
+}

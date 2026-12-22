@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-181",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Sunbeam Canopy. Trail 6 of 25. From the swallows to the last boat. High in the great trees, close to the lamp. Bridges, long glides, warm light.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The lamp needs no wood today. It only wants company.",
+ "answer": "Do not drift near the big leaf. It is a sleepy frog and he snores.",
+ "by": "haiku"
+}

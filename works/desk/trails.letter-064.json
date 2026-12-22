@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-064",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Emberwood. Trail 14 of 25. From the bell ringer to Dew. The forest that burned and grows again. Round logs roll down the slopes.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I planted a tree for you. It is as tall as my nose.",
+ "answer": "I rang the bell for supper and six badgers came. Now we are short of soup.",
+ "by": "haiku"
+}

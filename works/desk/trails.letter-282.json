@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-282",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Star Road. Trail 7 of 25. From somebody far away to the morning. The last trail runs where the sky comes down to the ground. Everything you have learned, under the stars.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "From here your lamp is one star among many. We like it best.",
+ "answer": "Wake the frogs for me. They promised to sing at dawn and they are late.",
+ "by": "haiku"
+}

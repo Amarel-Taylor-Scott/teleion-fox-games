@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-117",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Crystal Caverns. Trail 17 of 25. From the echo to Old Frost. Under the mountain. The path splits, and both ways sparkle.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I took a photograph of the dark. It came out very well.",
+ "answer": "The moles have dug a tunnel to my kitchen. They left a note saying they will be back for the bread.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-145",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Wildlands. Trail 20 of 25, a race against a hare. From Pip to Thorn. Wide grass, side wind, and herds that cross the path when they please.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I am not lost. I am having a long walk.",
+ "answer": "The horse is waiting at the big stone for our race. Please bring water for him, he gets cross when dry.",
+ "by": "haiku"
+}

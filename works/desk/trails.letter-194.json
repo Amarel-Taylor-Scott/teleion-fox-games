@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-194",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Sunbeam Canopy. Trail 19 of 25. From Kit to Old Frost. High in the great trees, close to the lamp. Bridges, long glides, warm light.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The swallows took the short way. You are still faster.",
+ "answer": "My ladder is too short for the top branch. Could you send a longer one or a tall friend?",
+ "by": "haiku"
+}

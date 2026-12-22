@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-067",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Emberwood. Trail 17 of 25. From Thorn to Bram. The forest that burned and grows again. Round logs roll down the slopes.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Thank you for the water. Every bucket counted.",
+ "answer": "Your saw is rusting under the apple tree. Please come and take it home before the apples do.",
+ "by": "haiku"
+}

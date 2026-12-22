@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-105",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Crystal Caverns. Trail 5 of 25, lost kits wait on the way. From the echo to Old Frost. Under the mountain. The path splits, and both ways sparkle.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The mirrors are clean. My paws are not.",
+ "answer": "Three kits are stuck in a crack. They keep copying the echo, and it will not let them stop.",
+ "by": "haiku"
+}

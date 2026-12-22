@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-130",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Wildlands. Trail 5 of 25, lost kits wait on the way. From Fen to Old Frost. Wide grass, side wind, and herds that cross the path when they please.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I am not lost. I am having a long walk.",
+ "answer": "Three kits are lost in the tall grass. They are sitting on the back of a sleepy ram.",
+ "by": "haiku"
+}

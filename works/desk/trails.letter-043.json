@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-043",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Still River. Trail 18 of 25. From Tully to Hazel. Water everywhere since the dam opened. Mud on the banks, planks over the brook.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The river says hello. It says it all day long.",
+ "answer": "The fish are fat this year. Come and count them with me, but do not count out loud.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-031",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Still River. Trail 6 of 25. From Tully to Bee. Water everywhere since the dam opened. Mud on the banks, planks over the brook.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The bridge holds now. I jumped on it twice.",
+ "answer": "The water is up to my knees. Please bring the big mud boots, the ones with the bells.",
+ "by": "haiku"
+}

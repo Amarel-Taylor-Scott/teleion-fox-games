@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-220",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Spring Valley. Trail 20 of 25, a race against a hare. From Moss to Tully. The first spring at home. Everything is in flower and nobody looks where they are going.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Everything smells of rain and cake.",
+ "answer": "The hare has painted his feet green so he can hide in the grass. It did not work.",
+ "by": "haiku"
+}

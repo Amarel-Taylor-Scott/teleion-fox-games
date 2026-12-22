@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-021",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Fox Valley. Trail 21 of 25. From Hazel to the next valley. Autumn. Home. The first letters after the long dark.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The lamp is burning again. You can let the children play outside.",
+ "answer": "Winter is near, so I have hidden three carrots in your boot. Keep them warm.",
+ "by": "haiku"
+}

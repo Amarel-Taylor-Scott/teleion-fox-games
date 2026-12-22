@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-038",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Still River. Trail 13 of 25. From Bram to Hazel. Water everywhere since the dam opened. Mud on the banks, planks over the brook.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The river says hello. It says it all day long.",
+ "answer": "A duck sat on my picnic. It ate half and says the other half was hers.",
+ "by": "haiku"
+}

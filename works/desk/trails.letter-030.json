@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-030",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Still River. Trail 5 of 25, lost kits wait on the way. From Bram to Thorn. Water everywhere since the dam opened. Mud on the banks, planks over the brook.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Your hat came down the river. It looks better on me.",
+ "answer": "Your sock came down the river. It was wet and sad, so I dried it on a rock.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-017",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Fox Valley. Trail 17 of 25. From Old Crane to an old friend. Autumn. Home. The first letters after the long dark.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I found your blue scarf. It was in the plum tree all winter.",
+ "answer": "I have a new hat made of old newspaper. It rustles when I am sad.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-092",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Firefly Marsh. Trail 17 of 25. From Old Plop to Miko. Night, small lights, and mushrooms that throw you into the air.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Do not hurry. Nothing in the marsh ever does.",
+ "answer": "The old boat has a hole in the bottom. We are using it as a bath for the toads.",
+ "by": "haiku"
+}

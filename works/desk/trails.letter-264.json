@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-264",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Kingdom Road. Trail 14 of 25. From the gate guard to the cliffs. The old road into the Fox Realms, past tall hedges and rolling barrels on market day.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Nine towers are lit. I counted twice, it was a pleasure.",
+ "answer": "The wagon wheel is loose again. Please bring a stick and some string.",
+ "by": "haiku"
+}

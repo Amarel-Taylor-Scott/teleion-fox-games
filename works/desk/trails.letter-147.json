@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-147",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Wildlands. Trail 22 of 25. From the herd to Ripple. Wide grass, side wind, and herds that cross the path when they please.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The wind took my roof. If you see it, it is red.",
+ "answer": "I have made a rope from long grass and I am proud of it, mostly.",
+ "by": "haiku"
+}

@@ -20,6 +20,18 @@
      "words": "light mirrors towers"
     },
     {
+     "id": "trails",
+     "title": "Fox Trails",
+     "text": "Three hundred letters, three hundred trails. Run, jump, slide and glide through twelve lands.",
+     "link": "/trails/",
+     "kinds": [
+      "race",
+      "quick",
+      "platform"
+     ],
+     "words": "runner run running jump collect levels letters trail endless"
+    },
+    {
      "id": "lamp",
      "title": "The Lamp on the Mountain",
      "text": "Nine lands, nine dimensions, one missing fox. Relight the lamp and bring the missing fox home.",
@@ -408,16 +420,16 @@
    "text": "The story. Nine lands, one missing fox."
   },
   {
+   "id": "trails",
+   "text": "A quick run. Three hundred trails."
+  },
+  {
    "id": "party",
    "text": "The board game. One to eight players."
   },
   {
    "id": "world",
    "text": "No tasks. Climb, swim, dig and build."
-  },
-  {
-   "id": "grove",
-   "text": "Plant a tree that strangers will water."
   }
  ]
 }

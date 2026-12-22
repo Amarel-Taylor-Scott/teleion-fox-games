@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-154",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Frostspine. Trail 4 of 25. From Old Frost to Fen. Snow and ice on the high pass, and ravines a fox can only glide over.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I knitted this for you. It may be a scarf.",
+ "answer": "The lake under the pass is still wobbly. Walk on the left side.",
+ "by": "haiku"
+}

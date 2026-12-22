@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-029",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Still River. Trail 4 of 25. From the ferry fox to Old Plop. Water everywhere since the dam opened. Mud on the banks, planks over the brook.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I built you a boat. It floats, mostly.",
+ "answer": "Your rowing boat is still here. A duck is living in it and pays rent in bread.",
+ "by": "haiku"
+}

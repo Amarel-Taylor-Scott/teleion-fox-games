@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-015",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Fox Valley. Trail 15 of 25, the dark comes behind you. From Dew to Tully. Autumn. Home. The first letters after the long dark.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "We kept a chair for you. It still squeaks.",
+ "answer": "The dark came early and took my shadow. Please send a lamp and a long stick.",
+ "by": "haiku"
+}

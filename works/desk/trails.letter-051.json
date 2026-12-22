@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-051",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Emberwood. Trail 1 of 25. From Thorn to Bram. The forest that burned and grows again. Round logs roll down the slopes.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The first green leaf came today. I stood in front of it for an hour.",
+ "answer": "The new shoots are as tall as my ears now. Come and see them, and bring a ladder for the tall one.",
+ "by": "haiku"
+}

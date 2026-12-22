@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-085",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Firefly Marsh. Trail 10 of 25, a race against a hare. From the firefly choir to Tully. Night, small lights, and mushrooms that throw you into the air.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I counted the stars for you. I lost count at a frog.",
+ "answer": "The hare wants a race through the marsh. Please bring a rope to pull me out of the mud.",
+ "by": "haiku"
+}

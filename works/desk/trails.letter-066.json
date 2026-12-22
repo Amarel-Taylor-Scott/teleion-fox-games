@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-066",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Emberwood. Trail 16 of 25. From Moss to Fen. The forest that burned and grows again. Round logs roll down the slopes.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The first green leaf came today. I stood in front of it for an hour.",
+ "answer": "My cousin the toad sat on the cake. It is still a cake, mostly.",
+ "by": "haiku"
+}

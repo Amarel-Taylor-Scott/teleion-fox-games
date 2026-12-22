@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-119",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Crystal Caverns. Trail 19 of 25. From Miko to Kit. Under the mountain. The path splits, and both ways sparkle.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I send you one small crystal. It hums when it is happy.",
+ "answer": "The walls are shiny with green dust. I licked one and now I hum in tune with the bats.",
+ "by": "haiku"
+}

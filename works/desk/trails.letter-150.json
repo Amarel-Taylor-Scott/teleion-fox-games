@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-150",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Wildlands. Trail 25 of 25. From Fen to Old Frost. Wide grass, side wind, and herds that cross the path when they please.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I am not lost. I am having a long walk.",
+ "answer": "The long walk is nearly over. There is a warm pie waiting and a chair with only one wobble.",
+ "by": "haiku"
+}

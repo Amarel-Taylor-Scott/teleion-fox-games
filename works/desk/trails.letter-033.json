@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-033",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Still River. Trail 8 of 25. From the ferry fox to Hazel. Water everywhere since the dam opened. Mud on the banks, planks over the brook.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The river says hello. It says it all day long.",
+ "answer": "A fish jumped into my hat. It has refused to leave and keeps asking for jam.",
+ "by": "haiku"
+}

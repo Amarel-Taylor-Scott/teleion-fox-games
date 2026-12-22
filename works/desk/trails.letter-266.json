@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-266",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Kingdom Road. Trail 16 of 25. From the judge owl to the rabbit warrens. The old road into the Fox Realms, past tall hedges and rolling barrels on market day.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The barrels got loose again. Sorry in advance.",
+ "answer": "The jam contest is tomorrow. Please do not put frogs in the jam.",
+ "by": "haiku"
+}

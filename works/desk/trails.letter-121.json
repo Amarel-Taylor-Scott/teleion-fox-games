@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-121",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Crystal Caverns. Trail 21 of 25. From a miner mouse to Old Frost. Under the mountain. The path splits, and both ways sparkle.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Say hello loudly when you come in. The cave likes to answer.",
+ "answer": "Old Frost is still asleep in the cold. Please tickle his nose with a feather, but gently.",
+ "by": "haiku"
+}

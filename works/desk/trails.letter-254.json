@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-254",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Kingdom Road. Trail 4 of 25. From the judge owl to the rabbit warrens. The old road into the Fox Realms, past tall hedges and rolling barrels on market day.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Nine towers are lit. I counted twice, it was a pleasure.",
+ "answer": "I have judged the pie contest. The winner had a crumb in each ear.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-142",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Wildlands. Trail 17 of 25. From Fen to Old Frost. Wide grass, side wind, and herds that cross the path when they please.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The wind took my roof. If you see it, it is red.",
+ "answer": "I found a kite string that goes all the way to the moon. I am keeping hold of it for you.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-034",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Still River. Trail 9 of 25. From Bram to Old Plop. Water everywhere since the dam opened. Mud on the banks, planks over the brook.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I built you a boat. It floats, mostly.",
+ "answer": "Your rowing boat is leaking. I patched it with my best cake.",
+ "by": "haiku"
+}

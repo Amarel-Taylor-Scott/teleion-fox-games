@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-205",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Spring Valley. Trail 5 of 25, lost kits wait on the way. From the smallest kit to Grandmother. The first spring at home. Everything is in flower and nobody looks where they are going.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Everything smells of rain and cake.",
+ "answer": "I got lost behind the blossom tree. I found a snail, and he is still looking for his shell.",
+ "by": "haiku"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-124",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Crystal Caverns. Trail 24 of 25. From a miner mouse to the surface. Under the mountain. The path splits, and both ways sparkle.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I send you one small crystal. It hums when it is happy.",
+ "answer": "The bees have built a hive in the lantern. I can read by their glow now, which is nice.",
+ "by": "haiku"
+}

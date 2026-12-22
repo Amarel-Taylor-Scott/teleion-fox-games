@@ -3,3 +3,8 @@ dist/
 .wrangler/
 site.local.json
 __pycache__/
+
+works/found/
+works/shelf/hunts/
+works/shelf/films/
+*.part

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-040",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Still River. Trail 15 of 25, the dark comes behind you. From the youngest beaver to Thorn. Water everywhere since the dam opened. Mud on the banks, planks over the brook.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Your hat came down the river. It looks better on me.",
+ "answer": "It is getting dark behind me. Please leave the porch light on and a plate of cold pie.",
+ "by": "haiku"
+}

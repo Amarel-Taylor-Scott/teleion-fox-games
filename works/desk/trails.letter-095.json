@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-095",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Firefly Marsh. Trail 20 of 25, a race against a hare. From Dew to Hazel. Night, small lights, and mushrooms that throw you into the air.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I counted the stars for you. I lost count at a frog.",
+ "answer": "The hare will race you to the big bog. He will lose, I think, but I have never been sure of hares.",
+ "by": "haiku"
+}

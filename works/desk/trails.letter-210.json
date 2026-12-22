@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-210",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Spring Valley. Trail 10 of 25, a race against a hare. From Bee to Bram. The first spring at home. Everything is in flower and nobody looks where they are going.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Everything smells of rain and cake.",
+ "answer": "The hare says he is faster in spring. Let us see if his ears can keep up.",
+ "by": "haiku"
+}
