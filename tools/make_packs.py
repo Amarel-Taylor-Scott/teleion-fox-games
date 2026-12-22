@@ -47,7 +47,7 @@ K.update({
  "Burns":{"about":"Can catch fire","fields":{"heat":num(1)}},"Fills":{"about":"Gives water for the bucket","fields":{"sips":num(3)}},
  "Lead":{"about":"Lost. Follows the hero home","fields":{"brave":num(1)}},"Pushed":{"about":"Can be rolled","fields":{"weight":num(1)}},"Holds":{"about":"Somebody is caught inside","fields":{"tight":flag(True)}},
  "Watches":{"about":"Sweeps the ground with its eyes","fields":{"range":num(9,min=1,max=40,edit=True,label="How far it sees"),"angle":num(.42),"pace":num(.7),"sweep":num(1.1)}},"Hides":{"about":"A fox can hide in it","fields":{"well":flag(True)}},
- "Needs":{"about":"Gets hungry, thirsty and tired","fields":{"food":num(.2,min=0,max=5,edit=True,label="Hunger"),"drink":num(.26,min=0,max=5,edit=True,label="Thirst"),"rest":num(.14,min=0,max=5,edit=True,label="Tiredness")}},
+ "Needs":{"about":"Gets hungry, thirsty and tired","fields":{"food":num(.1,min=0,max=5,edit=True,label="Hunger"),"drink":num(.13,min=0,max=5,edit=True,label="Thirst"),"rest":num(.08,min=0,max=5,edit=True,label="Tiredness")}},
  "Food":{"about":"Can be eaten","fields":{"food":num(20),"drink":num(0),"warm":num(0)}},"Carry":{"about":"Fits in the pack","fields":{"icon":txt}},
  "Picks":{"about":"Food or herbs grow on it","fields":{"item":ty("Item"),"prompt":{"type":"text","default":"Pick"},"left":num(3)}},"Prey":{"about":"Caught with a pounce","fields":{"item":ty("Item")}},"Pile":{"about":"Bursts when a fox lands on it","fields":{"item":ty("Item")}},
  "Rests":{"about":"A good place to sleep","fields":{"soft":num(1)}},"Struck":{"about":"Answers to a tail","fields":{"line":txt,"opens":ty()}},"Secret":{"about":"Not on any map","fields":{"title":txt,"line":txt}},
@@ -544,6 +544,7 @@ def feet(shape,h,x,z,s,mat,a=.55): T[shape]["set"]["Parts"]["list"].update({f"ft
 T["SproutShape"]=S({"soil":b("tube",[0,.06,0],[.5,.12,.5],"Bark",seg=9,jag=.1),"a":b("tube",[0,.3,0],[.03,.5,.03],"Leaf"),"l":b("ball",[.13,.5,0],[.15,.04,.08],"Leaf"),"r":b("ball",[-.13,.44,0],[.15,.04,.08],"Leaf")}); T["Sprout"]={"is":"Scenery","about":"Somebody you will never meet planted this.","set":{"Look":{"vary":.1,"size":1.2}},"links":{"looks_like":["SproutShape"]}}
 T["CommonGrove"]={"is":["SpringTime","Place"],"about":"One place for everybody. What you plant here, others find.","needs":["Tale"],"set":{"Weather":{},"Tale":{"title":"The shared grove","opening":"","ending":""},"Terrain":{"hills":5,"bumps":.8,"river":0},"Scatter":{"items":{"fire":at("Campfire",3,-2,gap=3),"bench":at("HollowLog",-4,-1,.6,gap=3),"nest":at("Nest",0,6,gap=0),"d":I("Daisy",300,5,88,gap=.3),"p":I("Poppy",60,8,88,gap=.4),"f":I("Fern",50,14,88,gap=.6),"b":I("Boulder",7,88,97,gap=3)}}}}
 _same=[k for k in BEFORE if k not in HZ and json.dumps(T[k],sort_keys=True)!=json.dumps(BEFORE[k],sort_keys=True)]; assert not _same,('the kingdom changed what was there',_same)
+T['Keeper']['set']['Wander']={'radius':0,'rest':1} # stays by the lamp
 T['IceCage']['set']['Holds']={} # the missing fox waits in the ice. Without this nobody was there
 T['Pipkin']['about']='The first kit of Lark and Rowan.'
 wr('basin',{"id":"basin","version":"2.0.0","title":"Aurelia Basin","about":"Nine realms, thirty-two small games, and the story of Rowan and Lark.","needs":["core","nature","animals"],"start":"FoxValley","end":"HomeValley","types":T})

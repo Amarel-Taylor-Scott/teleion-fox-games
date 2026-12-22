@@ -1148,7 +1148,7 @@
    "fields": {
     "food": {
      "type": "number",
-     "default": 0.2,
+     "default": 0.1,
      "min": 0,
      "max": 5,
      "edit": true,
@@ -1156,7 +1156,7 @@
     },
     "drink": {
      "type": "number",
-     "default": 0.26,
+     "default": 0.13,
      "min": 0,
      "max": 5,
      "edit": true,
@@ -1164,7 +1164,7 @@
     },
     "rest": {
      "type": "number",
-     "default": 0.14,
+     "default": 0.08,
      "min": 0,
      "max": 5,
      "edit": true,

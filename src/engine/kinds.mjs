@@ -15,7 +15,7 @@ export const KINDS={
   // Lead light over mirrors to a tower. The tower counts when light arrives, whichever way it came.
   light:{prepare(w,t,s){const N=relay(w);s.tower=N.at[t.of];s.M=N.from(t.of);N.flow()},begin(w,t,s){t.note='Turn the mirrors until the light arrives'},
     step(w,t,s){const N=w.net,e=act(w,s.M,3.6,'Turn the mirror');if(e){N.turn(e);w.say('mirror',{id:e.id,good:N.good(e)})}if(N.lit.has(s.tower.id)){N.solve(t.of);N.flow();t.n=1;w.say('lamp',{id:s.tower.id})}},
-    target:(w,t,s)=>s.M.find(e=>!w.net.good(e))??s.tower,point:(w,t,s)=>s.tower,bot(w,t,s){const g=this.target(w,t,s);return walk(w,g,{act:3.4,stop:2.2,low:true})}},
+    target:(w,t,s)=>s.M.find(e=>!w.net.good(e))??s.tower,bot(w,t,s){const g=this.target(w,t,s);return walk(w,g,{act:3.4,stop:2.2,low:true})}},
   // the gate that leads to where the wanted things are: into their dimension, or back to Now through the one we came by
   gate(w,of){const s=w.all(of).filter(e=>e.slept&&!e.got),to=s.some(e=>(e.when??'now')===w.time)?null:s.find(e=>e.when)?.when??'now',G=(w.gates??[]).filter(e=>e.on),S=e=>w.info(e.type).Shift.to;return nearest(w.player,G.filter(e=>S(e)===to||to==='now'&&S(e)===w.time))??nearest(w.player,G.filter(e=>S(e)===w.time))},
   gather:{step(w,t){t.n=w.all(t.of).filter(e=>!e.on&&!e.slept).length},target:(w,t)=>nearest(w.player,w.all(t.of).filter(e=>e.on))??(w.all(t.of).some(e=>e.slept)?w.all(t.of).some(e=>e.slept&&e.when==='dream')?nearest(w.player,w.beds.filter(e=>e.on)):KINDS.gate(w,t.of):null),bot(w,t){if(w.time==='dream')return climb(w,t);const g=this.target(w,t);return walk(w,g,g&&w.info(g.type).Rests?{act:3.2,stop:2.4,low:true}:{})}},
@@ -84,8 +84,8 @@ export const KINDS={
     target:(w,t,s)=>nearest(w.player,s.all.filter(e=>e.need&&s.bits(e)!==e.need)),bot(w,t,s){return walk(w,this.target(w,t,s),{act:.9,stop:.6,low:true,run:false})}},
   echo:{prepare(w,t,s){s.L=w.all(t.of);s.wait=1.2;s.phase='show';s.i=0},
     step(w,t,s,input,dt){for(const e of s.L)e.lit=max(0,e.lit-dt*2);s.wait-=dt;if(!s.seq){s.seq=Array.from({length:t.level+t.n},()=>floor(w.rand()*s.L.length));s.i=0;s.phase='show';s.wait=1}
-      if(s.phase==='show'){t.note='Listen and watch';if(s.wait<=0){if(s.i<s.seq.length){const e=s.L[s.seq[s.i++]];e.lit=1;w.say('note',{n:s.L.indexOf(e),id:e.id});s.wait=.68}else{s.phase='sing';s.i=0;t.note=`Your turn: ${s.seq.length} notes`}}return}
-      const e=act(w,s.L,2.3,'Sing');if(e){e.lit=1;const n=s.L.indexOf(e);w.say('note',{n,id:e.id});if(n===s.seq[s.i]){s.i++;t.note=`Your turn: ${s.seq.length-s.i} to go`;if(s.i===s.seq.length){t.n++;s.seq=null}}else{w.say('wrong');s.phase='show';s.i=0;s.wait=1.3}}},
+      if(s.phase==='show'){t.note='Listen. Watch which stones light up';if(s.wait<=0){if(s.i<s.seq.length){const e=s.L[s.seq[s.i++]];e.lit=1;w.say('note',{n:s.L.indexOf(e),id:e.id});s.wait=.68}else{s.phase='sing';s.i=0;t.note=`Your turn: stand at a stone and press {act}. ${s.seq.length} notes`}}return}
+      const e=act(w,s.L,2.3,'Sing');if(e){e.lit=1;const n=s.L.indexOf(e);w.say('note',{n,id:e.id});if(n===s.seq[s.i]){s.i++;t.note=`Right! ${s.seq.length-s.i} to go`;if(s.i===s.seq.length){t.n++;s.seq=null}}else{w.say('wrong');w.tell?.('That was another stone. Listen once more.');s.phase='show';s.i=0;s.wait=2.2}}},
     target:()=>null,bot(w,t,s){return s.phase==='sing'&&s.seq?walk(w,s.L[s.seq[s.i]],{act:1.7,stop:1.3,low:true}):{}}},
   herd:{step(w,t,s,input,dt){const p=w.player,tree=nearest(p,w.all(t.to)),L=w.all(t.of).filter(e=>e.on&&!e.homeAt);s.L=L;let k=0;for(const e of L){const d=D(e,p),scare=p.speed>5.4&&d<5.5;if(scare){e.with=false;e.goal=[e.x+(e.x-p.x)/(d||1)*6,e.z+(e.z-p.z)/(d||1)*6];e.pace=6;e.shyFor=.8}else if((e.shyFor=max(0,(e.shyFor??0)-dt))>0);else if(!e.with&&d<4.6){e.with=true;w.say('join',{id:e.id})}else if(e.with&&d>9){e.with=false}
         if(e.with){const a=w.tick*.02+k*1.7;k++;e.goal=[p.x+cos(a)*1.7,p.z+sin(a)*1.7];e.pace=5}else if(!scare&&!e.shyFor)e.goal=null;

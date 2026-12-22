@@ -35,7 +35,7 @@ const better=(s,a,b)=>s.seats[b].stars-s.seats[a].stars||s.seats[b].coins-s.seat
 export const standings=s=>[...s.order].sort((a,b)=>better(s,a,b));
 // The star goes to a place that is a walk away for everybody, and never next to the fox that just had it.
 const placeStar=(c,from)=>{const s=c.s,b=B(s),L=b.spaces.map((q,i)=>i).filter(i=>b.spaces[i].k==='spot'&&i!==s.star&&b.spaces[i].g!=='ice'&&distance(s,from,i)>=P.starApart),
-  far=i=>s.order.reduce((a,j)=>a+min(40,distance(s,s.seats[j].at,i)),0),old=s.star;s.star=any(c,L.sort((a,b)=>far(a)-far(b)).slice(0,P.starChoices));say(c,'starmove',{from:old,to:s.star})};
+  far=i=>s.order.reduce((a,j)=>a+min(40,distance(s,s.seats[j].at,i)),0),old=s.star,near=L.sort((a,b)=>far(a)-far(b)),short=s.set?.rounds<=5?near.filter(i=>far(i)/s.order.length<=P.shortSteps):[];s.star=any(c,(short.length?short:near).slice(0,P.starChoices));say(c,'starmove',{from:old,to:s.star})};
 const pay=(c,i,n,why)=>{const p=c.s.seats[i],was=p.coins;p.coins=max(0,p.coins+n);p.st.peak=max(p.st.peak,p.coins);if(p.coins!==was||n<0)say(c,'coins',{i,n:p.coins-was,total:p.coins,why});return p.coins-was};
 const give=(c,i,item)=>{const p=c.s.seats[i];if(p.pack.length>=P.packSize)return pay(c,i,5,'full');p.pack.push(item);say(c,'item',{i,item})};
 const spare=(c,i,from)=>{const p=c.s.seats[i],k=p.pack.indexOf('leaf');if(k<0)return false;p.pack.splice(k,1);p.st.used++;say(c,'use',{i,item:'leaf',on:-1,from});return true};
@@ -141,7 +141,7 @@ export const PARTY={
   deal(c){
     const s=c.s,o=s.seats.map((p,i)=>i).filter(i=>s.seats[i]);if(o.length<P.minPlayers)return 'few';for(let i=o.length-1;i>0;i--){const j=pick(c,i+1);[o[i],o[j]]=[o[j],o[i]]}
     const b=B(s),bonus=Object.keys(P.bonus);while(bonus.length>P.bonusCount)bonus.splice(pick(c,bonus.length),1);
-    for(const i of o)Object.assign(s.seats[i],startSeat(),{at:b.home});Object.assign(s,{order:o,turn:0,round:0,bonus,twist:null,honey:{},found:[],recent:[],star:null,sp:null,open:[],game:null,step:null,busy:c.now});
+    for(const i of o)Object.assign(s.seats[i],startSeat(),{at:b.home,...(s.set?.rounds<=5?{coins:P.shortCoins}:{})});Object.assign(s,{order:o,turn:0,round:0,bonus,twist:null,honey:{},found:[],recent:[],star:null,sp:null,open:[],game:null,step:null,busy:c.now});
     special(s).begin(c);placeStar(c,b.home);c.events.length=0;s.epoch++;say(c,'start',{order:o,star:s.star,bonus});enter(c,'intro')},
   mark(c){c.s.marks.push(c.seat);say(c,'mark',{i:c.seat});if(allMarked(c.s))go(c)},
   twist(c){const s=c.s;s.twist=c.m.id;say(c,'twist',{i:c.seat,id:c.m.id});turn(c)},

@@ -19,7 +19,7 @@
  "party": {
   "lengths": [5, 10, 15],
   "minPlayers": 2,
-  "startCoins": 8,
+  "startCoins": 8, "shortCoins": 12, "shortSteps": 15,
   "starCost": 12,
   "starApart": 6,
   "packSize": 3,

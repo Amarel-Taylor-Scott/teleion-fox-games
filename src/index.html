@@ -4,11 +4,12 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 5l7 5h10l7-5-2 14-10 9L6 19z' fill='%23f26b21'/><path d='M16 28l-6-8 6 2 6-2z' fill='%23fff1cf'/></svg>">
 <link rel="stylesheet" href="./style.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head>
 <body><canvas id="view" aria-label="The game world" tabindex="0"></canvas>
+<div id="toasts" aria-live="polite"></div><div id="roomcode" hidden></div>
 <div id="hud" hidden>
  <section id="quest"><b id="placeName"></b><ul id="tasks"></ul></section>
  <section id="side"><canvas id="mini" width="340" height="340" aria-label="Small map"></canvas><div id="needs"></div></section>
  <div id="clock" hidden><b></b><i><u></u></i></div><div id="meter" hidden><span></span><i><u></u></i></div>
- <div id="arrow" hidden><i></i><span></span></div><div id="prompt" hidden></div><div id="toasts" aria-live="polite"></div>
+ <div id="arrow" hidden><i></i><span></span></div><div id="prompt" hidden></div>
  <nav id="bar"></nav><div id="pad" hidden></div>
 </div>
 <div id="big" hidden></div><p id="line" role="status"><b></b><span></span></p><div id="bars"><i></i><i></i></div><button id="skip" hidden>Skip</button>

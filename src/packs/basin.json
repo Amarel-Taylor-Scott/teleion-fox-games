@@ -20419,6 +20419,10 @@
     "Voice": {
      "voice": "am_eric",
      "speed": 0.96
+    },
+    "Wander": {
+     "radius": 0,
+     "rest": 1
     }
    }
   },
