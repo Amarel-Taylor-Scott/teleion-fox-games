@@ -5,6 +5,7 @@
 !gallery
 !tools/build.mjs
 !tools/gallery.mjs
+!tools/offline.mjs
 !adapters/container
 !package.json
 !package-lock.json
