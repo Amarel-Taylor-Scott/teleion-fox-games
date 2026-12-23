@@ -14,7 +14,7 @@ AUDIT=r"""async n=>{const T=trails,S=T.scene,{player,CARE}=await import('./rules
  S.r.render=S.draw;return{won:r.won,secs:Math.round(r.tick/60),F}}"""
 with sync_playwright() as p:
     b=p.chromium.launch(args="--use-gl=angle --use-angle=vulkan --enable-gpu --ignore-gpu-blocklist --mute-audio".split())
-    def pg(w,h,t=False,hash=''): c=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t); g=c.new_page(); g.E=[]; g.on('pageerror',lambda e:g.E.append(str(e)[:300])); g.set_default_timeout(110000); g.goto(U+hash,wait_until='commit'); g.wait_for_function('window.trails'); return g
+    def pg(w,h,t=False,hash=''): c=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t,bypass_csp=True); g=c.new_page(); g.E=[]; g.on('pageerror',lambda e:g.E.append(str(e)[:300])); g.set_default_timeout(110000); g.goto(U+hash,wait_until='commit'); g.wait_for_function('window.trails'); return g
     if W=='audit':
         L=[int(x) for x in sys.argv[4].split(',')] if len(sys.argv)>4 else [i*25+8+i for i in range(12)]; g=pg(960,540)
         for n in L: r=g.evaluate(AUDIT,n); ok(f"level {n}, {r['secs']} s: the picture agrees with the rules",r['won'] and not r['F'],json.dumps(r))

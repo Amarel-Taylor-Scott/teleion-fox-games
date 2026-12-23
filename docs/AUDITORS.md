@@ -20,7 +20,7 @@ Each one asks one question a player would ask, measures it, and fails loudly. `t
 | Side games | Start, end, lose, pause, sound, touch, way back? | `tests/extras_look.py` |
 | Links | Does every address answer? | `tools/audit/links.py` |
 | Hosting | The same rooms on every host? | `tests/live`, `tests/container` |
-| Films | Black, frozen or silent parts? Too loud? | `tools/audit/film.py` |
+| Films | Black, frozen or silent parts? Too loud? More than 3 flashes in a second? | `tools/audit/film.py`; repair with `tools/film/calm.py` |
 | Publishing | Is anything private in the public copy? | a script of our own, not in this repository |
 
 ## Proof is not a picture

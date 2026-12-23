@@ -22,7 +22,7 @@ T=[shot('01',V,4.2,orb(r=4.2,h=.8,a=2.7,rel=True,turn=.25),sky=GOLD,vo=[['hook1'
  shot('06','Frostspine',6.4,orb(r=6,h=1.6,a=.4,rel=True,turn=.2,r2=11,h2=3.4),hero='Lark',sky=NIGHT,vo=[['gone',1]],**run(1,'FrostLantern',22)),
  shot('07',V,4.6,orb(r=3.4,h=.7,a=2.7,rel=True,turn=.2,r2=2.8),sky=NIGHT,start=['Cottage',9,1],life=[['look',30]],vo=[['up',1.5]]),
  shot('08',V,7,orb('Cottage',20,5,.35,a=1,r2=34,h2=15,fov=50),sky=GOLD,vo=[['nine',4.2]],title='The Lamp on the Mountain'),
- shot('09','StillRiver',4.2,auto(),auto=True,mode='story',warm=300,vo=[['river',.7]]),
+ shot('09','StillRiver',4.2,orb('Dam',17,5,.3,a=.6,up=1,fov=46),mode='story',warm=20,start=['Dam',12,1],life=[['look',30]],vo=[['river',.7]]),
  shot('10','Emberwood',4.2,auto(r=7,h=2.2),auto=True,mode='story',warm=420,calm=False,vo=[['fire',.7]]),
  shot('11','FireflyMarsh',4.2,auto(),auto=True,mode='story',warm=300,vo=[['marsh',.7]]),
  shot('12','CrystalCaverns',4.2,auto(),auto=True,mode='story',warm=300,vo=[['cave',.7]]),
@@ -57,7 +57,7 @@ def talkfilm(film,shots):
     return out
 A=lambda place,**k:shot('',place,1,auto(**{'r':6,'h':1.9}),auto=True,mode='story',**{'warm':240,**k})
 Rv=talkfilm('review',[('r1',[shot('',V,1,orb(r=4,h=.9,a=2.7,rel=True),start=['Cottage',10,1],life=[['look',60]],sky=GOLD)]),
- ('r2',[A(V)]),('r3',[dict(shot('',"StillRiver",1,auto(r=7,h=2.4),auto=True,warm=200),noRings=False),dict(shot('',V,1,orb(r=2.4,h=.5,a=2.4,rel=True)),setup="w.turn('tiny')",warm=60,start=['Cottage',24,3],life=[['run','Cottage',3]])]),
+ ('r2',[shot('',V,1,orb(r=5.5,h=1.5,a=.6,rel=True,turn=.25),warm=20,start=['Cottage',66,0],life=[['run','Cottage',3],['look',9]])]),('r3',[dict(shot('',"StillRiver",1,auto(r=7,h=2.4),auto=True,warm=200),noRings=False),dict(shot('',V,1,orb(r=2.4,h=.5,a=2.4,rel=True)),setup="w.turn('tiny')",warm=60,start=['Cottage',24,3],life=[['run','Cottage',3]])]),
  ('r4',[A('Emberwood',warm=420,calm=False)]),('r5',[shot('',V,1,orb('Stag',7,1.7,.4)),shot('',V,1,orb('Rabbit',4,.9,.4))]),('r6',[A('FireflyMarsh')]),
  ('r7',[shot('',"Frostspine",1,orb(r=9,h=3,a=.3,rel=True),start=['FrostLantern',30,1],life=[['run','FrostLantern',3]]),A('SunbeamCanopy')]),
  ('r8',[game('','CanopyRings',1,auto(r=7,h=1.6),warm=260),A('Wildlands')]),
@@ -77,9 +77,10 @@ S={'trailer':dict(size=[1920,1080],shots=T),'review':dict(size=[1920,1080],shots
 day0=datetime.date.fromisoformat(sys.argv[3]) if len(sys.argv)>3 else datetime.date.today()+datetime.timedelta(1)
 js="import('file://%s/../../src/today.mjs').then(({today})=>console.log(JSON.stringify(Array.from({length:%d},(_,i)=>today(new Date(Date.parse('%s')+i*864e5))))))"%(R,int(sys.argv[4]) if len(sys.argv)>4 else 7,day0.isoformat())
 NM={'FoxValley':'Fox Valley','StillRiver':'Still River','Emberwood':'Emberwood','FireflyMarsh':'Firefly Marsh','CrystalCaverns':'Crystal Caverns','Wildlands':'The Wildlands','Frostspine':'Frostspine','SunbeamCanopy':'Sunbeam Canopy'}
+WARM={'2026-12-26':(260,420),'2026-12-29':(170,560)} # looked at: at the usual moment the camera ran through a mushroom, or flames ran through the camera
 for d in json.loads(subprocess.check_output(['node','-e',js])):
-    X=dict(hash='#open=today',date=d['day'],ready=f"()=>foundry.world.place==='{d['land']}'&&foundry.world.tick>30",auto=True); n=datetime.date.fromisoformat(d['day']); up=lambda s:s[0].upper()+s[1:]
+    w2,w3=WARM.get(d['day'],(260,560)); X=dict(hash='#open=today',date=d['day'],ready=f"()=>foundry.world.place==='{d['land']}'&&foundry.world.tick>30",auto=True); n=datetime.date.fromisoformat(d['day']); up=lambda s:s[0].upper()+s[1:]
     S['day-'+d['day']]=dict(size=[1080,1920],shots=[dict(X,id='1',secs=4,warm=40,cam=orb(r=12,h=4.5,a=.4,rel=True,r2=7,h2=2.2,turn=.4),say=NM[d['land']],small=n.strftime('%A, %B ')+str(n.day)),
-      dict(X,id='2',secs=4.6,warm=260,cam=auto(r=6.5,h=2.1),say=d['twists'][0]['title'],small=up(d['twists'][0]['text'])),dict(X,id='3',secs=4.6,warm=560,cam=auto(r=6.5,h=1.8,a=-.6,turn=-.3),say=d['twists'][1]['title'],small=up(d['twists'][1]['text'])),
+      dict(X,id='2',secs=4.6,warm=w2,cam=auto(r=6.5,h=2.1),say=d['twists'][0]['title'],small=up(d['twists'][0]['text'])),dict(X,id='3',secs=4.6,warm=w3,cam=auto(r=6.5,h=1.8,a=-.6,turn=-.3),say=d['twists'][1]['title'],small=up(d['twists'][1]['text'])),
       dict(X,id='4',secs=4.2,warm=900,cam=orb(r=6,h=1.6,a=2.5,rel=True,turn=.4),end=['One day only. The same land for everybody.','games.teleionlabs.com','Tap: Land of the day'])])
 for k,v in S.items(): json.dump(v,open(f'{D}/{k}.json','w'),indent=1); print(k,len(v['shots']),'shots',round(sum(s['secs'] for s in v['shots']),1),'s')

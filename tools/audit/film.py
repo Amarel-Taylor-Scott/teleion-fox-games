@@ -1,6 +1,7 @@
 """Auditor: watches finished films without getting tired. film.py FILE.mp4 ...
-Black or frozen parts, silence, loudness, peaks, wrong size or length of sound and picture, a first picture that is empty."""
-import sys,subprocess,re,json
+Black or frozen parts, silence, loudness, peaks, wrong size or length of sound and picture, a first picture that is empty, more than 3 flashes in a second (film/calm.py says how to repair it)."""
+import sys,subprocess,re,json,os
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/../film'); from calm import worst
 def out(*c): r=subprocess.run(c,capture_output=True,text=True); return r.stdout+r.stderr
 bad=0
 for f in sys.argv[1:]:
@@ -20,5 +21,6 @@ for f in sys.argv[1:]:
     if (v['width'],v['height']) not in((1920,1080),(1080,1920)): say.append(f"size {v['width']}x{v['height']}")
     if v.get('pix_fmt')!='yuv420p': say.append(v.get('pix_fmt'))
     if not a or abs(float(a.get('duration',T))-float(v.get('duration',T)))>.4: say.append('sound and picture differ in length')
+    fl,at=worst(f); say+=[f'{fl:.1f} flashes in one second at {at:.1f} s'] if fl>3 else []
     print('ok ' if not say else 'BAD',f.split('/')[-1],f'{T:.0f} s, {lufs} LUFS, peak {peak}','; '.join(say)); bad+=bool(say)
 sys.exit(1 if bad else 0)
