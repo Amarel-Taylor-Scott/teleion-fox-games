@@ -1,0 +1,1 @@
+{"id":"007","n":7,"world":"FoxValley","steps":[{"is":"board full","set":{"t":0.36,"a":3}},{"is":"pair","set":{"t":0.35,"a":2}}],"add":0,"need":10.5,"level":{"w":7,"h":8,"shape":"full","kinds":5,"goals":{"take":[[2,18],[4,18]]},"seed":"rows7","moves":19},"words":{},"by":{},"made":{"engine":"grower","level":81,"tries":7,"moves":19,"steady":1,"fresh":1,"over":0.32,"tasks":1}}

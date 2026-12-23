@@ -4,7 +4,7 @@ You are welcome here, whether you write code or not, and whether you are a perso
 
 **Without code:** play, and tell us [the worst thing you find](../../issues/new/choose). Read [120 ideas for small games](docs/IDEAS.md) and say which one you would play. Answer one of the workshop's questions: `node works/works.mjs next`.
 
-**With a little code:** [AGENTS.md](AGENTS.md) lists nine short guides. Each one is a page long and tested.
+**With a little code:** [AGENTS.md](AGENTS.md) lists ten short guides. Each one is a page long and tested.
 
 **Before you send something:** `npm test`, look at it with your own eyes, and say in one sentence what a player will notice.
 

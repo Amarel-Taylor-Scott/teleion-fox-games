@@ -1,0 +1,1 @@
+{"id":"115","n":115,"world":"SunbeamCanopy","steps":[{"is":"board corners","set":{"t":0.5,"a":0}},{"is":"take","set":{"t":0.66,"a":2}}],"add":3,"need":16,"level":{"w":7,"h":8,"shape":"corners","kinds":5,"goals":{"take":[[2,33]]},"seed":"rows115","moves":26},"words":{},"by":{},"made":{"engine":"grower","level":75,"tries":7,"moves":26,"steady":1,"fresh":1,"over":0.44,"tasks":1}}

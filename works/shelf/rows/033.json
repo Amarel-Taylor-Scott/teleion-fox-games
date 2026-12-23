@@ -1,0 +1,1 @@
+{"id":"033","n":33,"world":"Emberwood","steps":[{"is":"board waist","set":{"t":0.5,"a":0}},{"is":"kits","set":{"t":0.46,"a":0}}],"add":-2,"need":28.5,"level":{"w":7,"h":8,"shape":"waist","kinds":5,"goals":{"kits":2},"seed":"rows33","moves":43},"words":{},"by":{},"made":{"engine":"pathfinder","level":78,"tries":7,"moves":43,"steady":1,"fresh":1,"over":0.28,"tasks":1}}

@@ -8,6 +8,7 @@ Fox games on one small engine. Plain JavaScript modules, content as data. Start 
 |---|---|
 | go on with whatever helps most | [run-the-workshop](.claude/skills/run-the-workshop/SKILL.md) |
 | make or repair levels of the runner | [make-trails](.claude/skills/make-trails/SKILL.md) |
+| make or repair levels of the match game | [make-match-levels](.claude/skills/make-match-levels/SKILL.md) |
 | add an obstacle | [new-obstacle](.claude/skills/new-obstacle/SKILL.md) |
 | add a land | [a-new-land](.claude/skills/a-new-land/SKILL.md) |
 | turn an idea into a small game, without code | [new-small-game](.claude/skills/new-small-game/SKILL.md) |

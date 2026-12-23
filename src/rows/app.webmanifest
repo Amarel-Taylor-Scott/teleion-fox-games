@@ -1,0 +1,37 @@
+{
+ "name": "Lantern Rows",
+ "short_name": "Lantern Rows",
+ "description": "Three in a row, with foxes.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0c2723",
+ "theme_color": "#143a35",
+ "icons": [
+  {
+   "src": "../gallery/art/icon-rows-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../gallery/art/icon-rows-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "../gallery/art/icon-rows-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../gallery/art/icon-rows-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

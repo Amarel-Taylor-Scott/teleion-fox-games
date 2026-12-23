@@ -1,0 +1,1 @@
+{"id":"018","n":18,"world":"StillRiver","steps":[{"is":"take","set":{"t":0.21,"a":1}},{"is":"lamps","set":{"t":0.27,"a":1}}],"add":0,"need":5,"level":{"w":7,"h":8,"shape":"full","kinds":5,"goals":{"take":[[1,18]],"lamps":3},"seed":"rows18","moves":10},"words":{},"by":{},"made":{"engine":"pathfinder","level":76,"tries":7,"moves":10,"steady":1,"fresh":0,"over":0.33,"tasks":2}}

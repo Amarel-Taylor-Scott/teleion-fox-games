@@ -1,0 +1,1 @@
+{"id":"012","n":12,"world":"FoxValley","steps":[{"is":"board corners","set":{"t":0.2,"a":5}},{"is":"take","set":{"t":0.23,"a":2}}],"add":0,"need":9,"level":{"w":7,"h":8,"shape":"corners","kinds":5,"goals":{"take":[[2,23]]},"seed":"rows12","moves":16},"words":{},"by":{},"made":{"engine":"pathfinder","level":80,"tries":7,"moves":16,"steady":1,"fresh":1,"over":0.4,"tasks":1}}

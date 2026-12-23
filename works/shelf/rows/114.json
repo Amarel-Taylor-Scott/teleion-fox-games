@@ -1,0 +1,1 @@
+{"id":"114","n":114,"world":"SunbeamCanopy","steps":[{"is":"board waist","set":{"t":0.5,"a":0}},{"is":"take","set":{"t":0.32,"a":0}}],"add":1,"need":20,"level":{"w":7,"h":8,"shape":"waist","kinds":6,"goals":{"take":[[0,25]]},"seed":"rows114","moves":28},"words":{},"by":{},"made":{"engine":"mosaic","level":77,"tries":7,"moves":28,"steady":0.67,"fresh":1,"over":0.36,"tasks":1}}

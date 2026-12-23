@@ -1,0 +1,1 @@
+{"id":"001","n":1,"world":"FoxValley","steps":[{"is":"board full","set":{"t":0.29,"a":3}},{"is":"take","set":{"t":0.51,"a":2}}],"add":0,"need":4.5,"level":{"w":7,"h":8,"shape":"full","kinds":4,"goals":{"take":[[2,29]]},"seed":"rows1","moves":9},"words":{},"by":{},"made":{"engine":"pathfinder","level":81,"tries":7,"moves":9,"steady":1,"fresh":1,"over":0.52,"tasks":1}}

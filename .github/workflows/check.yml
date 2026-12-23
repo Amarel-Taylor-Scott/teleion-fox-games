@@ -11,7 +11,7 @@ jobs:
         with: {node-version: 24}
       - run: npm ci --no-audit --no-fund
       - run: npm run build
-      - run: node --test tests/packs.test.mjs tests/rules.test.mjs tests/versions.test.mjs tests/continuity.test.mjs tests/bodies.test.mjs tests/address.test.mjs tests/gallery.test.mjs tests/container.test.mjs tests/works.test.mjs tests/skills.test.mjs
+      - run: node --test tests/packs.test.mjs tests/rules.test.mjs tests/versions.test.mjs tests/continuity.test.mjs tests/bodies.test.mjs tests/address.test.mjs tests/gallery.test.mjs tests/container.test.mjs tests/works.test.mjs tests/skills.test.mjs tests/rows.test.mjs
       - run: node --test --test-name-pattern="long things|water is|dangerous|same input|25 levels|warm air|springs take|tunnel|long roads" tests/trails.test.mjs
   container:
     runs-on: ubuntu-latest

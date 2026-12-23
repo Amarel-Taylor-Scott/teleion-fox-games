@@ -32,6 +32,18 @@
      "words": "runner run running jump collect levels letters trail endless"
     },
     {
+     "id": "rows",
+     "title": "Lantern Rows",
+     "text": "Three in a row, with foxes. Duel a neighbor on one board, or fill 150 winter baskets.",
+     "link": "/rows/",
+     "kinds": [
+      "quick",
+      "puzzle",
+      "friends"
+     ],
+     "words": "match three match-3 puzzle duel versus two players phone mobile candy jewels swap"
+    },
+    {
      "id": "lamp",
      "title": "The Lamp on the Mountain",
      "text": "Nine lands, nine dimensions, one missing fox. Relight the lamp and bring the missing fox home.",
@@ -424,12 +436,12 @@
    "text": "A quick run. Four hundred trails."
   },
   {
-   "id": "party",
-   "text": "The board game. One to eight players."
+   "id": "rows",
+   "text": "Three in a row. Alone or against a neighbor."
   },
   {
-   "id": "world",
-   "text": "No tasks. Climb, swim, dig and build."
+   "id": "party",
+   "text": "The board game. One to eight players."
   }
  ]
 }

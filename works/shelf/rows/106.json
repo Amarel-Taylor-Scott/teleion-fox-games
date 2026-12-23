@@ -1,0 +1,1 @@
+{"id":"106","n":106,"world":"SunbeamCanopy","steps":[{"is":"board corners","set":{"t":0.52,"a":5}},{"is":"take","set":{"t":0.59,"a":4}}],"add":0,"need":11,"level":{"w":7,"h":8,"shape":"corners","kinds":5,"goals":{"take":[[4,31]]},"seed":"rows106","moves":17},"words":{},"by":{},"made":{"engine":"mosaic","level":75,"tries":7,"moves":17,"steady":1,"fresh":0,"over":0.3,"tasks":1}}

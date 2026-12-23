@@ -1,0 +1,37 @@
+{
+ "name": "Fox Trails",
+ "short_name": "Fox Trails",
+ "description": "Four hundred letters, four hundred trails.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0c2723",
+ "theme_color": "#143a35",
+ "icons": [
+  {
+   "src": "../gallery/art/icon-trails-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../gallery/art/icon-trails-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "../gallery/art/icon-trails-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../gallery/art/icon-trails-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

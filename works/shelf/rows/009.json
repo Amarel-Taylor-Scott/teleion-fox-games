@@ -1,0 +1,1 @@
+{"id":"009","n":9,"world":"FoxValley","steps":[{"is":"board corners","set":{"t":0.34,"a":3}},{"is":"take","set":{"t":0.28,"a":3}}],"add":0,"need":15,"level":{"w":7,"h":8,"shape":"corners","kinds":5,"goals":{"take":[[3,24]]},"seed":"rows9","moves":25},"words":{},"by":{},"made":{"engine":"grower","level":81,"tries":7,"moves":25,"steady":1,"fresh":1,"over":0.56,"tasks":1}}

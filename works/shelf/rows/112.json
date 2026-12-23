@@ -1,0 +1,1 @@
+{"id":"112","n":112,"world":"SunbeamCanopy","steps":[{"is":"board steps","set":{"t":0.51,"a":0}},{"is":"take","set":{"t":0.54,"a":5}}],"add":0,"need":15,"level":{"w":7,"h":8,"shape":"steps","kinds":5,"goals":{"take":[[0,30]]},"seed":"rows112","moves":22},"words":{},"by":{},"made":{"engine":"pathfinder","level":75,"tries":7,"moves":22,"steady":1,"fresh":1,"over":0.35,"tasks":1}}

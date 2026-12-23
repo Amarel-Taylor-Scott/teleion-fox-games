@@ -1,0 +1,1 @@
+{"id":"059","n":59,"world":"FireflyMarsh","steps":[{"is":"board pond","set":{"t":0.34,"a":4}},{"is":"frost","set":{"t":0.55,"a":5}}],"add":0,"need":28,"level":{"w":7,"h":8,"shape":"pond","kinds":5,"goals":{"frost":19},"seed":"rows59","moves":42},"words":{},"by":{},"made":{"engine":"mosaic","level":76,"tries":7,"moves":42,"steady":1,"fresh":0,"over":0.37,"tasks":1}}

@@ -34,11 +34,12 @@ Above the Keeper stands the **boss**: `node works/works.mjs boss`. It looks at a
 Every finished thing was really tried, several times, by players who differ: a careful one, a normal one, a clumsy one.
 **yes or no**: some faults may never pass, such as a level nobody can finish. **level**, 0 to 100: how sure we are. It is careful, so few tries never give a high number. **strength**: how many tries stand behind it. Below the wished level the judge sends the thing back; the repair that helped with this fault before is tried first. After nine repairs, or five without progress, another engine gets the job.
 
-## Four workshops
+## Five workshops
 | Name | Makes | "Good" means |
 |---|---|---|
 | `trails` | the 400 levels of Fox Trails | it can be finished, takes the planned time, and is as hard as planned |
 | `ideas` | ideas for small games, from parts that exist | every part is in the game, the place fits the play, and it is not like another one |
+| `rows` | the 150 boards of Lantern Rows | a good player nearly always wins, a beginner comes close, and there are few moves left over |
 | `hunts` | strange visits to every land | nothing broke. Faults are written to `works/found` |
 | `films` | shot lists of Fox Trails | something happens in every shot, no stumble, no land or camera twice in a row |
 

@@ -1,0 +1,1 @@
+{"id":"078","n":78,"world":"Wildlands","steps":[{"is":"board steps","set":{"t":0.5,"a":1}},{"is":"lamps","set":{"t":0.56,"a":3}}],"add":0,"need":6.5,"level":{"w":7,"h":8,"shape":"steps","kinds":5,"goals":{"lamps":6},"seed":"rows78","moves":11},"words":{},"by":{},"made":{"engine":"pathfinder","level":76,"tries":7,"moves":11,"steady":1,"fresh":0.5,"over":0.55,"tasks":1}}
