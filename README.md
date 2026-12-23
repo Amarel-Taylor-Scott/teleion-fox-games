@@ -94,6 +94,8 @@ flowchart TD
 ## Guides
 [AGENTS.md](AGENTS.md) lists ten short guides in `.claude/skills`: make trails and match levels, add an obstacle, a land or a small game, find faults, make films, write for players. A test checks that every file and command in them is real. In our first trial a small model followed them and wrote 100 letters for the runner, with none refused, and put 12 small games into the pack. A person rewrote the descriptions of those 12, because they promised things that were not there. No program had noticed.
 
+Want to build your own small world? The skills and frameworks behind these games, with a starter: [awesome-ai-game-dev-skills-and-frameworks](https://github.com/Amarel-Taylor-Scott/awesome-ai-game-dev-skills-and-frameworks)
+
 Want to help? [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Checks
