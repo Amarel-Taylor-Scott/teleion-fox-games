@@ -58,3 +58,6 @@ svg.chart text{font:600 3px var(--ui);fill:var(--ink);text-anchor:middle;paint-o
 @media(prefers-reduced-motion:reduce){#quick .hit,#tip{animation:none}}
 /* rounds of a small game: the sign stands above the fox, never over it, and under the clock while the game runs */#big.round{inset:22px 12px auto}#hud:not([hidden])~#big.round{top:126px}#big.round b{font-size:clamp(28px,4vw,46px)}#big.round span{font-size:clamp(18px,1.8vw,23px)}#clock[data-round]:not([data-round=''])::after{content:attr(data-round);display:block;font:700 15px/1.3 var(--ui);margin-top:5px}#pad button[hidden]{display:none}body:has(#big.round:not([hidden])) :is(#prompt,#arrow){visibility:hidden}
 @media(max-width:760px){#hud:not([hidden])~#big.round{top:254px}}@media(max-height:480px){#hud:not([hidden])~#big.round{top:74px}}
+
+/* upright phone: the bottom left belongs to the thumb. The four menu buttons stand above it, and what is said stands beside them */
+@media(max-width:760px) and (orientation:portrait){#hud:has(#pad:not([hidden])) #bar{bottom:298px!important;gap:6px!important}#hud:has(#pad:not([hidden])) #bar button{min-height:50px;height:50px;padding:4px 2px 3px;font-size:12.5px}#hud:has(#pad:not([hidden]))~#line{left:78px;right:12px;width:auto;max-width:none;transform:none}}

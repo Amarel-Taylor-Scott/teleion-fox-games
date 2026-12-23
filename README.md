@@ -6,10 +6,13 @@
 
 A family of fox games on one small engine of our own. No game engine underneath, no build step for the game code: plain JavaScript modules and three.js.
 
-| The story | The runner | The match game |
-|:-:|:-:|:-:|
-| ![Foxes at home, beams of light, a giant fox, a river](docs/media/story.webp) | ![A fox glides on warm air, slides under a roof and dodges hot springs](docs/media/trails.webp) | ![Two animals play three in a row on one board](docs/media/rows.webp) |
-| [Nine lands, one missing fox](https://games.teleionlabs.com/fox/) | [400 letters to carry](https://games.teleionlabs.com/trails/) | [Duels and 150 winter baskets](https://games.teleionlabs.com/rows/) |
+| The story | The runner |
+|:-:|:-:|
+| ![Foxes at home, beams of light, a giant fox, a river](docs/media/story.webp) | ![A fox glides on warm air, slides under a roof and dodges hot springs](docs/media/trails.webp) |
+| [Nine lands, one missing fox](https://games.teleionlabs.com/fox/) | [400 letters to carry](https://games.teleionlabs.com/trails/) |
+| **The ride** | **The match game** |
+| ![A fox on a motorcycle, a sidecar and a van, through autumn, crystal night and neon](docs/media/ride.webp) | ![Two animals play three in a row on one board](docs/media/rows.webp) |
+| [A road without an end](https://games.teleionlabs.com/ride/) | [Duels and 150 winter baskets](https://games.teleionlabs.com/rows/) |
 
 **44 small games**, each one five growing rounds long. Twelve of them were made by a compiler from an idea, without code.
 
