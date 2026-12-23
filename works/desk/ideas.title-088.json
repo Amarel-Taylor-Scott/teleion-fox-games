@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-088",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: a letter must arrive before dark. Where: the wide grass. Play: bury things and find others. Twist: one lamp, and you carry it. Afterwards: there is a shorter way home.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 88",
+ "answer": "Lamp Before Dark Dig",
+ "by": "somebody"
+}

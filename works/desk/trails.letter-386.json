@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-386",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Road Home. Trail 11 of 25. From the smallest kit to you. Every answer in one bag, and the valley lights far below. The last road has a little of everything.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Your answer was the best part of my winter.",
+ "answer": "You asked if I had counted the stars. I did, and I lost count at twelve, so I started again.",
+ "by": "somebody"
+}

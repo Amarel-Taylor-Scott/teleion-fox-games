@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-039",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: forty guests are coming. Where: the great trees. Play: bury things and find others. Twist: any noise starts it again. Afterwards: a song is heard there in the evening.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 39",
+ "answer": "Hush for Forty Guests",
+ "by": "somebody"
+}

@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-093",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: the soup is missing one thing. Where: the spring valley. Play: pounce at the right moment. Twist: you are as small as a beetle. Afterwards: a tree stands where nothing grew.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 93",
+ "answer": "Pounce for the Soup",
+ "by": "somebody"
+}

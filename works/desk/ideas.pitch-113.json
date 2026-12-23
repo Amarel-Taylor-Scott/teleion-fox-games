@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-113",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a lamp went out. Where: the home valley. Play: dig where the scent is strongest. Twist: you are as small as a beetle. Afterwards: somebody new waves from now on.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Lark has a reason: a lamp went out.",
+ "answer": "Dig where the scent is strongest in the home valley until the lamp comes back on. You are as small as a beetle, and a new friend waves at the end.",
+ "by": "somebody"
+}

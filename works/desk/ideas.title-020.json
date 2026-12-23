@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-020",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: forty guests are coming. Where: the wide grass. Play: bury things and find others. Twist: whatever you carry gets heavier. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 20",
+ "answer": "Heavy Picnic Basket",
+ "by": "somebody"
+}

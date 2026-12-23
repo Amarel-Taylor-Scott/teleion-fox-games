@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-069",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a lamp went out. Where: the great trees. Play: lead shy animals without scaring them. Twist: left is right. Afterwards: somebody new waves from now on.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 69",
+ "answer": "Shy Herd, Lamp Out",
+ "by": "somebody"
+}

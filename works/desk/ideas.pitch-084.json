@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-084",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: somebody has a birthday and nobody planned it. Where: the snowy pass. Play: lead light with mirrors. Twist: any noise starts it again. Afterwards: somebody new waves from now on.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Lark has a reason: somebody has a birthday and nobody planned it.",
+ "answer": "Lead light with mirrors through the snowy pass for a birthday nobody planned. Any noise starts the party too soon, so keep quiet.",
+ "by": "somebody"
+}

@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-025",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Tumble, a raccoon with good intentions. Why: a promise was made last winter. Where: the wide grass. Play: glide through rings. Twist: left is right. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Tumble has a reason: a promise was made last winter.",
+ "answer": "Glide through the rings over the wide grass to keep last winter's promise. Left is right, so turn the other way, and the window lights as you land.",
+ "by": "somebody"
+}

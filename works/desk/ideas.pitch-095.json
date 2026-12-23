@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-095",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: somebody must not wake up. Where: the river with the dam. Play: run by itself, you steer. Twist: you begin at the end and put everything back. Afterwards: there is a bench with a view.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Rowan has a reason: somebody must not wake up.",
+ "answer": "The trail runs by itself along the river dam, and you steer without waking the sleeper. Begin at the end and put everything back, then rest.",
+ "by": "somebody"
+}

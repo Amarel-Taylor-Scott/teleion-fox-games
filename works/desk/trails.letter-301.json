@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-301",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Kite Cliffs. Trail 1 of 25. From the kite maker to Hazel. The second book begins. Warm air climbs these cliffs all day, and a fox with four paws spread out climbs with it.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Thank you for your letter. I read it to the wind and it laughed.",
+ "answer": "Your letter flew into my workshop on a kite string. Yes, you may have the blue kite back, and it is waiting on the hook.",
+ "by": "somebody"
+}

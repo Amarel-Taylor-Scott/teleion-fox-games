@@ -23,6 +23,10 @@ node works/works.mjs ship trails                             write the finished 
 | **Swarm** | Many scouts, a map with the best of every kind, useful changes are used more | nobody knows yet what good looks like |
 | **Keeper** | Sees what is missing, gives the job to the engine with the best record, tries another, asks when stuck | many things have to be made |
 
+Above the Keeper stands the **boss**: `node works/works.mjs boss`. It looks at all workshops, gives the next minutes to the one where they help most, checks whether its shelf really grew, and rests a workshop that brings nothing twice.
+
+`node works/works.mjs game 16` is a compiler: it turns idea 16 into a playable small game made of data, and a test player must win its five rounds twice.
+
 ## What a node is made of
 `rule` always the same answer. `histogram` counts what worked. `heuristic` scores with a rule of thumb. `skill` asks one closed question. `graph` builds and runs another graph.
 
@@ -30,10 +34,11 @@ node works/works.mjs ship trails                             write the finished 
 Every finished thing was really tried, several times, by players who differ: a careful one, a normal one, a clumsy one.
 **yes or no**: some faults may never pass, such as a level nobody can finish. **level**, 0 to 100: how sure we are. It is careful, so few tries never give a high number. **strength**: how many tries stand behind it. Below the wished level the judge sends the thing back; the repair that helped with this fault before is tried first. After nine repairs, or five without progress, another engine gets the job.
 
-## Three workshops
+## Four workshops
 | Name | Makes | "Good" means |
 |---|---|---|
-| `trails` | the 300 levels of Fox Trails | it can be finished, takes the planned time, and is as hard as planned |
+| `trails` | the 400 levels of Fox Trails | it can be finished, takes the planned time, and is as hard as planned |
+| `ideas` | ideas for small games, from parts that exist | every part is in the game, the place fits the play, and it is not like another one |
 | `hunts` | strange visits to every land | nothing broke. Faults are written to `works/found` |
 | `films` | shot lists of Fox Trails | something happens in every shot, no stumble, no land or camera twice in a row |
 
@@ -43,7 +48,7 @@ Every finished thing was really tried, several times, by players who differ: a c
 2. Name it in `fresh` of a land in `src/trails/worlds.mjs`. The 25 trails of a land are shared out over its `fresh` list in that order, so a pattern at the end first comes late in the land. The last trail uses the last two. Every later land may use it as well.
 3. `node --test --test-name-pattern="long things|dangerous" tests/trails.test.mjs`
 4. Ask for a trail that may have it. `node works/works.mjs order trails 63` shows what trail 63 may use. Then `node works/works.mjs one trails 63 --dry`. All engines read the same list, so all of them know the new step.
-5. The game itself changes only with `ship`, and that needs all 300 levels. To make a land again, move its files out of `works/shelf/trails` and run `many`.
+5. The game itself changes only with `ship`, and that needs all 400 levels. To make a land again, move its files out of `works/shelf/trails` and run `many`.
 
 ## Add a workshop
 Copy `domains/films.mjs`. It must give: `steps`, `order(n)`, `set`, `cost`, `curve`, `build`, `attempt`, `measure`, `rules` (must never pass), `weak` (should be better), `soft` (0 to 1), `cell` (its place on the swarm's map), `fixes` and `fix`, `words`, `examples`. Nothing in the engines has to change.

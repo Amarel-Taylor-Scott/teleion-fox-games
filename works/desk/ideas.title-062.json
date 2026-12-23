@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-062",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Tumble, a raccoon with good intentions. Why: somebody must not wake up. Where: the caves under the mountain. Play: lead light with mirrors. Twist: you are as small as a beetle. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 62",
+ "answer": "Tiny Mirror Tumble",
+ "by": "somebody"
+}

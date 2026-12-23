@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-054",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a lamp went out. Where: the home valley. Play: pounce at the right moment. Twist: one lamp, and you carry it. Afterwards: there is a bench with a view.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Lark has a reason: a lamp went out.",
+ "answer": "Pounce at the right moment in the home valley to light the lamp again. You carry the only lamp, so keep it steady, and the bench is the reward.",
+ "by": "somebody"
+}

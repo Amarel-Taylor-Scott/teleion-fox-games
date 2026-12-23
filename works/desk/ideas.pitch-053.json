@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-053",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: forty guests are coming. Where: the snowy pass. Play: push a ball between two posts. Twist: everything is light and floats. Afterwards: somebody new waves from now on.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Burdock has a reason: forty guests are coming.",
+ "answer": "The ball is light, your paws are light, and the snow is deep.",
+ "by": "somebody"
+}

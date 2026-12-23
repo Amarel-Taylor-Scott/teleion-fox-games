@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-088",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: a letter must arrive before dark. Where: the wide grass. Play: bury things and find others. Twist: one lamp, and you carry it. Afterwards: there is a shorter way home.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Burdock has a reason: a letter must arrive before dark.",
+ "answer": "Bury things in the wide grass before dark, then dig up the ones the others hid. You carry the only lamp, so keep it steady, and a shorter way opens.",
+ "by": "somebody"
+}

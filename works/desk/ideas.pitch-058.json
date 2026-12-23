@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-058",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: somebody has a birthday and nobody planned it. Where: the forest that burned. Play: bury things and find others. Twist: three kits copy whatever you do. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Rowan has a reason: somebody has a birthday and nobody planned it.",
+ "answer": "Bury the cake pieces in the forest that burned, then find the ones the others hid for a birthday nobody planned. Three kits copy whatever you do.",
+ "by": "somebody"
+}

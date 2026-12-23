@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-108",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: somebody has a birthday and nobody planned it. Where: the home valley. Play: pounce at the right moment. Twist: everything is light and floats. Afterwards: a song is heard there in the evening.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Burdock has a reason: somebody has a birthday and nobody planned it.",
+ "answer": "Pounce at the right moment in the home valley for a birthday nobody planned. Everything floats, so land softly, and the song plays in the evening.",
+ "by": "somebody"
+}

@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-119",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: a letter must arrive before dark. Where: the wide grass. Play: glide through rings. Twist: any noise starts it again. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 119",
+ "answer": "Rings Before Dark",
+ "by": "somebody"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-370",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Steam Springs. Trail 20 of 25, a race against a hare. From three wet otters to the badger. Warm water, white clouds, and springs that take turns. Listen: they hiss before they blow.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I wrote this in the bath. That is why it is round.",
+ "answer": "The hare has come to race us to the top spring. We are slow, so please wait at the bend with a towel.",
+ "by": "somebody"
+}

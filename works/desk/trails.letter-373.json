@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-373",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Steam Springs. Trail 23 of 25. From three wet otters to Fen. Warm water, white clouds, and springs that take turns. Listen: they hiss before they blow.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Your scarf is clean now. It is also smaller.",
+ "answer": "The springs took turns today. First the blue one, then the white one, then the one that hissed at us.",
+ "by": "somebody"
+}

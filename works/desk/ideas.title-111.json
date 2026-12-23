@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-111",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: somebody has a birthday and nobody planned it. Where: the forest that burned. Play: collect without being seen. Twist: one lamp, and you carry it. Afterwards: a song is heard there in the evening.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 111",
+ "answer": "Birthday Lamp Gathering",
+ "by": "somebody"
+}

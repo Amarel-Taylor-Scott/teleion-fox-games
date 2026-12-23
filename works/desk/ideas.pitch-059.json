@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-059",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: something borrowed has to go back. Where: the river with the dam. Play: bury things and find others. Twist: left is right. Afterwards: there is a shorter way home.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Burdock has a reason: something borrowed has to go back.",
+ "answer": "Bury the borrowed things by the river dam and dig up the ones the others hid. Left is right, so dig the other way, and a shorter way home opens.",
+ "by": "somebody"
+}

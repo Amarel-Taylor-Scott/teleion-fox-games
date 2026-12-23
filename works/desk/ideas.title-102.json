@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-102",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a kit has not come home. Where: the snowy pass. Play: lead light with mirrors. Twist: three kits copy whatever you do. Afterwards: a new recipe hangs in the kitchen.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 102",
+ "answer": "Mirror Snow Kit Return",
+ "by": "somebody"
+}

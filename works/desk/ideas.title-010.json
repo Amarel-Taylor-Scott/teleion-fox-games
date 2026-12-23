@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-010",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: a lamp went out. Where: the spring valley. Play: push heavy round things. Twist: you are as small as a beetle. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 10",
+ "answer": "Tiny Bear, Dim Lamp",
+ "by": "somebody"
+}

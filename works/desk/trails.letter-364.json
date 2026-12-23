@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-364",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Steam Springs. Trail 14 of 25. From three wet otters to the miner mouse. Warm water, white clouds, and springs that take turns. Listen: they hiss before they blow.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Left, right, left. Then breathe out.",
+ "answer": "Thank you for the lamp. It shows us the bubbles in the dark, and we have counted sixty so far.",
+ "by": "somebody"
+}

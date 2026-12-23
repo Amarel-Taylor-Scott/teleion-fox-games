@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-094",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: forty guests are coming. Where: the forest that burned. Play: bury things and find others. Twist: you are as small as a beetle. Afterwards: a new recipe hangs in the kitchen.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 94",
+ "answer": "Forty Guests, Tiny Bear",
+ "by": "somebody"
+}

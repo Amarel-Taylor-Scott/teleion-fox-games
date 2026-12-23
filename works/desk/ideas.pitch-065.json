@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-065",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Tumble, a raccoon with good intentions. Why: the soup is missing one thing. Where: the marsh at night. Play: lead light with mirrors. Twist: whatever you carry gets heavier. Afterwards: there is a bench with a view.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Tumble has a reason: the soup is missing one thing.",
+ "answer": "Lead light with mirrors across the marsh to find the missing soup ingredient. Whatever you carry gets heavier, so take one trip, then rest.",
+ "by": "somebody"
+}

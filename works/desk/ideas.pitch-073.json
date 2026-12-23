@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-073",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: something borrowed has to go back. Where: the caves under the mountain. Play: stand still when it looks. Twist: left is right. Afterwards: a path stays open that was closed.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Burdock has a reason: something borrowed has to go back.",
+ "answer": "Stand still when the caves look your way, and return the borrowed thing. Left is right, so mind your turns, and the closed path opens.",
+ "by": "somebody"
+}

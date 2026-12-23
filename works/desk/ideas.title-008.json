@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-008",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a promise was made last winter. Where: the caves under the mountain. Play: lead shy animals without scaring them. Twist: two players, one goal. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 8",
+ "answer": "Two Hands, One Lamp",
+ "by": "somebody"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-395",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Road Home. Trail 20 of 25, a race against a hare. From Kit to Old Crane. Every answer in one bag, and the valley lights far below. The last road has a little of everything.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Soup is on the table. There are more chairs than before.",
+ "answer": "The hare wants a race to the big bell. I said yes, but I will be late, because I stopped to wave.",
+ "by": "somebody"
+}

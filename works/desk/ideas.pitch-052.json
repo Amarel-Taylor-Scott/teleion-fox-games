@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-052",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: something borrowed has to go back. Where: the spring valley. Play: lead shy animals without scaring them. Twist: whatever you carry gets heavier. Afterwards: there is a shorter way home.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Rowan has a reason: something borrowed has to go back.",
+ "answer": "Lead the shy animals back with the borrowed things without scaring them. Whatever you carry gets heavier, so take one trip, and a shorter way opens.",
+ "by": "somebody"
+}

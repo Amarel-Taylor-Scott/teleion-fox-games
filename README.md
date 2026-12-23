@@ -11,8 +11,8 @@ A family of fox games on one small engine of our own. No game engine underneath,
 | [Saving the Fox Realms](https://games.teleionlabs.com/fox/#open=kingdom) | Nine dark towers, one small light, mirrors on every hill |
 | [The Lamp on the Mountain](https://games.teleionlabs.com/fox/) | The first story: nine lands, one missing fox |
 | [Land of the day](https://games.teleionlabs.com/fox/#open=today) | A new land every day with two changed rules, the same for everybody |
-| [Fox Trails](https://games.teleionlabs.com/trails/) | A runner with 300 trails in twelve lands, one to three minutes each |
-| [Fox Party](https://games.teleionlabs.com/fox/#open=party) | A board game with 24 small games. Alone or with friends online |
+| [Fox Trails](https://games.teleionlabs.com/trails/) | A runner with 400 trails in sixteen lands, one to three minutes each, with a new trail every day |
+| [Fox Party](https://games.teleionlabs.com/fox/#open=party) | A board game with 36 small games. Alone or with friends online |
 | [The shared grove](https://games.teleionlabs.com/fox/#open=grove) | Plant a tree. It grows in real days, and strangers can water it |
 | `extras/` | Platformers, a rally, a flying game, a snowstorm and older foxes |
 
@@ -40,6 +40,15 @@ A pack is one JSON file. `src/packs/giants.json` is the shortest: it makes every
 
 ## The workshop
 `works/` holds five engines that make levels, prove them and repair them, and that look for faults. A small model, a person or nobody at all can drive them. Start with [works/README.md](works/README.md).
+
+Above them sits the boss, who looks at all workshops and spends the next minutes where they help most. `node works/works.mjs boss --minutes=5`
+
+The idea factory writes [ideas for small games](docs/IDEAS.md), and a compiler turns many of them into playable games without code: `node works/works.mjs game 16`. Twelve are in the game already.
+
+## Guides
+[AGENTS.md](AGENTS.md) lists nine short guides in `.claude/skills`: make trails, add an obstacle, a land or a small game, find faults, make films, write for players. A test checks that every file and command in them is real. In our first trial a small model followed them and wrote 100 letters for the runner, with none refused, and put 12 small games into the pack. A person rewrote the descriptions of those 12, because they promised things that were not there. No program had noticed.
+
+Want to help? [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Checks
 

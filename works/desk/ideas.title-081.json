@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-081",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: a storm is one hour away. Where: the caves under the mountain. Play: sing back what you hear. Twist: any noise starts it again. Afterwards: a song is heard there in the evening.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 81",
+ "answer": "Bear Sings Back",
+ "by": "somebody"
+}

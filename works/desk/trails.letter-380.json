@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-380",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Road Home. Trail 5 of 25, lost kits wait on the way. From everybody you met to Hazel. Every answer in one bag, and the valley lights far below. The last road has a little of everything.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Soup is on the table. There are more chairs than before.",
+ "answer": "The last kits have been found and sent home. Each one brought a stone for the windowsill.",
+ "by": "somebody"
+}

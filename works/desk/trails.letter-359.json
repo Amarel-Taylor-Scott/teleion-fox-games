@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-359",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Steam Springs. Trail 9 of 25. From an old turtle to Old Frost. Warm water, white clouds, and springs that take turns. Listen: they hiss before they blow.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Left, right, left. Then breathe out.",
+ "answer": "Yes, the spring still hisses before it blows. Stand back and count to five, and you will be fine.",
+ "by": "somebody"
+}

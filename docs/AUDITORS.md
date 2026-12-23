@@ -8,8 +8,9 @@ Each one asks one question a player would ask, measures it, and fails loudly. `t
 | Movement | Do paws slide? Do turns look natural? | `tests/feet`, `tests/gait` |
 | Life | Does every character have something to do? | `tests/life` |
 | Whole game | Can every land and small game be finished? | `tests/all` |
-| Fox Trails | Can each of the 300 levels be finished? Is water wet? Do dangers really stop somebody? | `tests/trails` |
+| Fox Trails | Can each of the 400 levels be finished? Is water wet? Do dangers really stop somebody? | `tests/trails` |
 | Workshop | Do the judges say no when something is broken on purpose? | `tests/works` |
+| Guides | Is every file and command in the nine guides real? | `tests/skills` |
 | Fault hunt | What breaks when somebody plays in a way nobody planned? | `node works/works.mjs many hunts 0 100 --minutes=10`, faults in `works/found` |
 | Small games | Can all five rounds of each be won, and do they last long enough? | `tests/rounds` (`PART=0/12` for a part) |
 | Continuity | Are people where the story says? One name for one person? Are the numbers true? | `tests/continuity`, `docs/CONTINUITY.md` |

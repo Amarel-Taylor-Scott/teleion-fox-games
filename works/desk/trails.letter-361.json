@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-361",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Steam Springs. Trail 11 of 25. From three wet otters to Fen. Warm water, white clouds, and springs that take turns. Listen: they hiss before they blow.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Come and warm your paws. The big pool is free at four.",
+ "answer": "You were right about the mud. It holds you, and then it lets you go all at once.",
+ "by": "somebody"
+}

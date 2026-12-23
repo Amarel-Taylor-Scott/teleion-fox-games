@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-021",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: a kit has not come home. Where: the caves under the mountain. Play: lead light with mirrors. Twist: three kits copy whatever you do. Afterwards: somebody new waves from now on.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 21",
+ "answer": "Mirror Light for Kits",
+ "by": "somebody"
+}

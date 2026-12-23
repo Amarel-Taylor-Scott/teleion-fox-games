@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-367",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Steam Springs. Trail 17 of 25. From three wet otters to Old Frost. Warm water, white clouds, and springs that take turns. Listen: they hiss before they blow.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The answer is yes. It took me a year to be sure.",
+ "answer": "The big geyser blew at noon, and our hats went up into the clouds. They came down wet and happy.",
+ "by": "somebody"
+}

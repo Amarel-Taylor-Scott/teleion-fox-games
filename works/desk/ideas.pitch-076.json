@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-076",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a storm is one hour away. Where: the caves under the mountain. Play: sing back what you hear. Twist: everything is light and floats. Afterwards: a song is heard there in the evening.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Lark has a reason: a storm is one hour away.",
+ "answer": "Down here every jump takes a long time, and so does every song.",
+ "by": "somebody"
+}

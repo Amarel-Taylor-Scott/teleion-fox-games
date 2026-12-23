@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-104",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: the soup is missing one thing. Where: the snowy pass. Play: bury things and find others. Twist: one lamp, and you carry it. Afterwards: there is a shorter way home.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Rowan has a reason: the soup is missing one thing.",
+ "answer": "Bury the spare things in the snowy pass and dig up the ones the others hid, because the soup is missing one thing. You carry the only lamp.",
+ "by": "somebody"
+}

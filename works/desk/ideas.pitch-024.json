@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-024",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: forty guests are coming. Where: the river with the dam. Play: hop over things that sink. Twist: one lamp, and you carry it. Afterwards: a path stays open that was closed.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Burdock has a reason: forty guests are coming.",
+ "answer": "The river is dark, and Burdock wants to be home before anybody notices.",
+ "by": "somebody"
+}

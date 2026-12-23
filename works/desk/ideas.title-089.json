@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-089",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Skitter, a squirrel in a hurry. Why: a promise was made last winter. Where: the spring valley. Play: run by itself, you steer. Twist: you are as small as a beetle. Afterwards: a path stays open that was closed.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 89",
+ "answer": "Tiny Runner Promise",
+ "by": "somebody"
+}

@@ -1,0 +1,7 @@
+name: Something is wrong
+description: The worst thing you found
+body:
+  - {type: input, id: where, attributes: {label: Where were you?, placeholder: "Fox Trails, Kite Cliffs 12"}, validations: {required: true}}
+  - {type: textarea, id: saw, attributes: {label: What did you see?}, validations: {required: true}}
+  - {type: textarea, id: want, attributes: {label: What should have happened?}}
+  - {type: input, id: device, attributes: {label: Phone or computer, and which browser?}}

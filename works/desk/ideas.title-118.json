@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-118",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Skitter, a squirrel in a hurry. Why: a letter must arrive before dark. Where: the great trees. Play: lead shy animals without scaring them. Twist: two players, one goal. Afterwards: somebody new waves from now on.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 118",
+ "answer": "Shy Letter Escort",
+ "by": "somebody"
+}

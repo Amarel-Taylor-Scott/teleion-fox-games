@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-084",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: somebody has a birthday and nobody planned it. Where: the snowy pass. Play: lead light with mirrors. Twist: any noise starts it again. Afterwards: somebody new waves from now on.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 84",
+ "answer": "Mirror Light Party Snow",
+ "by": "somebody"
+}

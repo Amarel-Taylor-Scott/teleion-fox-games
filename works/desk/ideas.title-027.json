@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-027",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: somebody must not wake up. Where: the spring valley. Play: collect without being seen. Twist: whatever you carry gets heavier. Afterwards: a path stays open that was closed.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 27",
+ "answer": "Quiet Pick Up",
+ "by": "somebody"
+}

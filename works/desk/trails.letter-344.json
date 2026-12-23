@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-344",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Hollow Wood. Trail 19 of 25. From the mole postmaster to Moss. Old roots grew together over the path. Keep your head down, and mind what lies behind the logs.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Yes, you may borrow the lantern. No, not the blue one.",
+ "answer": "Your message reached me under the roots. I read it twice, and then I sat down on it by mistake.",
+ "by": "somebody"
+}

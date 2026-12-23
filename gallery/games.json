@@ -22,7 +22,7 @@
     {
      "id": "trails",
      "title": "Fox Trails",
-     "text": "Three hundred letters, three hundred trails. Run, jump, slide and glide through twelve lands.",
+     "text": "Four hundred letters, four hundred trails. Run, jump, slide and glide through sixteen lands.",
      "link": "/trails/",
      "kinds": [
       "race",
@@ -62,7 +62,7 @@
     {
      "id": "party",
      "title": "Fox Party",
-     "text": "Four big boards, ten items, duels, and 24 small games. Alone, or online with a room code.",
+     "text": "Four big boards, ten items, duels, and 36 small games. Alone, or online with a room code.",
      "link": "/fox/#open=party",
      "kinds": [
       "together"
@@ -421,7 +421,7 @@
   },
   {
    "id": "trails",
-   "text": "A quick run. Three hundred trails."
+   "text": "A quick run. Four hundred trails."
   },
   {
    "id": "party",

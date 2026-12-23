@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-016",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a kit has not come home. Where: the spring valley. Play: dig where the scent is strongest. Twist: everything is light and floats. Afterwards: there is a bench with a view.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 16",
+ "answer": "Feather light digging",
+ "by": "somebody"
+}

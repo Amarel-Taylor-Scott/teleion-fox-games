@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-308",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Kite Cliffs. Trail 8 of 25. From two swallows to the lighthouse otter. The second book begins. Warm air climbs these cliffs all day, and a fox with four paws spread out climbs with it.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Your roof came by today. I waved.",
+ "answer": "The wind blows in from the sea today. Bring your float, and we will carry you over the rocks.",
+ "by": "somebody"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-390",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Road Home. Trail 15 of 25, the dark comes behind you. From the smallest kit to you. Every answer in one bag, and the valley lights far below. The last road has a little of everything.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Soup is on the table. There are more chairs than before.",
+ "answer": "The dark came down behind me on the road. I turned around, and it was only the hedge, going to bed.",
+ "by": "somebody"
+}

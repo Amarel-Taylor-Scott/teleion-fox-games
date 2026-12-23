@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-336",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Hollow Wood. Trail 11 of 25. From a family of dormice to Moss. Old roots grew together over the path. Keep your head down, and mind what lies behind the logs.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Your letter fell down three floors before I caught it.",
+ "answer": "Thank you for the seeds. We planted them under the log, and one of them already has a hat.",
+ "by": "somebody"
+}

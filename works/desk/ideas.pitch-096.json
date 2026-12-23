@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-096",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: a kit has not come home. Where: the marsh at night. Play: turn stones until the water runs. Twist: whatever you carry gets heavier. Afterwards: there is a shorter way home.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Burdock has a reason: a kit has not come home.",
+ "answer": "Turn stones in the marsh until the water runs, so the kit can come home. Whatever you carry gets heavier, so carry one stone at a time.",
+ "by": "somebody"
+}

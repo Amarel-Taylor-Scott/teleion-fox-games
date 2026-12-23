@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-382",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Road Home. Trail 7 of 25. From the smallest kit to you. Every answer in one bag, and the valley lights far below. The last road has a little of everything.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Leave the window open. Somebody is coming home.",
+ "answer": "You asked if I am still scared of the dark. I am, a little, but I walk in it anyway.",
+ "by": "somebody"
+}

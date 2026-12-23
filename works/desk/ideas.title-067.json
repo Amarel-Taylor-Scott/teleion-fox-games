@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-067",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: somebody has a birthday and nobody planned it. Where: the forest that burned. Play: carry water to a fire. Twist: one lamp, and you carry it. Afterwards: a new recipe hangs in the kitchen.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 67",
+ "answer": "A glow behind the pines",
+ "by": "somebody"
+}

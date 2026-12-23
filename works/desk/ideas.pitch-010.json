@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-010",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: a lamp went out. Where: the spring valley. Play: push heavy round things. Twist: you are as small as a beetle. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Burdock has a reason: a lamp went out.",
+ "answer": "Push the heavy round things into place, because the lamp went out. You are as small as a beetle, so every stone looks like a mountain.",
+ "by": "somebody"
+}

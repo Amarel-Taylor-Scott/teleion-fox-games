@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-384",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Road Home. Trail 9 of 25. From everybody you met to Hazel. Every answer in one bag, and the valley lights far below. The last road has a little of everything.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I can see your lamp from here. Keep running.",
+ "answer": "Thank you for every letter. We read them all, and the one about the soup was the best.",
+ "by": "somebody"
+}

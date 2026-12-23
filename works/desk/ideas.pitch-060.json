@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-060",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: a kit has not come home. Where: the spring valley. Play: push a ball between two posts. Twist: everything is light and floats. Afterwards: there is a shorter way home.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Rowan has a reason: a kit has not come home.",
+ "answer": "Push the ball between two posts in the spring valley to call the kit home. Everything floats, so the ball drifts, and the shorter way back opens.",
+ "by": "somebody"
+}

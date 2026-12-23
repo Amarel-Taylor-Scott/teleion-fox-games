@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-366",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Steam Springs. Trail 16 of 25. From the bath keeper to the badger. Warm water, white clouds, and springs that take turns. Listen: they hiss before they blow.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Come and warm your paws. The big pool is free at four.",
+ "answer": "Yes, the old bath is still warm. Come at dusk, and bring the ducks, who have no manners.",
+ "by": "somebody"
+}

@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-089",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Skitter, a squirrel in a hurry. Why: a promise was made last winter. Where: the spring valley. Play: run by itself, you steer. Twist: you are as small as a beetle. Afterwards: a path stays open that was closed.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Skitter has a reason: a promise was made last winter.",
+ "answer": "The trail runs by itself through the spring valley, and you steer. You are as small as a beetle, and last winter's promise is kept at the end.",
+ "by": "somebody"
+}

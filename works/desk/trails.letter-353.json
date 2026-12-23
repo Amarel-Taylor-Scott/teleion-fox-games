@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-353",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Steam Springs. Trail 3 of 25. From an old turtle to Fen. Warm water, white clouds, and springs that take turns. Listen: they hiss before they blow.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Your scarf is clean now. It is also smaller.",
+ "answer": "You asked why I move so slowly. The hot water keeps me company, and I have time to think.",
+ "by": "somebody"
+}

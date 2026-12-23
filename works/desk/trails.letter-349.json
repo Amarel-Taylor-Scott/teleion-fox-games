@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-349",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Hollow Wood. Trail 24 of 25. From the badger to Old Plop. Old roots grew together over the path. Keep your head down, and mind what lies behind the logs.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Yes, you may borrow the lantern. No, not the blue one.",
+ "answer": "The roots have moved again, so the path is shorter now. Keep your head down, and it will bring you home.",
+ "by": "somebody"
+}

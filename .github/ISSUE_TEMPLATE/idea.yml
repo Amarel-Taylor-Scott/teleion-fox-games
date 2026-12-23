@@ -1,0 +1,6 @@
+name: An idea
+description: A small game, a trail, a land, a letter
+body:
+  - {type: dropdown, id: kind, attributes: {label: What is it?, options: [A small game, An obstacle, A land, A letter, Something else]}, validations: {required: true}}
+  - {type: textarea, id: idea, attributes: {label: Tell it as if to a friend}, validations: {required: true}}
+  - {type: input, id: number, attributes: {label: Is it one of the ideas in docs/IDEAS.md? Which number?}}

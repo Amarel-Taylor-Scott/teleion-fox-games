@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-028",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a promise was made last winter. Where: the wide grass. Play: catch the one with the ribbon. Twist: you begin at the end and put everything back. Afterwards: somebody new waves from now on.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Lark has a reason: a promise was made last winter.",
+ "answer": "Catch the one with the ribbon across the wide grass to keep the promise from last winter. Begin at the end and put everything back as you go.",
+ "by": "somebody"
+}

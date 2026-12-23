@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-009",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: forty guests are coming. Where: the wide grass. Play: push heavy round things. Twist: you begin at the end and put everything back. Afterwards: a tree stands where nothing grew.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Burdock has a reason: forty guests are coming.",
+ "answer": "Push the heavy round things across the wide grass in time for forty guests. Begin at the end and put everything back as you go.",
+ "by": "somebody"
+}

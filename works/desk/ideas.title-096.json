@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-096",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: a kit has not come home. Where: the marsh at night. Play: turn stones until the water runs. Twist: whatever you carry gets heavier. Afterwards: there is a shorter way home.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 96",
+ "answer": "Stones for the Kit",
+ "by": "somebody"
+}

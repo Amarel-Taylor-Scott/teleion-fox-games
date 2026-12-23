@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-309",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Kite Cliffs. Trail 9 of 25. From a goat with a hat to Hazel. The second book begins. Warm air climbs these cliffs all day, and a fox with four paws spread out climbs with it.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Hold on tight and let go at the right moment. That is all I know.",
+ "answer": "I hung your washing on the highest rock. It is dry now, and a little blue from the sky.",
+ "by": "somebody"
+}

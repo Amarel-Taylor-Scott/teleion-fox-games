@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-345",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Hollow Wood. Trail 20 of 25, a race against a hare. From a family of dormice to Old Plop. Old roots grew together over the path. Keep your head down, and mind what lies behind the logs.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I dug to your house by mistake. Lovely kitchen.",
+ "answer": "The hare wants you at the start line by noon. Bring a stick, a snack, and a friend who can count.",
+ "by": "somebody"
+}

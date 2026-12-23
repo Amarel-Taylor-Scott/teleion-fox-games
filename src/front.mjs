@@ -16,7 +16,7 @@ export function attachFront(A){ // A: $, el, wake, sv, on, plain, heroes, act (e
     code:()=>({ask:'Type the code',note:'Your friend sees it on their screen.',code:true,answers:[]}),
     who:()=>({ask:'Who do you want to be?',animals:A.heroes(),answers:[]}),
     mood:()=>({ask:'What are you in the mood for?',answers:[{t:'A longer journey',s:'Saving the Fox Realms: nine dark towers, one small light',to:act.kingdom},{t:'Something short',s:'A few minutes',to:'short'},{t:'Just wandering',s:'No tasks, no hurry',to:'calm'},{t:'Show me everything',s:'Looks, films, versions and older games',to:()=>A.sheet('everything')}]}),
-    short:()=>({ask:'Something short',answers:[{t:'Run a trail',s:'Fox Trails: 300 letters, one or two minutes each',to:act.trails},{t:'Today’s land',s:'New every day, the same for everybody',to:act.today},{t:'One small game',s:'Five rounds of one you have not won yet',to:act.any},{t:'The party board',s:'You against three computer foxes',to:start('who',h=>act.party(h,null))}]}),
+    short:()=>({ask:'Something short',answers:[{t:'Run a trail',s:'Fox Trails: 400 letters, one or two minutes each',to:act.trails},{t:'Today’s land',s:'New every day, the same for everybody',to:act.today},{t:'One small game',s:'Five rounds of one you have not won yet',to:act.any},{t:'The party board',s:'You against three computer foxes',to:start('who',h=>act.party(h,null))}]}),
     calm:()=>({ask:'Just wandering',answers:[{t:'The open world',s:'All nine lands are open',to:start('who',h=>act.roam(h))},{t:'The shared grove',s:'Plant a tree. Strangers will water it',to:act.grove},{t:'Watch the fox play',s:'Lean back',to:act.watch}]})
   };
   function draw(){const name=trail.at(-1),q=S[name](),d=el('div',{className:'front',id:'front'});d.dataset.at=name;

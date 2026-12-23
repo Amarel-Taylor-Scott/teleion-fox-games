@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-044",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: somebody must not wake up. Where: the caves under the mountain. Play: stand still when it looks. Twist: two players, one goal. Afterwards: a new recipe hangs in the kitchen.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Burdock has a reason: somebody must not wake up.",
+ "answer": "Stand still whenever the caves go quiet, so somebody can sleep. Two players share one goal, and the new recipe is cooked once everyone holds still.",
+ "by": "somebody"
+}

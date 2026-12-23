@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-120",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: the soup is missing one thing. Where: the wide grass. Play: push heavy round things. Twist: any noise starts it again. Afterwards: there is a shorter way home.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Rowan has a reason: the soup is missing one thing.",
+ "answer": "Push the heavy round things across the wide grass until the soup gets the one thing it is missing. Push quietly, and a shorter way home opens.",
+ "by": "somebody"
+}

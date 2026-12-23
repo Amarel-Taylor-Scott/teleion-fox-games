@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-034",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: somebody must not wake up. Where: the caves under the mountain. Play: lead light with mirrors. Twist: everything is light and floats. Afterwards: a tree stands where nothing grew.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 34",
+ "answer": "Mirror Light, Floating",
+ "by": "somebody"
+}

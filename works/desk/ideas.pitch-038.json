@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-038",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: somebody has a birthday and nobody planned it. Where: the river with the dam. Play: catch what jumps. Twist: three kits copy whatever you do. Afterwards: a path stays open that was closed.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Rowan has a reason: somebody has a birthday and nobody planned it.",
+ "answer": "Catch the fish that jump at the river dam to surprise a birthday nobody planned. Three kits copy whatever you do, so act carefully.",
+ "by": "somebody"
+}

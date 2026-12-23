@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-102",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a kit has not come home. Where: the snowy pass. Play: lead light with mirrors. Twist: three kits copy whatever you do. Afterwards: a new recipe hangs in the kitchen.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Lark has a reason: a kit has not come home.",
+ "answer": "Lead light with mirrors through the snowy pass to bring the kit home. Three kits copy whatever you do, so move with care.",
+ "by": "somebody"
+}

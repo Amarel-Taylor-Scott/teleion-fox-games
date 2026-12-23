@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-112",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a kit has not come home. Where: the forest that burned. Play: carry water to a fire. Twist: you begin at the end and put everything back. Afterwards: a path stays open that was closed.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Lark has a reason: a kit has not come home.",
+ "answer": "Carry water to the fire in the forest that burned so the kit can come home. Begin at the end and put everything back, and the closed path opens.",
+ "by": "somebody"
+}

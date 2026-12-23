@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-307",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Kite Cliffs. Trail 7 of 25. From the kite maker to Bram. The second book begins. Warm air climbs these cliffs all day, and a fox with four paws spread out climbs with it.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The red kite is yours. It only flies on Sundays.",
+ "answer": "You said the river was too wide for a kite. It is, so I sent a fox instead.",
+ "by": "somebody"
+}

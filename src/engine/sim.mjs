@@ -46,7 +46,7 @@ export class World{
     this.o=onto;this.place=place;this.seed=seedOf(seed+'|'+place+'|'+(opts.round??0)+(opts.stage===undefined?'':'|round '+opts.stage));this.rand=rng(this.seed);
     for(const [k,c] of [['terrain','Terrain'],['sky','Sky'],['weather','Weather'],['arena','Arena'],['tale','Tale']])this[k]=onto.part(place,c);
     // played alone, a small game has rounds: see rounds.mjs. Without `stage` nothing here changes
-    const G=this.stage=opts.stage===undefined||!this.arena?null:roundOf(place,onto.part(onto.links(place,'has_task')[0],'Task').kind,opts.stage);if(G){this.round=opts.stage;this.arena={...this.arena,seconds:G.seconds};this.terrain={...this.terrain,...G.terrain};this.sky={...this.sky,...G.sky}}
+    const G=this.stage=opts.stage===undefined||!this.arena?null:roundOf(this.arena.like||place,onto.part(onto.links(place,'has_task')[0],'Task').kind,opts.stage);if(G){this.round=opts.stage;this.arena={...this.arena,seconds:G.seconds};this.terrain={...this.terrain,...G.terrain};this.sky={...this.sky,...G.sky}}
     if(opts.star){const h=k=>seedOf(opts.star+'#'+k)/4294967296;this.star={address:opts.star,gravity:[.32,.5,.75,1,1.35][floor(h(1)*5)],hue:h(2)};this.terrain={...this.terrain,hills:this.terrain.hills*(.5+h(3)*1.2)}}
     this.land=land(this.seed,{...this.terrain,relief:onto.part(place,'Relief')?.list});this.tick=0;this.events=[];this.list=[];this.rain=0;this.stormIn=Infinity;this.done=false;this.won=new Set(opts.won??[]);this.pack=opts.pack??{};this.found=opts.found??[];this.did={};this.sideDone=new Set(opts.side??[]);this.saved=!!opts.saved;
     const T=this.terrain;this.water=this.saved||T.start_water===0?T.water:T.start_water;this.waterTo=this.water;this.smoke=this.saved?0:this.sky.smoke;this.smokeTo=this.smoke;this.glow=0;this.beam=null;this.scent=0;
@@ -63,7 +63,7 @@ export class World{
     for(const t of this.tasks)if(opts.finished?.includes(t.id)&&t.state!=='done')this.quiet(t);
     for(const e of this.list){const S=this.info(e.type).Secret;if(S&&this.found.includes(e.type))e.on=false}
     movesPrepare(this);this.index();
-    this.tag=null;this.dims=Object.fromEntries(onto.below('Dimension').map(d=>onto.part(d,'Laws')).map(L=>[L.id,L]));this.law=this.dims.now??{gravity:1,jump:1,glide:1,speed:1,size:1,solid:true};p.size0=p.size;if(this.stage)this.dims.now=this.law={...this.law,...this.stage.law};if(this.star)this.dims.now=this.law={...this.law,gravity:this.star.gravity,jump:this.star.gravity<.6?1.2:1};this.time='now';this.turn('now',true);if(!this.arena)for(const e of this.list){const S=this.info(e.type).Shard;if(S&&opts.shards?.[S.of]){e.on=false;e.slept=false;e.got=true}}
+    this.tag=null;this.dims=Object.fromEntries(onto.below('Dimension').map(d=>onto.part(d,'Laws')).map(L=>[L.id,L]));this.law=this.dims.now??{gravity:1,jump:1,glide:1,speed:1,size:1,solid:true};p.size0=p.size;if(this.arena?.law)this.dims.now=this.law={...this.law,...this.arena.law};if(this.stage)this.dims.now=this.law={...this.law,...this.stage.law};if(this.star)this.dims.now=this.law={...this.law,gravity:this.star.gravity,jump:this.star.gravity<.6?1.2:1};this.time='now';this.turn('now',true);if(!this.arena)for(const e of this.list){const S=this.info(e.type).Shard;if(S&&opts.shards?.[S.of]){e.on=false;e.slept=false;e.got=true}}
     if(this.pendingJoin)this.join(this.pendingJoin);this.open=this.saved;this.wake()
   }
   index(){const has=c=>this.list.filter(e=>this.info(e.type)[c]);Object.assign(this,{movers:has('Move'),items:has('Collect'),fires:has('Heat'),pads:has('Platform'),acts:has('Act'),portals:has('Portal'),lost:has('Lead'),wells:has('Fills'),burn:has('Burns'),bushes:has('Picks'),prey:has('Prey'),piles:has('Pile'),beds:has('Rests'),hit:has('Struck'),secrets:has('Secret'),gate:this.list.find(e=>this.info(e.type).Gate)});
@@ -283,6 +283,7 @@ export function guide(w,only){
 }
 export function walk(w,t,opt={}){const p=w.player;if(!t)return{};let dx=t.x-p.x,dz=t.z-p.z,d=hypot(dx,dz)||1;
   const slow=p.speed>1&&hypot(p.x-(w.lx??1e9),p.z-(w.lz??1e9))<p.speed*STEP*.35;w.stuck=slow?(w.stuck??0)+1:max(0,(w.stuck??0)-.4);w.lx=p.x;w.lz=p.z;if(w.stuck>90){w.side=-(w.side??1);w.stuck=20}
+  if(d<.9&&p.y-t.y>1.1&&p.vy!==0)return{x:0,z:0,jump:false}; // right above it: fall, do not run in circles in the air
   dx/=d;dz/=d;[dx,dz]=around(w,p,dx,dz,d,t);const s=w.stuck>14?1.15*(w.side??1):0,go=d<(opt.stop??0)?0:1;
   // Touching something is a reason to turn, not to jump. Once the button is let go in the air it stays up until the landing, or the fox bounces.
   const high=t.y-p.y>1.2&&d<5&&!opt.low,jump=p.vy===0?!p.held&&(high||w.stuck>60):p.held&&t.y>p.y-2&&!opt.low;

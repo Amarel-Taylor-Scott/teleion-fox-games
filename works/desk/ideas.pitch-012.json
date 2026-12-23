@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-012",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Tumble, a raccoon with good intentions. Why: forty guests are coming. Where: the marsh at night. Play: turn stones until the water runs. Twist: you are as small as a beetle. Afterwards: a path stays open that was closed.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Tumble has a reason: forty guests are coming.",
+ "answer": "Turn the stones until the water runs, so forty guests can cross the marsh at night. You are as small as a beetle, and a closed path opens.",
+ "by": "somebody"
+}

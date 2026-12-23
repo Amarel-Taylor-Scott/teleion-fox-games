@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-030",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Tumble, a raccoon with good intentions. Why: the soup is missing one thing. Where: the caves under the mountain. Play: push heavy round things. Twist: you begin at the end and put everything back. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Tumble has a reason: the soup is missing one thing.",
+ "answer": "Push the heavy round things through the caves to find what the soup is missing. Begin at the end and put everything back, so the window glows again.",
+ "by": "somebody"
+}

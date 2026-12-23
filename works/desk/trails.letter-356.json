@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-356",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Steam Springs. Trail 6 of 25. From an old turtle to the miner mouse. Warm water, white clouds, and springs that take turns. Listen: they hiss before they blow.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Come and warm your paws. The big pool is free at four.",
+ "answer": "The rock you sent is still warm. I would have eaten it, but it is too hard even for me.",
+ "by": "somebody"
+}

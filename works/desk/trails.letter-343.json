@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-343",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Hollow Wood. Trail 18 of 25. From the badger to the snow hares. Old roots grew together over the path. Keep your head down, and mind what lies behind the logs.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The door is low on purpose. It keeps out giants.",
+ "answer": "Thank you for the pine cone. It sits in my cellar now, and it smells of the mountain.",
+ "by": "somebody"
+}

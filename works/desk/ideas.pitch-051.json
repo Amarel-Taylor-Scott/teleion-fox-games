@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-051",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: a lamp went out. Where: the spring valley. Play: collect without being seen. Twist: left is right. Afterwards: a song is heard there in the evening.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Rowan has a reason: a lamp went out.",
+ "answer": "Collect the lamp parts in the spring valley without being seen, since the lamp went out. Left is right, so steer the other way.",
+ "by": "somebody"
+}

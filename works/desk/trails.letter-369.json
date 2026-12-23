@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-369",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Steam Springs. Trail 19 of 25. From the bath keeper to Fen. Warm water, white clouds, and springs that take turns. Listen: they hiss before they blow.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Left, right, left. Then breathe out.",
+ "answer": "The white cloud over the rocks is yours to walk through. Hold your breath, and it tickles only a little.",
+ "by": "somebody"
+}

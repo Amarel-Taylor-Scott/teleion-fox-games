@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-355",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Steam Springs. Trail 5 of 25, lost kits wait on the way. From three wet otters to Old Frost. Warm water, white clouds, and springs that take turns. Listen: they hiss before they blow.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I wrote this in the bath. That is why it is round.",
+ "answer": "The kits from the cold lake are dry now. They are in the warm pool, counting bubbles.",
+ "by": "somebody"
+}

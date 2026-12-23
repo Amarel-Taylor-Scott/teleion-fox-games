@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-058",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: somebody has a birthday and nobody planned it. Where: the forest that burned. Play: bury things and find others. Twist: three kits copy whatever you do. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 58",
+ "answer": "Cake Hidden in Ash",
+ "by": "somebody"
+}

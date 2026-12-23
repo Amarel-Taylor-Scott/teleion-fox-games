@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-347",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Hollow Wood. Trail 22 of 25. From the mole postmaster to the snow hares. Old roots grew together over the path. Keep your head down, and mind what lies behind the logs.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "We are awake again. What did we miss?",
+ "answer": "The new tunnel reaches your cellar now. Please do not wave at the shovel, it gets shy.",
+ "by": "somebody"
+}

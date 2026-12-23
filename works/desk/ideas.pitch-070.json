@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-070",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: a lamp went out. Where: the spring valley. Play: push heavy round things. Twist: three kits copy whatever you do. Afterwards: a path stays open that was closed.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Rowan has a reason: a lamp went out.",
+ "answer": "Push the heavy round things across the spring valley until the lamp comes back on. Three kits copy whatever you do, so push well.",
+ "by": "somebody"
+}

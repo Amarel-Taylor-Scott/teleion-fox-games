@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-045",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: a promise was made last winter. Where: the forest that burned. Play: run by itself, you steer. Twist: one lamp, and you carry it. Afterwards: somebody new waves from now on.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 45",
+ "answer": "Promise Trail Run",
+ "by": "somebody"
+}

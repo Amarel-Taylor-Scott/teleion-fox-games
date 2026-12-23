@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-043",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: a kit has not come home. Where: the caves under the mountain. Play: lead shy animals without scaring them. Twist: one lamp, and you carry it. Afterwards: a song is heard there in the evening.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Rowan has a reason: a kit has not come home.",
+ "answer": "Lead the shy animals through the caves without scaring them, so the kit comes home. You carry the only lamp, so mind the steps.",
+ "by": "somebody"
+}

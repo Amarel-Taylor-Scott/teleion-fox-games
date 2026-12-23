@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-037",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: somebody must not wake up. Where: the great trees. Play: run by itself, you steer. Twist: one lamp, and you carry it. Afterwards: somebody new waves from now on.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 37",
+ "answer": "Sleepy Trail Walker",
+ "by": "somebody"
+}

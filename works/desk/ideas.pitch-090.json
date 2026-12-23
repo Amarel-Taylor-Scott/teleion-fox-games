@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-090",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: something borrowed has to go back. Where: the home valley. Play: catch the one with the ribbon. Twist: you are as small as a beetle. Afterwards: a tree stands where nothing grew.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Rowan has a reason: something borrowed has to go back.",
+ "answer": "Catch the one with the ribbon in the home valley and return the borrowed thing. You are as small as a beetle, so the ribbon is huge, and a tree grows.",
+ "by": "somebody"
+}

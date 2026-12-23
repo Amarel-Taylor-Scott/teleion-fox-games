@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-017",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a lamp went out. Where: the snowy pass. Play: push a ball between two posts. Twist: you begin at the end and put everything back. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Lark has a reason: a lamp went out.",
+ "answer": "Push the ball between the two posts in the snowy pass, so the lamp in the window comes back on. Begin at the end and put everything back.",
+ "by": "somebody"
+}

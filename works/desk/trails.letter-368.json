@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-368",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Steam Springs. Trail 18 of 25. From an old turtle to the miner mouse. Warm water, white clouds, and springs that take turns. Listen: they hiss before they blow.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Your scarf is clean now. It is also smaller.",
+ "answer": "I have learned to say sorry to a spring. It is not much use, but it is polite.",
+ "by": "somebody"
+}

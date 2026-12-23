@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-032",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Skitter, a squirrel in a hurry. Why: somebody must not wake up. Where: the snowy pass. Play: push a ball between two posts. Twist: one lamp, and you carry it. Afterwards: a new recipe hangs in the kitchen.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Skitter has a reason: somebody must not wake up.",
+ "answer": "Push the ball between two posts in the snowy pass without waking anyone. You carry the only lamp, so the new recipe is cooked by its light.",
+ "by": "somebody"
+}

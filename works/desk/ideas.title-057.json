@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-057",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: a storm is one hour away. Where: the great trees. Play: run by itself, you steer. Twist: two players, one goal. Afterwards: there is a bench with a view.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 57",
+ "answer": "Two Runners, One Storm",
+ "by": "somebody"
+}

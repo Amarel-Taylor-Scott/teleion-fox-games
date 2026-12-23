@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-004",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Tumble, a raccoon with good intentions. Why: a storm is one hour away. Where: the forest that burned. Play: bury things and find others. Twist: the wind pushes. Afterwards: a tree stands where nothing grew.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Tumble has a reason: a storm is one hour away.",
+ "answer": "The wind is rising, and Tumble still has three snacks above the ground.",
+ "by": "somebody"
+}

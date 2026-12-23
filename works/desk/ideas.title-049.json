@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-049",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: something borrowed has to go back. Where: the caves under the mountain. Play: push heavy round things. Twist: two players, one goal. Afterwards: there is a shorter way home.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 49",
+ "answer": "Two Pushers, One Cave",
+ "by": "somebody"
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-354",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Steam Springs. Trail 4 of 25. From the bath keeper to the badger. Warm water, white clouds, and springs that take turns. Listen: they hiss before they blow.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Left, right, left. Then breathe out.",
+ "answer": "The big pool is free at four, as always. The little pool is for the otters, who never sit still.",
+ "by": "somebody"
+}

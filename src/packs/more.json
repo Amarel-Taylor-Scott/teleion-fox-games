@@ -1,0 +1,375 @@
+{
+ "id": "more",
+ "version": "1.0.0",
+ "title": "Small games from the workshop",
+ "about": "Made from ideas by node works/works.mjs game. Every one was played through five rounds before it came in.",
+ "needs": [
+  "basin"
+ ],
+ "types": {
+  "Idea004": {
+   "is": "CacheThieves",
+   "set": {
+    "Arena": {
+     "title": "Snacks before the storm",
+     "how": "The wind is rising, and Tumble still has three snacks above the ground. Bury your three snacks far apart. Then sniff out five of theirs.",
+     "seconds": 100,
+     "hero": "Tumble",
+     "like": "CacheThieves",
+     "law": {
+      "wind": 1.5
+     }
+    },
+    "Scatter": {
+     "items": {
+      "t": {
+       "type": "Pine"
+      },
+      "d": {
+       "type": "Poppy"
+      }
+     }
+    }
+   },
+   "links": {
+    "has_task": {
+     "CacheThievesTask": {}
+    }
+   }
+  },
+  "Idea016": {
+   "is": [
+    "SpringTime",
+    "TruffleHunt"
+   ],
+   "set": {
+    "Arena": {
+     "title": "Feather light digging",
+     "how": "Lark weighs almost nothing today, and something good lies under the spring grass. Your nose knows. The stronger the scent, the closer you are. Dig when it is strong.",
+     "seconds": 100,
+     "hero": "Lark",
+     "like": "TruffleHunt",
+     "law": {
+      "gravity": 0.5,
+      "glide": 0.75
+     }
+    },
+    "Scatter": {
+     "items": {
+      "bl": {
+       "type": "Bluebell"
+      },
+      "birch": {
+       "type": "Birch"
+      },
+      "p": {
+       "type": "CherryTree"
+      }
+     }
+    }
+   },
+   "links": {
+    "has_task": {
+     "TruffleHuntTask": {}
+    }
+   }
+  },
+  "Idea018": {
+   "is": "SkyRings",
+   "set": {
+    "Arena": {
+     "title": "Rings in the wind",
+     "how": "The wind in the great trees pushes hard. Lean against it. You are gliding. Steer through the rings. Hold jump to climb.",
+     "seconds": 75,
+     "hero": "Lark",
+     "like": "SkyRings",
+     "law": {
+      "wind": 1.5
+     }
+    },
+    "Scatter": {
+     "items": {
+      "p": {
+       "type": "SkyTree"
+      }
+     }
+    }
+   },
+   "links": {
+    "has_task": {
+     "SkyRingsTask": {}
+    }
+   }
+  },
+  "Idea024": {
+   "is": "LilyHop",
+   "set": {
+    "Arena": {
+     "title": "Burdock crosses at night",
+     "how": "The river is dark, and Burdock wants to be home before anybody notices. Hop across the lily pads. They sink if you stand still.",
+     "seconds": 90,
+     "hero": "Burdock",
+     "like": "LilyHop"
+    }
+   },
+   "links": {
+    "has_task": {
+     "LilyHopTask": {}
+    }
+   }
+  },
+  "Idea026": {
+   "is": [
+    "NightTime",
+    "StoneRoll"
+   ],
+   "set": {
+    "Arena": {
+     "title": "Burdock moves the stones",
+     "how": "It is late, and every stone should be in its place by morning. Roll each round stone onto a glowing plate. Get behind it and push.",
+     "seconds": 150,
+     "hero": "Burdock",
+     "like": "StoneRoll"
+    },
+    "Scatter": {
+     "items": {
+      "pines": {
+       "type": "CherryTree"
+      },
+      "daisies": {
+       "type": "Bluebell"
+      }
+     }
+    }
+   },
+   "links": {
+    "has_task": {
+     "StoneRollTask": {}
+    }
+   }
+  },
+  "Idea042": {
+   "is": [
+    "NightTime",
+    "SalmonLeap"
+   ],
+   "set": {
+    "Arena": {
+     "title": "The slow salmon",
+     "how": "Everything is light tonight, even the fish. Salmon are jumping up the river. Stand on a ripple, and pounce when the fish comes down.",
+     "seconds": 70,
+     "hero": "Burdock",
+     "like": "SalmonLeap",
+     "law": {
+      "gravity": 0.5,
+      "glide": 0.75
+     }
+    },
+    "Scatter": {
+     "items": {
+      "m": {
+       "type": "Oak"
+      },
+      "p": {
+       "type": "LanternTree"
+      }
+     }
+    }
+   },
+   "links": {
+    "has_task": {
+     "SalmonLeapTask": {}
+    }
+   }
+  },
+  "Idea053": {
+   "is": [
+    "Winter",
+    "FoxSoccer"
+   ],
+   "set": {
+    "Arena": {
+     "title": "Moon soccer in the snow",
+     "how": "The ball is light, your paws are light, and the snow is deep. Three against three. Push the ball, or swing your tail to shoot. Three goals win.",
+     "seconds": 90,
+     "hero": "Burdock",
+     "like": "FoxSoccer",
+     "law": {
+      "gravity": 0.5,
+      "glide": 0.75
+     }
+    },
+    "Scatter": {
+     "items": {
+      "d": {
+       "type": "CrystalCluster"
+      },
+      "t": {
+       "type": "FrostPine"
+      }
+     }
+    }
+   },
+   "links": {
+    "has_task": {
+     "FoxSoccerTask": {}
+    }
+   }
+  },
+  "Idea064": {
+   "is": [
+    "NightTime",
+    "HareRace"
+   ],
+   "set": {
+    "Arena": {
+     "title": "The night race",
+     "how": "The hare says bears are slow in the dark. Burdock says nothing. Follow the flags. Get to the last one before the hare does.",
+     "seconds": 80,
+     "hero": "Burdock",
+     "like": "HareRace"
+    },
+    "Scatter": {
+     "items": {
+      "m": {
+       "type": "Oak"
+      },
+      "p": {
+       "type": "Birch"
+      },
+      "d": {
+       "type": "Poppy"
+      }
+     }
+    }
+   },
+   "links": {
+    "has_task": {
+     "HareRaceTask": {}
+    }
+   }
+  },
+  "Idea067": {
+   "is": [
+    "NightTime",
+    "BucketBrigade"
+   ],
+   "set": {
+    "Arena": {
+     "title": "A glow behind the pines",
+     "how": "Somebody saw a fire in the night. Lark was the first one there. Fill your bucket at the well. Throw water on every burning tree before the fire spreads.",
+     "seconds": 120,
+     "hero": "Lark",
+     "like": "BucketBrigade"
+    },
+    "Scatter": {
+     "items": {
+      "pines": {
+       "type": "Pine"
+      }
+     }
+    }
+   },
+   "links": {
+    "has_task": {
+     "BucketBrigadeTask": {}
+    }
+   }
+  },
+  "Idea076": {
+   "is": [
+    "CaveTime",
+    "EchoStones"
+   ],
+   "set": {
+    "Arena": {
+     "title": "Songs that float",
+     "how": "Down here every jump takes a long time, and so does every song. Watch which stones sing. Then sing them back in the same order.",
+     "seconds": 150,
+     "hero": "Lark",
+     "like": "EchoStones",
+     "law": {
+      "gravity": 0.5,
+      "glide": 0.75
+     }
+    },
+    "Scatter": {
+     "items": {
+      "pines": {
+       "type": "CrystalCluster"
+      },
+      "daisies": {
+       "type": "Mushroom"
+      }
+     }
+    }
+   },
+   "links": {
+    "has_task": {
+     "EchoStonesTask": {}
+    }
+   }
+  },
+  "Idea092": {
+   "is": [
+    "Autumn",
+    "FreezeOwl"
+   ],
+   "set": {
+    "Arena": {
+     "title": "One long hop",
+     "how": "One hop carries you far today. Too far is also a mistake. Run while the owl looks away. When it turns, stand still. Three feathers.",
+     "seconds": 80,
+     "hero": "Tumble",
+     "like": "FreezeOwl",
+     "law": {
+      "gravity": 0.5,
+      "glide": 0.75
+     }
+    },
+    "Scatter": {
+     "items": {
+      "t": {
+       "type": "Birch"
+      }
+     }
+    }
+   },
+   "links": {
+    "has_task": {
+     "FreezeOwlTask": {}
+    }
+   }
+  },
+  "Idea100": {
+   "is": [
+    "NightTime",
+    "TailTag"
+   ],
+   "set": {
+    "Arena": {
+     "title": "Tag after dark",
+     "how": "The ribbon is easy to see. The fox who wears it is not. Catch the fox with the ribbon. Then keep it for fifteen seconds.",
+     "seconds": 90,
+     "hero": "Skitter",
+     "like": "TailTag"
+    },
+    "Scatter": {
+     "items": {
+      "t": {
+       "type": "Oak"
+      },
+      "d": {
+       "type": "Poppy"
+      }
+     }
+    }
+   },
+   "links": {
+    "has_task": {
+     "TailTagTask": {}
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-068",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: somebody has a birthday and nobody planned it. Where: the great trees. Play: run by itself, you steer. Twist: any noise starts it again. Afterwards: there is a bench with a view.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Lark has a reason: somebody has a birthday and nobody planned it.",
+ "answer": "The trail runs on its own through the great trees, and you only steer. Any noise starts the birthday song early, so keep quiet and reach the bench.",
+ "by": "somebody"
+}

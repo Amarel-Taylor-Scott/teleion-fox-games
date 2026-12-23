@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-066",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: a storm is one hour away. Where: the wide grass. Play: be there first. Twist: everything is light and floats. Afterwards: a song is heard there in the evening.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 66",
+ "answer": "Storm Sprint Bear",
+ "by": "somebody"
+}

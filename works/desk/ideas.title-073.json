@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-073",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: something borrowed has to go back. Where: the caves under the mountain. Play: stand still when it looks. Twist: left is right. Afterwards: a path stays open that was closed.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 73",
+ "answer": "Freeze in the Caves",
+ "by": "somebody"
+}

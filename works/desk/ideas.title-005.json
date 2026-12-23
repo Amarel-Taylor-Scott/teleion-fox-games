@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-005",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Tumble, a raccoon with good intentions. Why: somebody has a birthday and nobody planned it. Where: the home valley. Play: lead shy animals without scaring them. Twist: three kits copy whatever you do. Afterwards: somebody new waves from now on.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 5",
+ "answer": "Surprise Party Parade",
+ "by": "somebody"
+}

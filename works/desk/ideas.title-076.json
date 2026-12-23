@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-076",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a storm is one hour away. Where: the caves under the mountain. Play: sing back what you hear. Twist: everything is light and floats. Afterwards: a song is heard there in the evening.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 76",
+ "answer": "Songs that float",
+ "by": "somebody"
+}

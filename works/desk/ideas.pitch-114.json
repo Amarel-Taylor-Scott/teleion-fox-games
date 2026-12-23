@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-114",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: a storm is one hour away. Where: the spring valley. Play: carry water to a fire. Twist: two players, one goal. Afterwards: a new recipe hangs in the kitchen.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Rowan has a reason: a storm is one hour away.",
+ "answer": "Two players carry water to the fire in the spring valley before the storm comes in one hour. Share one goal, so the buckets stay even.",
+ "by": "somebody"
+}

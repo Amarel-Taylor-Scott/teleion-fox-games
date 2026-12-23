@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-042",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: forty guests are coming. Where: the marsh at night. Play: catch what jumps. Twist: everything is light and floats. Afterwards: there is a bench with a view.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Burdock has a reason: forty guests are coming.",
+ "answer": "Everything is light tonight, even the fish.",
+ "by": "somebody"
+}

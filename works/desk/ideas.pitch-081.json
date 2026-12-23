@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-081",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: a storm is one hour away. Where: the caves under the mountain. Play: sing back what you hear. Twist: any noise starts it again. Afterwards: a song is heard there in the evening.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Burdock has a reason: a storm is one hour away.",
+ "answer": "Sing back what you hear in the caves before the storm hits. Any noise starts the song again, so listen carefully.",
+ "by": "somebody"
+}

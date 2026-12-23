@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-381",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Road Home. Trail 6 of 25. From the evening star to the whole valley. Every answer in one bag, and the valley lights far below. The last road has a little of everything.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Your answer was the best part of my winter.",
+ "answer": "The road is long, but it has a little light on every turn. Keep your eyes on the bright ones.",
+ "by": "somebody"
+}

@@ -41,7 +41,7 @@ from_kinds=["light","gather","win","use","order","reach","guide","douse","push",
 K.update({
  "Task":{"about":"Something to do, and how it is done","fields":{"kind":{"type":"choice","of":from_kinds,"default":"gather"},"label":txt,"count":num(1,min=1,max=99),"of":ty(),"to":ty(),"at":ty(),"level":num(3),"reach":num(20),"item":ty("Item"),"asks":txt,"thanks":txt,"gives":ty("Item"),"many":num(1)}},
  "Effect":{"about":"What changes in the world when a task is done","fields":{"water":num(0),"water_on":flag(),"smoke":num(0),"smoke_on":flag(),"rain":num(0),"grow":flag(),"glow":num(0),"gone":ty(),"frees":flag(),"say":txt}},
- "Arena":{"about":"A small place made for one game","fields":{"title":txt,"how":txt,"seconds":num(90,min=5,max=600),"hero":txt}},
+ "Arena":{"about":"A small place made for one game","fields":{"title":txt,"how":txt,"seconds":num(90,min=5,max=600),"hero":txt,"like":txt,"law":{"type":"map","default":{}}}},
  "Portal":{"about":"Step in to play","fields":{"tint":{"type":"color","default":"#7ff0d8"}}},
  "Act":{"about":"Something happens when the hero acts here","fields":{"prompt":{"type":"text","default":"Look"},"line":txt,"name":txt}},
  "Burns":{"about":"Can catch fire","fields":{"heat":num(1)}},"Fills":{"about":"Gives water for the bucket","fields":{"sips":num(3)}},
@@ -547,7 +547,7 @@ _same=[k for k in BEFORE if k not in HZ and json.dumps(T[k],sort_keys=True)!=jso
 T['Keeper']['set']['Wander']={'radius':0,'rest':1} # stays by the lamp
 T['IceCage']['set']['Holds']={} # the missing fox waits in the ice. Without this nobody was there
 T['Pipkin']['about']='The first kit of Lark and Rowan.'
-wr('basin',{"id":"basin","version":"2.0.0","title":"Aurelia Basin","about":"Nine realms, thirty-two small games, and the story of Rowan and Lark.","needs":["core","nature","animals"],"start":"FoxValley","end":"HomeValley","types":T})
+wr('basin',{"id":"basin","version":"2.0.0","title":"Aurelia Basin","about":"Nine realms, forty-four small games, and the story of Rowan and Lark.","needs":["core","nature","animals"],"start":"FoxValley","end":"HomeValley","types":T})
 n=rd('night'); n['patches']={k:v for k,v in n['patches'].items()}; [n['patches'].setdefault(r,json.loads(json.dumps(n['patches']['FoxValley']))) for r in ('StillRiver','Emberwood')]; wr('night',n)
 s=rd('snowfall'); s['patches']['SpringTime']=s['patches'].pop('Spring',s['patches'].get('SpringTime'))
 # snow really everywhere: these lands have a ground of their own, so each says how it looks under snow

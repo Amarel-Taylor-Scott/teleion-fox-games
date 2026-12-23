@@ -2,19 +2,20 @@
 import {PATTERNS,layout,play,STEP} from '../../src/trails/rules.mjs';
 import {WORLDS} from '../../src/trails/worlds.mjs';
 import {clamp,pick,rng,seedOf} from '../lib/belief.mjs';
-export const id='trails',about='levels for Fox Trails, 25 in each of 12 lands',COUNT=WORLDS.length*25;
+export const id='trails',about='levels for Fox Trails, 25 in each land',COUNT=WORLDS.length*25;
 export const steps=PATTERNS,teaches=k=>[PATTERNS[k].teaches];
 const mix=(a,b,t)=>a+(b-a)*t,secsOf=new Map();
 // the hardness inside a land goes up in waves, every fifth trail is something special, the last one is long
 const WAVE=[0,.12,.22,.3,.18,.32,.4,.48,.52,.3,.42,.55,.6,.68,.4,.52,.62,.7,.78,.48,.6,.72,.8,.9,1],SPECIAL={5:'kits',10:'race',15:'dusk',20:'race',25:'last'};
-export function order(n){const w=Math.floor((n-1)/25),k=(n-1)%25+1,W=WORLDS[w],goal=k===25?'run':SPECIAL[k]==='kits'?'kits':SPECIAL[k]??'run',hard=clamp(.05+w*.062+WAVE[k-1]*(.2+w*.022));
+export function order(n){const w=Math.floor((n-1)/25),k=(n-1)%25+1,W=WORLDS[w],goal=k===25?'run':SPECIAL[k]==='kits'?'kits':SPECIAL[k]??'run',e=w<12?w:4.5+(w-12)*2,hard=clamp(.05+e*.062+WAVE[k-1]*(.2+e*.022)); // e: how far along. The second book begins calmer than the first one ended
+ 
   const known=[...new Set(['steer',...WORLDS.slice(0,w).flatMap(x=>x.fresh).flatMap(teaches),...(w?['jump','duck']:k>3?['jump']:[]),...(!w&&k>7?['duck']:[]),...W.fresh.slice(0,Math.floor((k-1)/5)).flatMap(teaches)])];
   const may=[...new Set([...(w?['rest','weave','logs','halflogs','branches','overunder','slalom','gap']:['rest','weave','logs','halflogs',...(k>7?['branches']:[]),...(k>11?['slalom','gap']:[]),...(k>16?['overunder']:[])]),...WORLDS.slice(0,w).flatMap(x=>x.fresh),...W.fresh.slice(0,1+Math.floor((k-1)/4))])];
   const fresh=W.fresh[Math.min(W.fresh.length-1,Math.floor((k-1)/(25/W.fresh.length)))],use=k===25?W.fresh.slice(-2):goal==='kits'?['kit','kit','kit']:[!w&&k<4?['weave','halflogs','logs'][k-1]:fresh];if(goal==='kits')may.push('kit');
-  return{id:String(n).padStart(3,'0'),n,world:W.id,place:k,goal,hard:+hard.toFixed(3),speed:+(9+w*.3+hard*1.4).toFixed(2),seconds:k===25?150+w*4:Math.round(62+w*3.2+WAVE[k-1]*26),known,may:[...new Set(may)],use:[...new Set(use)].length===use.length?use:use}}
+  return{id:String(n).padStart(3,'0'),n,world:W.id,place:k,goal,hard:+hard.toFixed(3),speed:+(9+e*.3+hard*1.4).toFixed(2),seconds:k===25?150+e*4:Math.round(62+e*3.2+WAVE[k-1]*26),known,may:[...new Set(may)],use:[...new Set(use)].length===use.length?use:use}}
 export const allowed=(o,k)=>o.may.includes(k)||o.use.includes(k);
 export const size=o=>o.seconds;
-export const set=(o,k,t,rand)=>({t:+clamp(t+(rand()-.5)*.14).toFixed(2),n:PATTERNS[k].ask<.2?3:k==='kit'||k==='fork'||k==='ravine'||k==='hedge'||k==='plank'||k==='wind'?1:2+Math.floor(rand()*2.4+t),side:rand()<.5?-1:1});
+export const set=(o,k,t,rand)=>({t:+clamp(t+(rand()-.5)*.14).toFixed(2),n:PATTERNS[k].ask<.2?3:k==='kit'||k==='fork'||k==='ravine'||k==='hedge'||k==='plank'||k==='wind'||k==='updraft'||k==='tunnel'?1:2+Math.floor(rand()*2.4+t),side:rand()<.5?-1:1});
 export function cost(o,k,s){const key=k+s.t+s.n;let c=secsOf.get(key);if(c===undefined){c=PATTERNS[k].make(()=>{},10,s,()=>.5)/10;secsOf.set(key,c)}return c}
 export const curve=u=>clamp(.15+.75*u+.22*Math.sin(u*Math.PI*6)-(u>.93?.3:0));
 export const build=(o,st)=>({id:o.id,n:o.n,world:o.world,place:o.place,goal:o.goal,speed:o.speed,hard:o.hard,rival:+mix(.8,.93,o.hard).toFixed(3),steps:st.map(s=>({is:s.is,set:{...s.set}}))});

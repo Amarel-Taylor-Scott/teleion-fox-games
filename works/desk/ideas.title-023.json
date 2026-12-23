@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-023",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: the soup is missing one thing. Where: the marsh at night. Play: turn stones until the water runs. Twist: the wind pushes. Afterwards: a new recipe hangs in the kitchen.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 23",
+ "answer": "Soup Stones at Midnight",
+ "by": "somebody"
+}

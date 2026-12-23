@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-035",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a promise was made last winter. Where: the great trees. Play: glide through rings. Twist: you begin at the end and put everything back. Afterwards: a path stays open that was closed.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 35",
+ "answer": "Gliding Promise Rings",
+ "by": "somebody"
+}

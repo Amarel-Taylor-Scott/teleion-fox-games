@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-322",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Kite Cliffs. Trail 22 of 25. From the kite maker to the children of Fox Valley. The second book begins. Warm air climbs these cliffs all day, and a fox with four paws spread out climbs with it.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The red kite is yours. It only flies on Sundays.",
+ "answer": "Your drawing of a kite with eight tails was lovely. It flies, but only in a straight line.",
+ "by": "somebody"
+}

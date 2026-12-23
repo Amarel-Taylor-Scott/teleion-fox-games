@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-362",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Steam Springs. Trail 12 of 25. From an old turtle to the badger. Warm water, white clouds, and springs that take turns. Listen: they hiss before they blow.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "The answer is yes. It took me a year to be sure.",
+ "answer": "The steam smells of lemons this week. I cannot tell whether that is good or whether the spring is joking.",
+ "by": "somebody"
+}

@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-063",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: a promise was made last winter. Where: the home valley. Play: be there first. Twist: left is right. Afterwards: a new recipe hangs in the kitchen.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Rowan has a reason: a promise was made last winter.",
+ "answer": "Be first through the home valley to keep last winter's promise. Left is right, so turn the other way, and a new recipe hangs in the kitchen.",
+ "by": "somebody"
+}

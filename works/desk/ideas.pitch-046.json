@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-046",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: somebody must not wake up. Where: the wide grass. Play: pounce at the right moment. Twist: you begin at the end and put everything back. Afterwards: a tree stands where nothing grew.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Rowan has a reason: somebody must not wake up.",
+ "answer": "Pounce at the right moment across the wide grass without waking anyone. Begin at the end and put everything back, so a tree grows where nothing did.",
+ "by": "somebody"
+}

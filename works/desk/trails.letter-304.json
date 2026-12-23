@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-304",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Kite Cliffs. Trail 4 of 25. From the kite maker to the lighthouse otter. The second book begins. Warm air climbs these cliffs all day, and a fox with four paws spread out climbs with it.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Hold on tight and let go at the right moment. That is all I know.",
+ "answer": "The fog kite is ready. Tie the bell to the string and send it up when the light goes out.",
+ "by": "somebody"
+}

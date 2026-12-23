@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-029",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Tumble, a raccoon with good intentions. Why: a letter must arrive before dark. Where: the wide grass. Play: push heavy round things. Twist: two players, one goal. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Tumble has a reason: a letter must arrive before dark.",
+ "answer": "Two players push the heavy round things across the wide grass to get the letter there before dark. Share one goal, so both push the same way.",
+ "by": "somebody"
+}

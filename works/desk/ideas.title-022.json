@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-022",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: something borrowed has to go back. Where: the forest that burned. Play: lead shy animals without scaring them. Twist: you are as small as a beetle. Afterwards: there is a shorter way home.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 22",
+ "answer": "Borrowed Book Return",
+ "by": "somebody"
+}

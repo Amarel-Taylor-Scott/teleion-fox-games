@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-047",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: a lamp went out. Where: the spring valley. Play: catch the one with the ribbon. Twist: the wind pushes. Afterwards: a song is heard there in the evening.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Burdock has a reason: a lamp went out.",
+ "answer": "Catch the one with the ribbon in the spring valley to light the lamp again. The wind pushes you off the path, so keep your footing.",
+ "by": "somebody"
+}

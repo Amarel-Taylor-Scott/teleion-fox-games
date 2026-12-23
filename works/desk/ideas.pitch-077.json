@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-077",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Tumble, a raccoon with good intentions. Why: something borrowed has to go back. Where: the snowy pass. Play: bury things and find others. Twist: any noise starts it again. Afterwards: a tree stands where nothing grew.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Tumble has a reason: something borrowed has to go back.",
+ "answer": "Bury the borrowed things in the snowy pass and dig up the ones the others hid. Any noise starts the search again, so keep quiet.",
+ "by": "somebody"
+}

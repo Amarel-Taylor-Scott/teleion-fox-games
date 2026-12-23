@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-031",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a kit has not come home. Where: the marsh at night. Play: catch what jumps. Twist: one lamp, and you carry it. Afterwards: somebody new waves from now on.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Lark has a reason: a kit has not come home.",
+ "answer": "Catch what jumps in the marsh to bring the kit back home. You carry the only lamp, so keep it steady, and a new friend waves from the reeds.",
+ "by": "somebody"
+}

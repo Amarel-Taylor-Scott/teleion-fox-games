@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-013",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Tumble, a raccoon with good intentions. Why: a lamp went out. Where: the caves under the mountain. Play: push heavy round things. Twist: left is right. Afterwards: a song is heard there in the evening.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Tumble has a reason: a lamp went out.",
+ "answer": "Push the heavy round things through the caves to find the lamp that went out. Left is right, so steer with care.",
+ "by": "somebody"
+}

@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-019",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: forty guests are coming. Where: the spring valley. Play: bury things and find others. Twist: you are as small as a beetle. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Lark has a reason: forty guests are coming.",
+ "answer": "Bury the snacks in the spring valley before forty guests arrive, then find the ones the others hid. You are as small as a beetle, so snacks look huge.",
+ "by": "somebody"
+}

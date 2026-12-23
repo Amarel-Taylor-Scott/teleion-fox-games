@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-021",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: a kit has not come home. Where: the caves under the mountain. Play: lead light with mirrors. Twist: three kits copy whatever you do. Afterwards: somebody new waves from now on.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Burdock has a reason: a kit has not come home.",
+ "answer": "Lead the light with mirrors through the caves to bring the kit home. Three kits copy whatever you do, so move with care.",
+ "by": "somebody"
+}

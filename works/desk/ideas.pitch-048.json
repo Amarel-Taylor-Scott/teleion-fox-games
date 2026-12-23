@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-048",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Skitter, a squirrel in a hurry. Why: somebody has a birthday and nobody planned it. Where: the river with the dam. Play: turn stones until the water runs. Twist: two players, one goal. Afterwards: a tree stands where nothing grew.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Skitter has a reason: somebody has a birthday and nobody planned it.",
+ "answer": "Two players turn stones at the river dam until the water runs, for a birthday nobody planned. Share one goal, and a tree grows where nothing grew.",
+ "by": "somebody"
+}

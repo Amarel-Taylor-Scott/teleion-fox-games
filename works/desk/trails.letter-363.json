@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-363",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Steam Springs. Trail 13 of 25. From the bath keeper to Old Frost. Warm water, white clouds, and springs that take turns. Listen: they hiss before they blow.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Your scarf is clean now. It is also smaller.",
+ "answer": "The snow hares may come to the springs in winter. The pools are warm, and the ice keeps the cold out.",
+ "by": "somebody"
+}

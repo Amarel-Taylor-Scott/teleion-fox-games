@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-087",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: somebody has a birthday and nobody planned it. Where: the great trees. Play: carry water to a fire. Twist: everything is light and floats. Afterwards: there is a bench with a view.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Lark has a reason: somebody has a birthday and nobody planned it.",
+ "answer": "Carry water to the fire among the great trees for a birthday nobody planned. Everything floats, so the buckets drift, and the bench is the reward.",
+ "by": "somebody"
+}

@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-112",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a kit has not come home. Where: the forest that burned. Play: carry water to a fire. Twist: you begin at the end and put everything back. Afterwards: a path stays open that was closed.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 112",
+ "answer": "Kit Home Water Run",
+ "by": "somebody"
+}

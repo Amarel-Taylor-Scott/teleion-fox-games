@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-109",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Tumble, a raccoon with good intentions. Why: forty guests are coming. Where: the forest that burned. Play: stand still when it looks. Twist: any noise starts it again. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Tumble has a reason: forty guests are coming.",
+ "answer": "Stand still in the forest that burned whenever the guests look your way. Any noise starts the party too early, so keep quiet until the lights come on.",
+ "by": "somebody"
+}

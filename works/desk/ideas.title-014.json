@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-014",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: forty guests are coming. Where: the great trees. Play: bury things and find others. Twist: left is right. Afterwards: a new recipe hangs in the kitchen.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 14",
+ "answer": "Spoon Under the Trees",
+ "by": "somebody"
+}

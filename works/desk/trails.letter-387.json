@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-387",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: The Road Home. Trail 12 of 25. From Kit to Old Crane. Every answer in one bag, and the valley lights far below. The last road has a little of everything.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "Leave the window open. Somebody is coming home.",
+ "answer": "Your tea is still hot on the step. I will drink it slowly, so that you can have some too.",
+ "by": "somebody"
+}

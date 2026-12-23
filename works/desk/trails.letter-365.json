@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-365",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Steam Springs. Trail 15 of 25, the dark comes behind you. From an old turtle to Fen. Warm water, white clouds, and springs that take turns. Listen: they hiss before they blow.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "I wrote this in the bath. That is why it is round.",
+ "answer": "The sun has gone behind the steam. Walk on the stones, not the grass, and keep the spring on your left.",
+ "by": "somebody"
+}

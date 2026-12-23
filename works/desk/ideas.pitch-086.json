@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-086",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: somebody must not wake up. Where: the marsh at night. Play: run by itself, you steer. Twist: the wind pushes. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Burdock has a reason: somebody must not wake up.",
+ "answer": "The trail runs on its own through the marsh at night. Somebody must not wake up, so steer softly, and keep the window lit.",
+ "by": "somebody"
+}

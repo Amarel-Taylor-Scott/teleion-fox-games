@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-003",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Skitter, a squirrel in a hurry. Why: somebody must not wake up. Where: the spring valley. Play: be there first. Twist: everything is light and floats. Afterwards: a song is heard there in the evening.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Skitter has a reason: somebody must not wake up.",
+ "answer": "Be first across the spring valley so nobody wakes up. Everything floats, so the ground is hard to hold, and Skitter is always in a hurry.",
+ "by": "somebody"
+}

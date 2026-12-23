@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-080",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Skitter, a squirrel in a hurry. Why: somebody has a birthday and nobody planned it. Where: the spring valley. Play: run by itself, you steer. Twist: you begin at the end and put everything back. Afterwards: a tree stands where nothing grew.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Skitter has a reason: somebody has a birthday and nobody planned it.",
+ "answer": "The trail runs on its own through the spring valley, and you steer for a birthday nobody planned. Begin at the end and put everything back.",
+ "by": "somebody"
+}

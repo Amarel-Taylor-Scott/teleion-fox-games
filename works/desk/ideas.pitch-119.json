@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-119",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: a letter must arrive before dark. Where: the wide grass. Play: glide through rings. Twist: any noise starts it again. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Burdock has a reason: a letter must arrive before dark.",
+ "answer": "Glide through the rings above the wide grass so the letter arrives before dark. Any noise starts the wind again, so glide quietly.",
+ "by": "somebody"
+}

@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-108",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: somebody has a birthday and nobody planned it. Where: the home valley. Play: pounce at the right moment. Twist: everything is light and floats. Afterwards: a song is heard there in the evening.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 108",
+ "answer": "Pounce for Birthday Bear",
+ "by": "somebody"
+}

@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-071",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a letter must arrive before dark. Where: the river with the dam. Play: collect without being seen. Twist: one lamp, and you carry it. Afterwards: there is a bench with a view.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Lark has a reason: a letter must arrive before dark.",
+ "answer": "Collect the letter by the river dam without being seen, before dark. You carry the only lamp, so keep it steady, and rest when it is delivered.",
+ "by": "somebody"
+}

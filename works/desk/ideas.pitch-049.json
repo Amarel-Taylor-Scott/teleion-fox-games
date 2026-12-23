@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-049",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: something borrowed has to go back. Where: the caves under the mountain. Play: push heavy round things. Twist: two players, one goal. Afterwards: there is a shorter way home.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Rowan has a reason: something borrowed has to go back.",
+ "answer": "Two players push the heavy round things through the caves to return what was borrowed. Share one goal, and a shortcut opens.",
+ "by": "somebody"
+}

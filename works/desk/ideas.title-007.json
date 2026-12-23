@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-007",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: a kit has not come home. Where: the spring valley. Play: catch the one with the ribbon. Twist: whatever you carry gets heavier. Afterwards: somebody new waves from now on.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 7",
+ "answer": "Kit With the Ribbon",
+ "by": "somebody"
+}

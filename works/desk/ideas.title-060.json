@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-060",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: a kit has not come home. Where: the spring valley. Play: push a ball between two posts. Twist: everything is light and floats. Afterwards: there is a shorter way home.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 60",
+ "answer": "Ball Posts, Floating Kit",
+ "by": "somebody"
+}

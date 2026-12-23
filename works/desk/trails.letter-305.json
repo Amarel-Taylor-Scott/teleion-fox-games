@@ -1,0 +1,18 @@
+{
+ "domain": "trails",
+ "id": "trails.letter-305",
+ "ask": "Write the letter the fox carries on this trail. One or two short sentences.",
+ "about": "Land: Kite Cliffs. Trail 5 of 25, lost kits wait on the way. From two swallows to Hazel. The second book begins. Warm air climbs these cliffs all day, and a fox with four paws spread out climbs with it.",
+ "words": {
+  "min": 25,
+  "max": 130,
+  "end": true,
+  "unique": "letter",
+  "not": [
+   "Pipkin"
+  ]
+ },
+ "usual": "We answer late because the paper kept flying away.",
+ "answer": "The three kits you asked about are on the cliff ledge. They are asleep and they are fine.",
+ "by": "somebody"
+}

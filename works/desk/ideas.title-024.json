@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-024",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: forty guests are coming. Where: the river with the dam. Play: hop over things that sink. Twist: one lamp, and you carry it. Afterwards: a path stays open that was closed.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 24",
+ "answer": "Burdock crosses at night",
+ "by": "somebody"
+}

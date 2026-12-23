@@ -1035,6 +1035,14 @@
     "hero": {
      "type": "text",
      "default": ""
+    },
+    "like": {
+     "type": "text",
+     "default": ""
+    },
+    "law": {
+     "type": "map",
+     "default": {}
     }
    }
   },

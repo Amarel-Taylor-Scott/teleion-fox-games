@@ -1,0 +1,15 @@
+{
+ "domain": "ideas",
+ "id": "ideas.pitch-011",
+ "ask": "Tell a player in one sentence what to do and why.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: forty guests are coming. Where: the marsh at night. Play: collect without being seen. Twist: you begin at the end and put everything back. Afterwards: there is a bench with a view.",
+ "words": {
+  "min": 30,
+  "max": 150,
+  "end": true,
+  "unique": "pitch"
+ },
+ "usual": "Rowan has a reason: forty guests are coming.",
+ "answer": "Collect the party things at the marsh at night without being seen. Forty guests are coming, so put each thing back when you finish.",
+ "by": "somebody"
+}

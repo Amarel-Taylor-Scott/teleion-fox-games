@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-038",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: somebody has a birthday and nobody planned it. Where: the river with the dam. Play: catch what jumps. Twist: three kits copy whatever you do. Afterwards: a path stays open that was closed.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 38",
+ "answer": "Birthday Fish Catch",
+ "by": "somebody"
+}

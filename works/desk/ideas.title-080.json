@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-080",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Skitter, a squirrel in a hurry. Why: somebody has a birthday and nobody planned it. Where: the spring valley. Play: run by itself, you steer. Twist: you begin at the end and put everything back. Afterwards: a tree stands where nothing grew.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 80",
+ "answer": "Birthday Backtrack Race",
+ "by": "somebody"
+}

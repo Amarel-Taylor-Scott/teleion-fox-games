@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-026",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Burdock, a bear who is afraid of the dark. Why: a storm is one hour away. Where: the spring valley. Play: push heavy round things. Twist: one lamp, and you carry it. Afterwards: a new recipe hangs in the kitchen.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 26",
+ "answer": "Burdock moves the stones",
+ "by": "somebody"
+}

@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-033",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: a storm is one hour away. Where: the river with the dam. Play: pounce at the right moment. Twist: everything is light and floats. Afterwards: a song is heard there in the evening.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 33",
+ "answer": "Pounce Before the Storm",
+ "by": "somebody"
+}

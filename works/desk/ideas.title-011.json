@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-011",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: forty guests are coming. Where: the marsh at night. Play: collect without being seen. Twist: you begin at the end and put everything back. Afterwards: there is a bench with a view.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 11",
+ "answer": "Quiet Guest Count",
+ "by": "somebody"
+}

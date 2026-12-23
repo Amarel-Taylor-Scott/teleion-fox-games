@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-031",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Lark, the fox who lit the lamp again. Why: a kit has not come home. Where: the marsh at night. Play: catch what jumps. Twist: one lamp, and you carry it. Afterwards: somebody new waves from now on.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 31",
+ "answer": "Leaping Kit Catch",
+ "by": "somebody"
+}

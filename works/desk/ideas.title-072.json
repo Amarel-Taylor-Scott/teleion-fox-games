@@ -1,0 +1,14 @@
+{
+ "domain": "ideas",
+ "id": "ideas.title-072",
+ "ask": "Give this small game a name. Two to four plain words.",
+ "about": "Who: Rowan, the red fox who carries the post. Why: a promise was made last winter. Where: the home valley. Play: catch the one with the ribbon. Twist: three kits copy whatever you do. Afterwards: one more window is lit at night.",
+ "words": {
+  "min": 5,
+  "max": 32,
+  "unique": "title"
+ },
+ "usual": "Idea 72",
+ "answer": "Ribbon Promise Kits",
+ "by": "somebody"
+}
