@@ -1,6 +1,6 @@
 // Draws a run. The rules know a straight line; here the line bends and climbs through a land. Only a stretch around the fox exists at any time.
 import * as T from 'three';
-import {View} from '../view.mjs';
+import {View} from '../view.mjs';import {styled} from '../styles.mjs';
 import {rng,seedOf,HALF,STEP,LIFT,blows} from './rules.mjs';
 const {sin,cos,PI,min,max,abs,floor,hypot,sqrt}=Math,C=h=>new T.Color(h),V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),clamp=(v,a=0,b=1)=>max(a,min(b,v)),ease=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
 const CH=40,EDGE=5.5; // a stretch is 40 meters
@@ -23,8 +23,13 @@ const OWN={
  finish:()=>({l:P('box',[-5.4,2.2,0],[.6,5,.6],'OldStone',{jag:.05}),r:P('box',[5.4,2.2,0],[.6,5,.6],'OldStone',{jag:.05}),t:P('box',[0,4.85,0],[12.4,.5,.9],'OldStone',{jag:.03}),u:P('box',[0,5.3,0],[13.4,.24,1.15],'RoofTile',{jag:.03}),a:P('ball',[-5.4,5.9,0],[.36,.42,.36],'LampGlass'),b:P('ball',[5.4,5.9,0],[.36,.42,.36],'LampGlass'),...Object.fromEntries([-3.6,-1.8,0,1.8,3.6].map((x,i)=>['f'+i,P('cone',[x,4.25,0],[.42,.75,.05],i%2?'Cloth':'Gold',{turn:[PI,0,0],sway:.3})]))})
 };
 export class Scene{
-  constructor(canvas,onto,small){this.o=onto;this.small=small;this.v=new View(canvas,small);this.v.fluffy=true;this.r=this.v.r;this.cam=new T.PerspectiveCamera(60,1,.1,900);this.fit()}
-  fit(){const w=innerWidth,h=innerHeight;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.wide=w>h;this.cam.updateProjectionMatrix()}
+  constructor(canvas,onto,small){this.o=onto;this.small=small;this.v=new View(canvas,small);this.v.fluffy=true;this.r=this.v.r;this.cam=new T.PerspectiveCamera(60,1,.1,900);this.time=this.v.time;this.wind=this.v.wind;this.styles=styled(this,'fluffy');this.fit()}
+  // what the styles need to know
+  colors(){const W=this.W;return{id:W.id,sky:W.sky,ground:W.ground,path:W.path,water:W.water}}
+  hero_(){const q=this.hero.root.position;return{x:q.x,y:q.y,z:q.z}}
+  rebuild(){this.show(this.run,this.W,this.who_)}
+  look_(name){if(this.styles.set(name))this.styles.sync()}
+  fit(){const w=innerWidth,h=innerHeight;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.wide=w>h;this.cam.updateProjectionMatrix();this.styles?.resize()}
   shape(name){if(!OWN[name])return this.v.shape(this.o,name);const o=this.o,list=this['_'+name]??=OWN[name]();return this.v.shape({part:(a,b)=>b==='Look'?{whiten:0}:b==='Parts'?{list}:o.part(a,b),links:()=>['Trail_'+name]},name)}
   mesh(name,n,shadow=true){const g=this.shape(name),g2=new T.BufferGeometry();for(const [a,b] of Object.entries(g.attributes))g2.setAttribute(a,b);g2.boundingSphere=g.boundingSphere;const gait=new T.InstancedBufferAttribute(new Float32Array(max(1,n)*2),2);g2.setAttribute('aGait',gait);const im=new T.InstancedMesh(g2,this.v.material(),max(1,n));im.count=n;im.castShadow=shadow;im.receiveShadow=true;im.frustumCulled=false;im.gait=gait;this.scene.add(im);im.userData.own=true;return im}
   // ---- the line through the land
@@ -39,12 +44,12 @@ export class Scene{
   // ---- a new trail
   show(run,W,heroes){
     if(this.scene)this.scene.traverse(x=>{if(x.userData.own){x.geometry?.dispose();x.dispose?.();if(x.material&&x.material!==this.v.mat)x.material.dispose?.()}});
-    this.run=run;this.W=W;const L=run.L,TR=run.T,sc=this.scene=this.v.scene=new T.Scene();this.seed=seedOf('land'+L.id);this.gaps=TR.things.filter(e=>e.k==='gap');this.way(L.id,TR.length);
+    this.run=run;this.W=W;this.who_=heroes;this.v.fluffy=this.styles.style.fur;const L=run.L,TR=run.T,sc=this.scene=this.v.scene=new T.Scene();this.seed=seedOf('land'+L.id);this.gaps=TR.things.filter(e=>e.k==='gap');this.way(L.id,TR.length);
     const [top,edge,sunc]=W.sky,haze=C(edge).lerp(C(top),W.night?.45:.22);sc.fog=new T.Fog(haze,70,235);this.haze=haze;this.r.toneMappingExposure=W.night?1.3:1.12;
     const sun=this.sun=new T.DirectionalLight(C(sunc),W.night?2.1:3.5);this.sunDir=V(.55,.72,.3).normalize();sun.castShadow=true;sun.shadow.mapSize.setScalar(this.small?1024:2048);Object.assign(sun.shadow.camera,{left:-26,right:26,top:34,bottom:-20,near:1,far:150});sun.shadow.bias=-.0005;sun.shadow.normalBias=.05;sc.add(sun,sun.target,new T.HemisphereLight(C(top).lerp(C('#ffffff'),.4),C(W.ground[0]).lerp(C(edge),.45),W.night?2.2:1.7));
     const own=m=>{m.userData.own=true;sc.add(m);return m};this.time=this.v.time;this.v.waveU.value=-99;
     this.dome=own(new T.Mesh(new T.SphereGeometry(600,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{a:{value:C(top)},b:{value:haze},c:{value:C(sunc)},d:{value:this.sunDir},n:{value:W.night?1:0},t:this.time,k:this.darkU={value:0}},vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader:`varying vec3 p;uniform vec3 a,b,c,d;uniform float n,t,k;float h(vec2 x){return fract(sin(dot(x,vec2(127.1,311.7)))*43758.5);}float v(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+      fragmentShader:`varying vec3 p;uniform vec3 a,b,c,d;uniform float n,t,k;float h(vec2 x){vec3 r=fract(x.xyx*.1031);r+=dot(r,r.yzx+33.33);return fract((r.x+r.y)*r.z);}float v(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
       void main(){vec3 q=normalize(p);float y=max(q.y,0.);vec3 o=mix(b,a,pow(smoothstep(0.,.6,y),.6));float s=max(dot(q,d),0.);o+=c*(pow(s,8.)*.16+smoothstep(.9985,.9992,s)*1.6);vec2 u=q.xz/(y+.24)*1.5+t*.006;float f=v(u)*.55+v(u*2.1)*.3+v(u*4.3)*.15;o=mix(o,mix(b,vec3(1.),.5)*(1.-.75*n),smoothstep(.5,.84,f)*smoothstep(.03,.25,y)*.6);
       if(n>0.){vec2 g=vec2(atan(q.z,q.x)*60.,q.y*70.);float r=h(floor(g));o+=step(.982,r)*smoothstep(.45,.0,length(fract(g)-.5))*(.6+.4*sin(t*2.+r*90.))*smoothstep(.04,.25,y);}o*=1.-k*.85;gl_FragColor=vec4(o,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`})));
     this.gm=new T.MeshStandardMaterial({vertexColors:true,roughness:.96});this.wm=new T.MeshStandardMaterial({color:C(W.water),roughness:.14,metalness:.1,transparent:true,opacity:.86,side:T.DoubleSide});
@@ -54,7 +59,7 @@ export class Scene{
     // who runs: the hero, kits that were found, the hare
     const add=(type,size)=>{const f=this.v.fox(this.o,type);f.size=size??this.o.part(type,'Look').size;sc.add(f.root);f.root.traverse(m=>{m.frustumCulled=false});return f};
     this.hero=add(heroes);const fl=this.v.fluffy;this.v.fluffy=false;this.kits=TR.things.filter(e=>e.k==='kit').map(e=>Object.assign(add('FoxCub',.5),{e}));this.v.fluffy=fl;
-    if(L.goal==='race'){this.hare=this.mesh('RaceHare',1)}this.trailX=[];this.camS=null;this.squash=0;this.frame(0,true)}
+    if(L.goal==='race'){this.hare=this.mesh('RaceHare',1)}this.trailX=[];this.camS=null;this.squash=0;this.styles.sync();this.frame(0,true)}
   // ---- the ground, one stretch at a time
   ground(c){const s0=c*CH,rows=[];for(let i=0;i<=32;i++)rows.push(s0+i*CH/32);for(const g of this.gaps)for(const s of [g.s,g.s+.2,g.s+.55,g.to-.55,g.to-.2,g.to])if(s>s0&&s<s0+CH)rows.push(s);rows.sort((a,b)=>a-b);
     const H=[.9,2.6,4.4,5.5,6.6,8.4,11,15,20,27,36,48,64],cols=[...H.slice().reverse().map(x=>-x),...H],n=cols.length,pos=[],nor=[],col=[],idx=[],p=V(),a=V(),b=V(),k=C(0);
@@ -119,7 +124,7 @@ export class Scene{
     const m=this.motes,A=m.geometry.attributes.position,cp=this.cam.position,wind=run.zone('wind');for(let i=0;i<A.count;i++){let x=A.getX(i)+(sin(t*.7+i)*.5+(wind?wind.push*4*1:.3))*dt,y=A.getY(i)-m.fall*dt*(1+(i%5)*.2),z=A.getZ(i)+cos(t*.6+i)*.4*dt;const w=(v,c,r)=>((v-c+r)%(2*r)+2*r)%(2*r)-r+c;A.setXYZ(i,w(x,cp.x,26),w(y,cp.y+4,10),w(z,cp.z,26))}A.needsUpdate=true;
     this.rise(dt);const U=this.puffs,UP=U.m.geometry.attributes.position,UC=U.m.geometry.attributes.color;if(p.ground&&p.v>6&&!film&&Math.random()<dt*9)this.burst(p.s-.4,p.x,.1,this.W.path,1,.8);if(U.L.length>240)U.L.splice(0,U.L.length-240);U.L=U.L.filter(q=>(q.t-=dt)>0);for(let i=0;i<240;i++){const q=U.L[i];if(!q){UP.setXYZ(i,0,-999,0);continue}if(!q.up)q.v.y-=6*dt;q.p.addScaledVector(q.v,dt);UP.setXYZ(i,q.p.x,q.p.y,q.p.z);UC.setXYZ(i,q.c.r,q.c.g,q.c.b)}UP.needsUpdate=UC.needsUpdate=true;
     if(film)film(this,dt);else this.look(dt,jump);
-    this.dome.position.copy(this.cam.position);sun(this);this.r.render(this.scene,this.cam);
+    this.dome.position.copy(this.cam.position);sun(this);if(this.styles.plain)this.r.render(this.scene,this.cam);else{if((this.sy_=(this.sy_??0)+1)%20===0)Object.assign(this.styles.view.w,{player:this.hero_()});else if(this.styles.view.w)Object.assign(this.styles.view.w.player,this.hero_());this.styles.render(this.scene,this.cam)}
     function sun(S){const o=S.at(p.s+9,0,0);S.sun.target.position.copy(o);S.sun.position.copy(o).addScaledVector(S.sunDir,70)}}
   look(dt,jump){const run=this.run,p=run.p,tall=!this.wide,k=jump?1:min(1,dt*6);this.cx=(this.cx??0)+(p.x*.62-(this.cx??0))*k;this.cy=(this.cy??0)+(max(0,p.y)*.55-(this.cy??0))*(jump?1:min(1,dt*4));this.cs=jump||abs((this.cs??0)-p.s)>30?p.s:this.cs+(p.s-this.cs)*min(1,dt*14);
     const back=tall?8.6:6.7,up=tall?4.3:3.15,won=run.done&&run.won;this.end=(this.end??0)+((won?1:0)-(this.end??0))*min(1,dt*1.6);if(!won&&jump)this.end=0;const e=ease(clamp(this.end)),a=e*2.5;

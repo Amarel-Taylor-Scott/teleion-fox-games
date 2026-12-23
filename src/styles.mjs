@@ -25,7 +25,15 @@ export const STYLES={
   clay:{title:'Clay',about:'Rolled by hand, with thumb prints.',id:4,fur:false,grass:0,round:true,out:.4,grain:.5,sat:1.08,lift:1.05,mips:true},
   neon:{title:'Neon night',about:'Lights out. Every edge glows.',id:5,fur:false,grass:.2,out:.75,grain:.2,sat:1.2,lift:1,pre:true},
   paper:{title:'Paper cut',about:'Colored card, scissors and small shadows.',id:6,layers:true,fur:false,grass:.22,out:.6,grain:.5,sat:1.12,lift:1.06},
-  stitch:{title:'Stitched',about:'The whole world, sewn with thread.',id:7,fur:false,grass:.35,out:.5,grain:.6,sat:1.15,lift:1.05}
+  stitch:{title:'Stitched',about:'The whole world, sewn with thread.',id:7,fur:false,grass:.35,out:.5,grain:.6,sat:1.15,lift:1.05},
+  comic:{title:'Comic',about:'Thick ink, flat color and printed dots.',id:8,fur:false,grass:.3,out:.75,grain:.5,sat:1.25,lift:1.08},
+  wood:{title:'Woodcut',about:'Cut into a block, printed with two inks.',id:9,fur:false,grass:.25,out:.6,grain:.55,sat:1,lift:1.05},
+  riso:{title:'Risograph',about:'Three bright inks that never quite meet.',id:10,fur:false,grass:.4,out:.4,grain:.6,sat:1,lift:1.05},
+  plan:{title:'Blueprint',about:'White lines on blue. Somebody planned all this.',id:11,fur:false,grass:0,out:.8,grain:.4,sat:1,lift:1},
+  glass:{title:'Stained glass',about:'Pieces of light, held by lead.',id:12,fur:false,grass:.2,out:.6,grain:.4,sat:1.35,lift:1.1,mips:true},
+  chalk:{title:'Chalkboard',about:'Drawn in the break, before the teacher came.',id:13,fur:false,grass:.3,out:.75,grain:.6,sat:1.1,lift:1},
+  type:{title:'Typed',about:'The whole world, on a typewriter.',id:14,fur:false,grass:.3,out:.5,grain:.3,sat:1.2,lift:1.1,mips:true},
+  oil:{title:'Oil paint',about:'Thick strokes that follow the light.',id:15,fur:false,grass:.6,out:.4,grain:.6,sat:1.18,lift:1.06,mips:true}
 };
 // Sliders run from 0 to 1. The middle is how the style was made, except motion calm, which starts at 0.
 export const SLIDERS=[
@@ -167,7 +175,54 @@ vec3 look(){vec2 px=gl_FragCoord.xy/uDot;float size=mix(5.4,2.8,SHARP);
  float a=d>.9999?.06:abs(gx)<.006?.32:gx>0.?.95:-.95;vec4 t=thread(px,a,size,size*3.4);vec2 q=t.xy*uDot/uO;
  vec3 c=texture2D(tC,q).rgb;float wq=inv(q);if(abs(1.-min(w,wq)/max(w,wq))>.06)c=texture2D(tC,u).rgb;c=mix(c,texture2D(tC,mix(q,u,.8)).rgb,clamp(length(c-texture2D(tC,u).rgb)*2.5,.35,.85)); // a thread stops at the edge of its thing
  float l=lum(c);c*=(floor(l*10.)+.7)/10./(l+.02)*.15+.85;c=pow(c,vec3(.9));c*=1.+(t.w-.5)*.26*GRAIN;c*=mix(1.,t.z*1.2,min(1.,.35+GRAIN));
- float ed=edge(u,uDot*(1.+OUTL*1.6));float dash=.72+.28*sin((px.x+px.y)*.9);c=mix(c,c*vec3(.22,.17,.24),ed*OUTL*1.3*dash);return c;}`
+ float ed=edge(u,uDot*(1.+OUTL*1.6));float dash=.72+.28*sin((px.x+px.y)*.9);c=mix(c,c*vec3(.22,.17,.24),ed*OUTL*1.3*dash);return c;}`,
+// 8: comic. Flat steps of color, dots in the shade that stay on the page, one bold line
+`float dots(vec2 px,float a,float s,float v){float c=cos(a),n=sin(a);vec2 g=vec2(c*px.x+n*px.y,-n*px.x+c*px.y)/s;return smoothstep(.09,-.09,length(fract(g)-.5)-sqrt(clamp(v,0.,1.))*.62);}
+vec3 look(){vec2 px=gl_FragCoord.xy/uDot;vec3 c=patch4(u,uDot*mix(6.,2.2,SHARP));float l=lum(c),n=3.4,f=l*n;float s=(floor(f)+smoothstep(.44,.56,fract(f))+.32)/n;vec3 k=c*(s+.03)/(l+.03);k=pow(clamp(k,0.,1.),vec3(.8));
+ float shade=smoothstep(.52,.12,l);k=mix(k,k*vec3(.45,.4,.62),dots(px,.6,6.2,shade*.75)*min(1.,GRAIN*1.7)*step(.02,shade));k=mix(k,mix(k,vec3(1.,.98,.9),.55),dots(px,.6,6.2,smoothstep(.72,1.,l)*.5)*GRAIN);
+ float a=edge(u,uDot*(1.1+OUTL*2.1));vec2 e=1.5*uDot/uO;float gx=lum(texture2D(tC,u+vec2(e.x,0.)).rgb)-lum(texture2D(tC,u-vec2(e.x,0.)).rgb),gy=lum(texture2D(tC,u+vec2(0.,e.y)).rgb)-lum(texture2D(tC,u-vec2(0.,e.y)).rgb);float b=smoothstep(.26,.5,length(vec2(gx,gy)))*.8;return mix(k,vec3(.05,.03,.08),clamp(max(a,b)*OUTL*1.5,0.,1.));}`,
+// 9: woodcut. Grooves run with the slope of the light; what is dark keeps its wood. One warm ink lies under the black
+`vec3 look(){vec2 px=gl_FragCoord.xy/uDot;vec4 p=paper(px*.8),w=texture2D(tP,px/760.);vec3 c=patch4(u,uDot*mix(7.,3.,SHARP));float l=pow(lum(c),.82);
+ vec2 e=7.*uDot/uO;float gx=lum(textureLod(tC,u+vec2(e.x,0.),0.).rgb)-lum(textureLod(tC,u-vec2(e.x,0.),0.).rgb),d=texture2D(tD,u).r;float a=d>.9999?.0:.55*sign(gx+.0001)*step(.03,abs(gx))+.12;float g=(-sin(a)*px.x+cos(a)*px.y)*.46+(w.b-.5)*5.5+(w.r-.5)*.5;
+ float line=abs(fract(g/1.55)-.5)*2.;float ink=smoothstep(.0,.16,line-(l*1.32-.12)+(p.r-.5)*.3*GRAIN);ink=max(ink,smoothstep(.2,.1,l));ink=min(ink,1.-smoothstep(.74,.86,l));ink=max(ink,edge(u,uDot*(1.+OUTL*1.7))*OUTL*1.4);
+ float hi=max(c.r,max(c.g,c.b)),lo=min(c.r,min(c.g,c.b)),warm=smoothstep(.14,.34,c.r-c.g*.92-.02)*smoothstep(.12,.3,hi-lo),cool=smoothstep(.02,.14,c.b-c.r);vec3 sheet=mix(vec3(.96,.92,.82),vec3(.62,.68,.78),uDark*.6);vec3 second=mix(sheet,vec3(.86,.36,.16),warm*.86);second=mix(second,vec3(.36,.56,.62),cool*.7);second=mix(second,vec3(.80,.72,.42),(1.-warm)*smoothstep(.12,.34,min(c.r,c.g)-c.b)*(1.-smoothstep(.72,.95,l))*.8);second=mix(second,vec3(.50,.60,.38),smoothstep(-.02,.07,c.g-c.r)*smoothstep(.02,.1,c.g-c.b)*.85);
+ second*=1.-(.5-p.r)*.2*GRAIN;return mix(second,vec3(.10,.07,.09),clamp(ink,0.,1.)*(.95-.16*p.g*GRAIN));}`,
+// 10: risograph. Pink, blue and yellow, each a sheet of its own, laid down a little beside the others
+`float drum(vec2 px,float a,float v){float c=cos(a),n=sin(a);vec2 g=vec2(c*px.x+n*px.y,-n*px.x+c*px.y)/3.7;return smoothstep(.2,-.2,length(fract(g)-.5)-sqrt(clamp(v,0.,1.))*.72);}
+vec3 look(){vec2 px=gl_FragCoord.xy/uDot,o=uDot/uO;vec4 p=paper(px*.95),w=texture2D(tP,px/520.);vec3 a=patch4(u+vec2(2.2,-1.2)*o,uDot*mix(4.,1.6,SHARP)),b=patch4(u+vec2(-1.8,1.4)*o,uDot*mix(4.,1.6,SHARP)),c=patch4(u,uDot*mix(4.,1.6,SHARP));
+ a=grey(a,1.7);b=grey(b,1.7);c=grey(c,1.6);float pink=1.-min(1.,a.g*1.22),blue=1.-min(1.,b.r*1.16),yel=(1.-min(1.,c.b*1.2));blue=max(blue,(1.-lum(b))*.62-.06);float worn=.82+.3*w.b-.35*GRAIN*step(.72,p.r);
+ vec3 s=vec3(.975,.955,.915);s*=mix(vec3(1.),vec3(1.,.86,.12),drum(px,.0,yel*yel*1.25)*worn);s*=mix(vec3(1.),vec3(1.,.22,.46),drum(px,1.3,pink*pink*1.35)*worn);s*=mix(vec3(1.),vec3(.05,.36,.78),drum(px,.75,blue*blue*1.35)*worn);
+ float ed=edge(u+vec2(1.,1.)*o,uDot*(1.+OUTL*1.4))*OUTL;return mix(s,s*vec3(.16,.26,.5),ed*1.4);}`,
+// 11: blueprint. Lines by depth, a grid on the ground, hatching where it is dark
+`vec3 look(){vec2 px=gl_FragCoord.xy/uDot;vec4 p=paper(px*.8),w=texture2D(tP,px/900.);vec3 c=texture2D(tC,u).rgb;float l=lum(c),d=texture2D(tD,u).r;vec3 sheet=mix(vec3(.07,.24,.50),vec3(.10,.31,.60),w.b)*(1.-(.5-p.r)*.22*GRAIN);
+ vec2 g=abs(fract(px/18.)-.5),G=abs(fract(px/90.)-.5);float grid=smoothstep(.46,.5,max(g.x,g.y))*.10+smoothstep(.492,.5,max(G.x,G.y))*.16;
+ float a=max(edge(u,uDot*(.7+OUTL*.9)),edge(u+(w.rb-.5)*2.*uDot/uO,uDot*(.6+OUTL*.6))*.55);vec2 e=1.1*uDot/uO;vec3 gx=texture2D(tC,u+vec2(e.x,0.)).rgb-texture2D(tC,u-vec2(e.x,0.)).rgb,gy=texture2D(tC,u+vec2(0.,e.y)).rgb-texture2D(tC,u-vec2(0.,e.y)).rgb;float b=smoothstep(.16,.42,length(gx)+length(gy))*.6;
+ float h=smoothstep(.28,.08,abs(fract((px.x-px.y)*.11)-.5))*smoothstep(.42,.12,l)*.34*step(d,.9999);
+ if(d<.9999){vec3 W=(uCW*vec4(place(u),1.)).xyz;float dist=1./inv(u);vec2 q=abs(fract(W.xz/4.)-.5),fw=fwidth(W.xz/4.);float ln=max(smoothstep(.5-fw.x*1.3,.5,q.x),smoothstep(.5-fw.y*1.3,.5,q.y));grid+=ln*.24*smoothstep(uFar*.55,uFar*.05,dist)*step(max(fw.x,fw.y),.3);}
+ float line=clamp(max(a,b)*OUTL*1.35+h+grid,0.,1.);return mix(sheet+l*vec3(.05,.10,.14),vec3(.90,.96,1.),line*(.8+.3*p.r));}`,
+// 12: stained glass. Every piece takes one color from the world behind it
+`vec2 hh(vec2 p){return vec2(h2(p),h2(p+19.7));}
+vec3 look(){vec2 px=gl_FragCoord.xy/uDot;float size=mix(24.,11.,SHARP);float w0=inv(u);float near=clamp(uFocus*w0*.9,.55,1.5);vec2 g=px/size,c=floor(g),f=fract(g);float d1=9.,d2=9.;vec2 at=vec2(0.);
+ for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(float(x),float(y)),q=o+.15+.7*hh(c+o)-f;float d=dot(q,q);if(d<d1){d2=d1;d1=d;at=c+o+.15+.7*hh(c+o);}else if(d<d2)d2=d;}
+ vec2 m=at*size*uDot/uO;vec3 k=textureLod(tC,m,2.2).rgb;vec3 own=texture2D(tC,u).rgb;k=mix(k,own,smoothstep(.10,.5,length(k-own))*.75);float wq=inv(clamp(m,.001,.999));k=mix(k,own,step(.12,abs(1.-min(w0,wq)/max(w0,wq)))*.7);
+ k=pow(clamp(k,0.,1.),vec3(.86));k=grey(k,1.3);float l=lum(k);k*=.86+.34*h2(at*3.1);vec4 p=paper(px*.5+at*17.);k*=1.+(p.b-.5)*.9*GRAIN+(p.r-.5)*.16*GRAIN;k+=k*k*smoothstep(.35,.9,l)*.35;
+ float lead=1.-smoothstep(.05,.13,sqrt(d2)-sqrt(d1));lead=max(lead*.92,edge(u,uDot*(1.+OUTL*2.))*OUTL*1.5);float rim=smoothstep(.13,.22,sqrt(d2)-sqrt(d1));return mix(k*(.8+.2*rim),vec3(.055,.05,.07),clamp(lead,0.,1.));}`,
+// 13: chalk on a blackboard. Light is put on, dark is only left out
+`vec3 look(){vec2 px=gl_FragCoord.xy/uDot;float boil=floor(uT*4.)*(1.-CALM)*step(CALM,.5);vec4 p=paper(px*.9),w=texture2D(tP,px/620.),s=texture2D(tP,px/vec2(210.,64.)+boil*.13);vec2 q=u+(w.rb-.5)*2.4*uDot/uO;vec3 c=patch4(q,uDot*mix(6.,2.4,SHARP));float l=lum(c);
+ vec3 board=mix(vec3(.085,.15,.13),vec3(.13,.205,.18),w.b)*(1.+(w.b-.5)*.5);board+=smoothstep(.55,.8,texture2D(tP,px/vec2(900.,260.)).b)*.03;
+ float tooth=p.r*.75+s.r*.45;float put=smoothstep(.80,1.16,l*1.0+tooth*.62)*.8;float st=smoothstep(.34,.05,abs(fract((px.x*.8+px.y)*.085+(w.b-.5)*.9)-.5))*smoothstep(.10,.42,l)*.55*smoothstep(.35,.7,tooth);
+ vec3 stick=mix(vec3(lum(c)),c,1.5);stick=pow(clamp(stick/(max(stick.r,max(stick.g,stick.b))+.05),0.,1.),vec3(.8));stick=mix(stick,vec3(1.,.98,.93),.34);
+ float a=max(edge(q,uDot*(.9+OUTL*1.2)),edge(u-(w.br-.5)*3.*uDot/uO,uDot*.9)*.5)*OUTL*1.35*smoothstep(.12,.5,tooth);vec3 o=mix(board,stick*(.62+.4*l),clamp(put+st,0.,1.)*min(1.,.5+GRAIN));return mix(o,vec3(.98,.97,.92),clamp(a,0.,1.));}`,
+// 14: typed. Every letter stands for how much light there is, in the color of its place
+`float glyph(vec2 f,float v){f=(f-.5)*2.;float r=9.;if(v<.12)return 0.;if(v<.24)r=length(f-vec2(0.,-.55))-.12;else if(v<.36)r=max(abs(f.y)-.10,abs(f.x)-.5);else if(v<.48)r=min(max(abs(f.y)-.10,abs(f.x)-.5),max(abs(f.x)-.12,abs(f.y)-.42));else if(v<.60)r=abs(length(f*vec2(1.,.8))-.46)-.12;else if(v<.72)r=min(max(abs(abs(f.y)-.24)-.09,abs(f.x)-.58),max(abs(abs(f.x)-.24)-.09,abs(f.y)-.64));else if(v<.86)r=min(min(max(abs(abs(f.x)-.4)-.12,abs(f.y)-.7),max(abs(f.y)-.12,abs(f.x)-.4)),max(abs(f.y-.6)-.11,abs(f.x)-.4));else r=max(abs(f.x)-.62,abs(f.y)-.74);return smoothstep(.10,-.06,r);}
+vec3 look(){vec2 px=gl_FragCoord.xy/uDot;float s=mix(17.,9.5,SHARP);vec2 cell=vec2(s*.64,s),c=floor(px/cell),f=fract(px/cell);vec2 m=(c+.5)*cell*uDot/uO;vec3 k=textureLod(tC,m,1.6).rgb;float l=pow(lum(k),.8);float e=edge(m,uDot*(2.+OUTL*2.));l=clamp(l*(1.-e*OUTL)+(h2(c)-.5)*.05,0.,1.);float g=glyph(f,l);vec4 p=paper(px*.8);
+ vec3 hue=k/(max(k.r,max(k.g,k.b))+.04);hue=mix(vec3(1.),hue,.86);vec3 page=vec3(.055,.065,.075)*(1.+(p.r-.5)*.3*GRAIN)+k*.07;return page+hue*g*(.62+.6*l);}`,
+// 15: oil paint. Strokes lie across the way the light changes, thick where it is bright
+`vec3 look(){vec2 px=gl_FragCoord.xy/uDot;vec3 sum=vec3(0.);float ws=0.,ridge=0.;float t=0.;float near=clamp(uFocus*inv(u),.5,1.3);
+ for(int k=0;k<3;k++){float s=mix(15.,8.,SHARP)*(k==0?1.7:k==1?1.:.62);vec2 g=px/s+float(k)*7.3,c=floor(g);for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 id=c+vec2(float(x),float(y));vec2 o=id+vec2(h2(id+float(k)),h2(id+31.+float(k)));vec2 m=(o-float(k)*7.3)*s*uDot/uO;vec2 e=5.*uDot/uO;
+   float gx=lum(textureLod(tC,m+vec2(e.x,0.),1.5).rgb)-lum(textureLod(tC,m-vec2(e.x,0.),1.5).rgb),gy=lum(textureLod(tC,m+vec2(0.,e.y),1.5).rgb)-lum(textureLod(tC,m-vec2(0.,e.y),1.5).rgb);float a=length(vec2(gx,gy))>.02?atan(gy,gx)+1.5708:.35+(h2(id+5.)-.5)*.7;
+   vec2 d=(g-o);float ca=cos(a),sa=sin(a);d=vec2(ca*d.x+sa*d.y,-sa*d.x+ca*d.y);float b=smoothstep(1.,.72,length(d*vec2(.82,2.1)));if(b<=0.)continue;vec3 q=textureLod(tC,m,.6).rgb;vec3 own=texture2D(tC,u).rgb;float stay=1.-smoothstep(.10,.34,length(q-own))*(k==2?.96:.8);float order=h2(id+71.+float(k))+float(k)*1.2;float wt=b*stay*exp(order*3.2);float hair=.5+.5*sin(d.y*46.+h2(id)*9.);sum+=q*(1.+(h2(id+3.)-.5)*.16*GRAIN)*wt;ridge+=(hair-.5)*wt;ws+=wt;}}
+ vec3 c=ws>.001?sum/ws:texture2D(tC,u).rgb;ridge/=max(ws,.001);float l=lum(c);c=pow(max(c,0.),vec3(.93));c*=1.+ridge*(.10+.26*l)*GRAIN*1.3;vec4 p=paper(px*.7);c*=1.-(p.g*.10+(.5-p.r)*.08)*GRAIN;return mix(c,c*.35,edge(u,uDot*1.4)*OUTL*.7);}`
 ];
 // first pass of neon: thin coloured lines
 const LINES=`void main(){vec3 c=texture2D(tC,u).rgb;float r=uDot*(.75+OUTL*.6);
@@ -266,3 +321,7 @@ export function chooser(styles,saved=()=>{}){
   const tune=el('div',{className:'looks-tune'}),fill=()=>{tune.replaceChildren(...SLIDERS.map(s=>{const i=el('input',{type:'range',min:0,max:1,step:.05,value:styles.values[s.id],oninput:()=>{styles.tune({[s.id]:+i.value});tell()}});i.setAttribute('aria-label',`${s.label}, from ${s.low} to ${s.high}`);return el('label',{},el('b',{textContent:s.label}),i,el('span',{},el('small',{textContent:s.low}),el('small',{textContent:s.high})))}),
     ...CHOICES.map(c=>{const i=el('input',{type:'checkbox',checked:styles.values[c.id],onchange:()=>{styles.tune({[c.id]:i.checked});tell()}});return el('label',{className:'pick'},i,el('b',{textContent:c.label}),el('small',{textContent:c.about}))}),el('button',{textContent:'Put the sliders back',onclick:()=>{styles.tune(defaults());fill();tell()}}))};
   fill();box.append(cards,tune);return box}
+
+// Lets a scene of its own (a runner, a ride) use every style. S gives: r, cam, scene, small, time, colors(), hero(), rebuild(fur)
+export function styled(S,name,values){const V={get r(){return S.r},get cam(){return S.cam},get scene(){return S.scene},small:S.small,time:S.time,wind:S.wind??{value:1},shake:0,fluffy:true,w:null,wear:null,sets:null,show(){S.rebuild(V.fluffy)},shift:null};
+  const st=new Styles(V,name,values);st.sync=()=>{const c=S.colors(),p=S.hero_?.()??S.hero();V.fluffy=st.style.fur;V.eraTo={a:new T.Color(c.sky[0]),b:new T.Color(c.sky[1]),c:new T.Color(c.sky[2])};V.w={place:c.id,time:'now',player:p,terrain:{low:c.ground[0],high:c.ground[1],path:c.path,steep:c.steep??c.ground[0],sea:c.water},sky:{top:c.sky[0],edge:c.sky[1],sun:c.sky[2],power:c.power??3,fill:c.fill??1.4}}};st.grass=()=>st.style.grass;return st}

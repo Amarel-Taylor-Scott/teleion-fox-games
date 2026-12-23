@@ -15,9 +15,9 @@ A family of fox games on one small engine of our own. No game engine underneath,
 
 ![Forty four small games, one picture each](docs/media/small-games.jpg)
 
-**Nine art styles**, switched while you play.
+**Seventeen art styles**, switched while you play, in the story, the runner and the ride.
 
-![The same fox in nine styles](docs/media/styles.jpg)
+![One road and one trail in seventeen styles](docs/media/styles.jpg)
 
 ## All games
 
@@ -27,6 +27,7 @@ A family of fox games on one small engine of our own. No game engine underneath,
 | [The Lamp on the Mountain](https://games.teleionlabs.com/fox/) | The first story: nine lands, one missing fox |
 | [Land of the day](https://games.teleionlabs.com/fox/#open=today) | A new land every day with two changed rules, the same for everybody |
 | [Fox Trails](https://games.teleionlabs.com/trails/) | A runner with 400 trails in sixteen lands, a new trail every day, and twenty long roads |
+| [The Long Way Round](https://games.teleionlabs.com/ride/) | An endless world that builds itself. Bring the post by motorcycle, sidecar, van, sled or floating leaf |
 | [Lantern Rows](https://games.teleionlabs.com/rows/) | Three in a row. Duel an animal or a friend on one board, or fill 150 baskets |
 | [Fox Party](https://games.teleionlabs.com/fox/#open=party) | A board game with 36 small games. Alone or with friends online |
 | [The shared grove](https://games.teleionlabs.com/fox/#open=grove) | Plant a tree. It grows in real days, and strangers can water it |
@@ -47,7 +48,7 @@ flowchart LR
   P["Packs<br/>lands, animals, tasks as JSON"] --> O["Ontology<br/>kinds with several parents"]
   O --> G["Graph<br/>who loves, visits, fears whom"]
   G --> S["Simulation<br/>60 steps a second, seeded, never draws"]
-  S --> V["Picture<br/>shapes from parts, nine styles"]
+  S --> V["Picture<br/>shapes from parts, seventeen styles"]
   S --> T["Test players<br/>finish every land and level"]
   S --> R["Rooms online<br/>same rules on the server"]
   V --> Y((You))
@@ -60,7 +61,7 @@ flowchart LR
 | Graph | `src/engine/graph.mjs` | Typed links with data. Relations can have parents, be two-way, allow one target, or forbid circles |
 | Ontology | `src/engine/ontology.mjs` | Kinds with several parents. A fixed order (C3) decides who wins, and every value knows where it came from |
 | Simulation | `src/engine/sim.mjs` | 60 steps a second, seeded, no drawing. The same seed gives the same world everywhere |
-| Drawing | `src/view.mjs`, `src/styles.mjs` | Shapes from parts, nine art styles |
+| Drawing | `src/view.mjs`, `src/styles.mjs` | Shapes from parts, seventeen art styles |
 | Content | `src/packs/*.json` | Kinds, lands, tasks, the story. Made by `tools/make_packs.py` |
 | Rules online | `core/` | Rooms, party, grove. Knows no cloud |
 | Hosts | `adapters/` | Cloudflare, or a plain container on any server |

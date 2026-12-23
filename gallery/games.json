@@ -44,6 +44,17 @@
      "words": "match three match-3 puzzle duel versus two players phone mobile candy jewels swap"
     },
     {
+     "id": "ride",
+     "title": "The Long Way Round",
+     "text": "A fox, a motorcycle and a world without an end. Bring the post from village to village.",
+     "link": "/ride/",
+     "kinds": [
+      "race",
+      "adventure"
+     ],
+     "words": "motorcycle bike drive driving road endless procedural open world sidecar van sled hover letters post"
+    },
+    {
      "id": "lamp",
      "title": "The Lamp on the Mountain",
      "text": "Nine lands, nine dimensions, one missing fox. Relight the lamp and bring the missing fox home.",
@@ -440,8 +451,8 @@
    "text": "Three in a row. Alone or against a neighbor."
   },
   {
-   "id": "party",
-   "text": "The board game. One to eight players."
+   "id": "ride",
+   "text": "An endless road, on a motorcycle."
   }
  ]
 }

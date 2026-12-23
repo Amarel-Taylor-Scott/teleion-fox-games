@@ -1,0 +1,37 @@
+{
+ "name": "The Long Way Round",
+ "short_name": "Long Way Round",
+ "description": "A fox, a motorcycle and a world without an end.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0c2723",
+ "theme_color": "#143a35",
+ "icons": [
+  {
+   "src": "../gallery/art/icon-ride-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../gallery/art/icon-ride-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "../gallery/art/icon-ride-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../gallery/art/icon-ride-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
