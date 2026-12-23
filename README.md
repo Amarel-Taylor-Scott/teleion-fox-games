@@ -108,4 +108,4 @@ Want to help? [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Rights
 
-Copyright 2026 Teleion Labs. The code is here to read, run and learn from. There is no open source license yet, so please ask before you reuse it in your own project. Parts by others are listed in [NOTICE.md](NOTICE.md).
+Copyright 2026 Teleion Labs. The code is here to read, run and learn from. The parts made for reuse are free under the MIT license in [awesome-ai-game-dev-skills-and-frameworks](https://github.com/Amarel-Taylor-Scott/awesome-ai-game-dev-skills-and-frameworks): the level engines, the match game rules, the runner rules and more. For everything else in this repository, please ask first. The fox characters, the stories and the art stay ours. Parts by others are listed in [NOTICE.md](NOTICE.md).

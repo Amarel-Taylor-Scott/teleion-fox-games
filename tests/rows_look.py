@@ -13,7 +13,7 @@ with sync_playwright() as p:
         if len(sys.argv)>3 and sys.argv[3]!=name: continue
         c=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t); g=c.new_page(); E=[]; g.on('pageerror',lambda e:E.append(str(e)[:300])); g.set_default_timeout(40000); g.goto(U); g.wait_for_function('window.rows'); g.wait_for_timeout(500)
         ok(name+': start fits',not g.evaluate(FIT),g.evaluate(FIT)); g.screenshot(path=f'{O}/rows_{name}_start.png')
-        for q in ('rivals','map','settings'): g.evaluate(f'rows.{q}()'); g.wait_for_timeout(120); ok(f'{name}: {q} fits',not g.evaluate(FIT),g.evaluate(FIT))
+        for q in ('rivals','map','settings','pieces'): g.evaluate(f'rows.{q}()'); g.wait_for_timeout(120); ok(f'{name}: {q} fits',not g.evaluate(FIT),g.evaluate(FIT))
         g.evaluate('rows.start(1)'); g.wait_for_function('rows.n===1&&!rows.busy&&!rows.page'); m=g.evaluate("rows.choose(rows.board,rows.CARE.sharp,()=>.5)"); x,y=g.evaluate(XY,m[0]); X,Y=g.evaluate(XY,m[1]); n=g.evaluate('rows.moves')
         g.mouse.move(x,y); g.mouse.down(); g.mouse.move((x+X)/2,(y+Y)/2,steps=3); g.mouse.move(X,Y,steps=3); g.mouse.up(); g.wait_for_function(f'rows.moves==={n}-1&&!rows.busy'); ok(name+': a pull makes a move',True)
         k=g.evaluate("()=>{const b=rows.board;for(let i=0;i<b.c.length-1;i++)if(b.beside(i,i+1)&&!b.can(i,i+1))return i}"); g.evaluate('k=>{rows.take(k);rows.take(k+1)}',k); g.wait_for_timeout(500); ok(name+': a wrong one costs nothing',g.evaluate('rows.moves')==n-1); g.screenshot(path=f'{O}/rows_{name}_level.png'); ok(name+': level fits',not g.evaluate(FIT),g.evaluate(FIT))
@@ -28,6 +28,11 @@ with sync_playwright() as p:
             if g.evaluate('rows.page'): break
             g.evaluate("()=>{if(rows.duel.ready())rows.usePower()}"); g.evaluate("()=>rows.P.aim||document.querySelector('.power')?.textContent.includes('Touch')?rows.take(24):rows.best()"); g.wait_for_function('!rows.busy||rows.page')
         ok(name+': the duel ends',g.evaluate('rows.duel.over') and 'to' in g.inner_text('#page')); ok(name+': the picture always agreed with the rules',g.evaluate('rows.P.wrong??0')==0); ok(name+': no errors',not E,E)
+        g.evaluate('rows.nextCup({at:3,points:900,again:true})'); g.click('text=Begin'); g.wait_for_function('rows.duel?.cup&&!rows.busy&&!rows.page'); g.evaluate('()=>{rows.duel.P[0].score=9999;rows.duel.turn=0;rows.duel.round=5}')
+        for i in range(40):
+            if g.evaluate('rows.page'): break
+            g.evaluate('rows.best()'); g.wait_for_function('!rows.busy||rows.page')
+        ok(name+': the cup can be won','cup is yours' in g.inner_text('#page')); ok(name+': no errors in the cup',not E,E)
         if name=='phone':
             g.evaluate("navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)"); g.wait_for_timeout(2500); c.set_offline(True); g.reload(); g.wait_for_function('window.rows',timeout=25000); g.evaluate('rows.start(3)'); g.wait_for_function('rows.n===3&&!rows.busy'); ok('phone: plays without a network',True)
         c.close()
