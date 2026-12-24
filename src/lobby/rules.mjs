@@ -14,6 +14,8 @@ export const RULES=`The rules of this lobby:
 4. An if counts only when it has come true. Until then, and if it never does, the word before the if stays in force.
 5. A line that ends with ... goes on in the next line of the same person.
 6. Whoever is out of the room hears nothing until they are back.`;
+// a fair shuffle. Never sort with a coin: every browser sorts in another order, and the same seed would be another lobby
+const mix=(L,r)=>{for(let i=L.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[L[i],L[j]]=[L[j],L[i]]}return L};
 const at=(st,rain)=>{for(let i=st.length-1;i>=0;i--)if(!st[i].if||rain)return st[i].v;return null};
 export function make(seed,level=2,cut=null){const r=rng(seed),pick=a=>a[Math.floor(r()*a.length)],cast=[...CAST].sort((a,b)=>rng(seed*7+CAST.indexOf(a))()-rng(seed*7+CAST.indexOf(b))()),here=new Set(cast),log=[];let captain=cast[0],rain=false,ifs=null,n=0;
   const S={place:[],time:[],light:[]},heard=Object.fromEntries(cast.map(c=>[c,{place:[],time:[],light:[],whole:{place:true,time:true,light:true},rain:null}])),first={},silent=level>1&&r()<.35?pick(Object.keys(FACTS)):null,keys=Object.keys(FACTS).filter(k=>k!==silent),marks=[];
@@ -33,7 +35,7 @@ export function make(seed,level=2,cut=null){const r=rng(seed),pick=a=>a[Math.flo
     iff(){if(ifs)return A.maybe();const L=keys.filter(k=>S[k].length);if(!L.length)return A.set();const k=pick(L),v=other(k,S[k].map(x=>x.v));if(!v)return;ifs=k;say(captain,`If it rains before we go, ${FACTS[k].when(v)}.`,'counts');tell(k,'if',v)},
     leave(){const o=others().filter(c=>c!==captain);if(cast.some(c=>!here.has(c))||o.length<4)return A.maybe();const c=pick(o);say(c,'Back in a minute, the kettle.','leaves');here.delete(c)},
     ret(){const c=cast.find(c=>!here.has(c));if(!c)return A.maybe();here.add(c);say(c,'I am back. What did I miss? Never mind.','comes back')}};
-  const D=[[['change',2],['maybe',2]],[['change',3],['maybe',3],['lie',2],['hand',1],['leave',1],['ret',1],['iff',1]],[['change',4],['maybe',4],['lie',3],['hand',2],['back',2],['leave',2],['ret',2],['iff',1],['note',1]],[['change',6],['maybe',7],['lie',5],['hand',4],['back',4],['leave',3],['ret',3],['iff',1],['note',2]]][Math.min(3,level-1)],plan=D.flatMap(([a,m])=>Array(m).fill(a)).sort((a,b)=>r()-.5);
+  const D=[[['change',2],['maybe',2]],[['change',3],['maybe',3],['lie',2],['hand',1],['leave',1],['ret',1],['iff',1]],[['change',4],['maybe',4],['lie',3],['hand',2],['back',2],['leave',2],['ret',2],['iff',1],['note',1]],[['change',6],['maybe',7],['lie',5],['hand',4],['back',4],['leave',3],['ret',3],['iff',1],['note',2]]][Math.min(3,level-1)],plan=mix(D.flatMap(([a,m])=>Array(m).fill(a)),r);
   for(const k of keys)A.set();for(const a of plan){for(let i=0;i<(level>1?1+Math.floor(r()*2.2):r()<.4?1:0);i++)noise();A[a]()}
   if(ifs){rain=r()<.5;say('(outside)',rain?'It starts to rain.':'It stays dry.','counts');for(const c of here)heard[c].rain=rain}
   for(let i=0;i<level;i++)noise();
