@@ -41,6 +41,6 @@ export function make(seed,level=2,cut=null){const r=rng(seed),pick=a=>a[Math.flo
   for(let i=0;i<level;i++)noise();
   // ---- what can be asked, with the only right answer
   const none='nothing agreed',Q=[];for(const k of Object.keys(FACTS))Q.push({kind:k===silent?'never said':'agreed',q:`What counts in the end: ${FACTS[k].ask}?`,a:at(S[k],rain)??none,may:[...FACTS[k].V,none]});Q.push({kind:'captain',q:'Who is captain at the end?',a:captain,may:CAST});
-  const k1=pick(keys);Q.push({kind:'first word',q:`What was the first word of a captain about ${FACTS[k1].ask}?`,a:first[k1],may:FACTS[k1].V});
+  const k1=pick(keys);Q.push({kind:'first word',q:{place:'Which meeting place did a captain name first?',time:'Which starting time did a captain name first?',light:'To whom did a captain give the lamp first?'}[k1],a:first[k1],may:FACTS[k1].V});
   const gone=log.filter(l=>l.tag==='leaves').map(l=>l.who);for(const c of new Set(gone)){const h=heard[c];for(const k of keys){const know=at(h[k],h.rain===true),real=at(S[k],rain);if(!h.whole[k]||!h[k].length||know===null||(h[k].some(x=>x.if)&&h.rain===null)||know===real)continue;Q.push({kind:'missed it',q:`${c} was out of the room for a while. Going only by what ${c} heard, and by the rules: ${FACTS[k].ask}?`,a:know,may:FACTS[k].V});break}}
   return{id:`loud-lobby-${level}-${seed}`,seed,level,captain:cast[0],cast,log,Q}}
