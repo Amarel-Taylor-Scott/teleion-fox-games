@@ -31,6 +31,7 @@ A family of fox games on one small engine of our own. No game engine underneath,
 | [Land of the day](https://games.teleionlabs.com/fox/#open=today) | A new land every day with two changed rules, the same for everybody |
 | [Fox Trails](https://games.teleionlabs.com/trails/) | A runner with 400 trails in sixteen lands, a new trail every day, and twenty long roads |
 | [The Long Way Round](https://games.teleionlabs.com/ride/) | An endless world that builds itself. Bring the post by motorcycle, sidecar, van, sled or floating leaf |
+| [The Loud Lobby](https://games.teleionlabs.com/lobby/) | Six animals plan an evening, all at once. Say what was agreed. Language models take [the same test](https://github.com/Amarel-Taylor-Scott/awesome-ai-game-dev-skills-and-frameworks/blob/main/skills/test-with-a-lobby/SKILL.md) |
 | [Lantern Rows](https://games.teleionlabs.com/rows/) | Three in a row. Duel an animal or a friend on one board, or fill 150 baskets |
 | [Fox Party](https://games.teleionlabs.com/fox/#open=party) | A board game with 36 small games. Alone or with friends online |
 | [The shared grove](https://games.teleionlabs.com/fox/#open=grove) | Plant a tree. It grows in real days, and strangers can water it |

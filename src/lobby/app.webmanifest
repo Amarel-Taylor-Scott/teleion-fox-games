@@ -1,0 +1,37 @@
+{
+ "name": "The Loud Lobby",
+ "short_name": "Loud Lobby",
+ "description": "Six animals talk all at once. Can you still say what was agreed?",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0c2723",
+ "theme_color": "#143a35",
+ "icons": [
+  {
+   "src": "../gallery/art/icon-lobby-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../gallery/art/icon-lobby-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "../gallery/art/icon-lobby-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../gallery/art/icon-lobby-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

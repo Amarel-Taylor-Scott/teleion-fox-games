@@ -6,7 +6,7 @@ import sys,json,os,time,subprocess,base64,io,functools,threading,http.server,has
 from playwright.sync_api import sync_playwright
 from PIL import Image,ImageDraw
 HERE=os.path.dirname(os.path.abspath(__file__)); plan=json.load(open(sys.argv[1])); out,what=sys.argv[2],sys.argv[3]; ids=set(sys.argv[4].split(',')) if len(sys.argv)>4 else None
-os.makedirs(out,exist_ok=True); FPS=plan.get('fps',30); W,H=plan.get('size',[1920,1080]); DIST=plan.get('dist','/tmp/clipdist'); shots=[s for s in plan['shots'] if not ids or s['id'] in ids]
+os.makedirs(out,exist_ok=True); FPS=plan.get('fps',30); W,H=plan.get('size',[1920,1080]); DIST=plan.get('dist') or os.environ.get('GAME_DIST') or HERE+'/../../dist'; shots=[s for s in plan['shots'] if not ids or s['id'] in ids]
 OUT=[None]
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass

@@ -55,6 +55,17 @@
      "words": "motorcycle bike drive driving road endless procedural open world sidecar van sled hover letters post"
     },
     {
+     "id": "lobby",
+     "title": "The Loud Lobby",
+     "text": "Six animals plan an evening, and all of them talk at once. Can you still say what was agreed?",
+     "link": "/lobby/",
+     "kinds": [
+      "puzzle",
+      "quick"
+     ],
+     "words": "listening memory voice chat talk captain hat who said what daily brain logic"
+    },
+    {
      "id": "lamp",
      "title": "The Lamp on the Mountain",
      "text": "Nine lands, nine dimensions, one missing fox. Relight the lamp and bring the missing fox home.",

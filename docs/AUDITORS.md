@@ -9,8 +9,10 @@ Each one asks one question a player would ask, measures it, and fails loudly. `t
 | Life | Does every character have something to do? | `tests/life` |
 | Whole game | Can every land and small game be finished? | `tests/all` |
 | Fox Trails | Can each of the 400 levels be finished? Is water wet? Do dangers really stop somebody? | `tests/trails` |
+| Ground sounds | Can a program tell snow from wood? Do the paws really play the ground they run on? | `tests/sound`, `tests/steps_look.py` |
 | Thumbs | Can the fox be played on a phone, upright and lying, by real touches? Does a button lie on another? | `tests/thumbs_look.py` |
 | The Long Way Round | Is a world the same for everybody? Does every road lead somewhere? Can every vehicle bring its letters? Do all styles draw? | `tests/ride`, `tests/ride_look.py` |
+| The Loud Lobby | Is every question fair, with one right answer and a line that proves it? | `tests/lobby`, `tests/lobby_look.py` |
 | Lantern Rows | Is a board always whole? Can each of the 150 levels be won? Are the animals fair to each other? Does it work without a network? | `tests/rows`, `tests/rows_look.py` |
 | Workshop | Do the judges say no when something is broken on purpose? | `tests/works` |
 | Guides | Is every file and command in the ten guides real? | `tests/skills` |

@@ -1,6 +1,7 @@
-"""Shot lists of the spoken films, the art style short and the daily previews. plans.py OUT_FOLDER VOICE/index.json [first day] [days]"""
-import json,sys,os,subprocess,datetime
-D,VO=sys.argv[1],json.load(open(sys.argv[2])); R=os.path.dirname(os.path.abspath(__file__)); V='FoxValley';H='HomeValley'; L_=R+'/../../site.local.json'; NEWS='News: '+json.load(open(L_))['news'].split('//')[1].strip('/') if os.path.exists(L_) else 'Free, in your browser. No account.'
+"""Shot lists of the spoken films, the art style short and the daily previews. plans.py OUT_FOLDER VOICE/index.json [first day] [days]
+With - in place of the voice file only the daily previews are of use."""
+import json,sys,os,subprocess,datetime,collections
+D,VO=sys.argv[1],(collections.defaultdict(lambda:collections.defaultdict(lambda:{'secs':3,'file':'','text':''})) if sys.argv[2]=='-' else json.load(open(sys.argv[2]))); R=os.path.dirname(os.path.abspath(__file__)); V='FoxValley';H='HomeValley'; L_=R+'/../../site.local.json'; NEWS='News: '+json.load(open(L_))['news'].split('//')[1].strip('/') if os.path.exists(L_) else 'Free, in your browser. No account.'
 def orb(on='fox',r=5.5,h=1.5,turn=.3,a=1,**k): return dict(kind='orbit',on=on,r=r,h=h,turn=turn,a=a,**k)
 def auto(r=6,h=1.9,a=.5,turn=.3,**k): return orb(r=r,h=h,a=a,turn=turn,behind=True,**k)
 def path(f,t,at,at2=None,**k): return dict(kind='path',**{'from':f,'to':t,'at':at,'at2':at2 or at},**k)
@@ -78,9 +79,10 @@ day0=datetime.date.fromisoformat(sys.argv[3]) if len(sys.argv)>3 else datetime.d
 js="import('file://%s/../../src/today.mjs').then(({today})=>console.log(JSON.stringify(Array.from({length:%d},(_,i)=>today(new Date(Date.parse('%s')+i*864e5))))))"%(R,int(sys.argv[4]) if len(sys.argv)>4 else 7,day0.isoformat())
 NM={'FoxValley':'Fox Valley','StillRiver':'Still River','Emberwood':'Emberwood','FireflyMarsh':'Firefly Marsh','CrystalCaverns':'Crystal Caverns','Wildlands':'The Wildlands','Frostspine':'Frostspine','SunbeamCanopy':'Sunbeam Canopy'}
 WARM={'2026-12-26':(260,420),'2026-12-29':(170,560)} # looked at: at the usual moment the camera ran through a mushroom, or flames ran through the camera
+FIRST={'2027-01-03':330} # looked at: the opening stood in a campfire
 for d in json.loads(subprocess.check_output(['node','-e',js])):
     w2,w3=WARM.get(d['day'],(260,560)); X=dict(hash='#open=today',date=d['day'],ready=f"()=>foundry.world.place==='{d['land']}'&&foundry.world.tick>30",auto=True); n=datetime.date.fromisoformat(d['day']); up=lambda s:s[0].upper()+s[1:]
-    S['day-'+d['day']]=dict(size=[1080,1920],shots=[dict(X,id='1',secs=4,warm=40,cam=orb(r=12,h=4.5,a=.4,rel=True,r2=7,h2=2.2,turn=.4),say=NM[d['land']],small=n.strftime('%A, %B ')+str(n.day)),
+    S['day-'+d['day']]=dict(size=[1080,1920],shots=[dict(X,id='1',secs=4,warm=FIRST.get(d['day'],40),cam=orb(r=12,h=4.5,a=.4,rel=True,r2=7,h2=2.2,turn=.4),say=NM[d['land']],small=n.strftime('%A, %B ')+str(n.day)),
       dict(X,id='2',secs=4.6,warm=w2,cam=auto(r=6.5,h=2.1),say=d['twists'][0]['title'],small=up(d['twists'][0]['text'])),dict(X,id='3',secs=4.6,warm=w3,cam=auto(r=6.5,h=1.8,a=-.6,turn=-.3),say=d['twists'][1]['title'],small=up(d['twists'][1]['text'])),
       dict(X,id='4',secs=4.2,warm=900,cam=orb(r=6,h=1.6,a=2.5,rel=True,turn=.4),end=['One day only. The same land for everybody.','games.teleionlabs.com','Tap: Land of the day'])])
 for k,v in S.items(): json.dump(v,open(f'{D}/{k}.json','w'),indent=1); print(k,len(v['shots']),'shots',round(sum(s['secs'] for s in v['shots']),1),'s')
