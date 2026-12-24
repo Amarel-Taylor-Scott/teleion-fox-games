@@ -32,11 +32,15 @@ export function step(ground,{weight=.6,seed=1,rate=44100}={}){const o=new Float3
 const LOUD={grass:.028,earth:.042,leaves:.05,snow:.046,sand:.034,mud:.05,water:.055,wood:.06,stone:.045,gravel:.05,ice:.035};
 // ---- which ground lies where. The land says what is usual, the place may know better
 export const OF_LAND={FoxValley:'grass',HomeValley:'grass',StillRiver:'gravel',Emberwood:'leaves',FireflyMarsh:'mud',CrystalCaverns:'stone',Wildlands:'earth',Frostspine:'snow',SunbeamCanopy:'wood',SpringValley:'grass',KiteCliffs:'grass',HollowWood:'leaves',SteamSprings:'sand',RoadHome:'earth',StarRoad:'ice',FarCoast:'sand',KingdomRoad:'stone'};
-// ---- in the browser: a few takes of every ground, never the same one twice in a row
+// ---- in the browser. Real steps out of free recordings (steps/SOURCES.json), five takes of each ground in one file. An open listening model
+// heard the worked out ones as a drum machine and the real ones as somebody walking, so the worked out ones only bridge the time until a file is there.
+const REAL={grass:'grass',leaves:'leaves',snow:'snow',mud:'mud',water:'water',wood:'wood',stone:'stone',gravel:'gravel',earth:'stone',sand:'snow',ice:'stone'},SOFT={earth:.6,sand:.7,ice:.8},FILES=new Map();
 export class Feet{
   constructor(ctx,out){this.c=ctx;this.out=out;this.S={};this.last=-1}
+  real(g){const n=REAL[g];if(!n)return null;const k=this.R??=new Map();if(!k.has(n)){k.set(n,null);let f=FILES.get(n);if(!f)FILES.set(n,f=fetch(new URL(`./steps/${n}.mp3`,import.meta.url)).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}));f.then(b=>this.c.decodeAudioData(b.slice(0))).then(b=>k.set(n,b)).catch(()=>FILES.delete(n))}return k.get(n)}
   takes(g){return this.S[g]??=Array.from({length:5},(_,i)=>{const d=step(g,{seed:i+1,rate:this.c.sampleRate}),b=this.c.createBuffer(1,d.length,this.c.sampleRate);b.copyToChannel(d,0);return b})}
-  play(ground,{loud=1,pan=0,fast=1}={}){const T=this.takes(GROUND[ground]?ground:'earth');let i=floor(Math.random()*T.length);if(i===this.last)i=(i+1)%T.length;this.last=i;const s=this.c.createBufferSource(),g=this.c.createGain();s.buffer=T[i];s.playbackRate.value=(.95+Math.random()*.1)*fast;g.gain.value=loud;let n=s.connect(g);if(pan&&this.c.createStereoPanner){const p=this.c.createStereoPanner();p.pan.value=pan;n=n.connect(p)}n.connect(this.out);s.start()}
+  // a fox is lighter than a person in shoes: a little higher, and quieter
+  play(ground,{loud=1,pan=0,fast=1}={}){if(!GROUND[ground])ground='earth';let i=floor(Math.random()*5);if(i===this.last)i=(i+1)%5;this.last=i;const R=this.real(ground),s=this.c.createBufferSource(),g=this.c.createGain(),v=(.94+Math.random()*.12)*fast;let n=s.connect(g);if(pan&&this.c.createStereoPanner){const p=this.c.createStereoPanner();p.pan.value=pan;n=n.connect(p)}n.connect(this.out);if(R){s.buffer=R;s.playbackRate.value=v*1.2;g.gain.value=loud*(SOFT[ground]??1)*.7;s.start(0,i*.5+.02,.46)}else{s.buffer=this.takes(ground)[i];s.playbackRate.value=v;g.gain.value=loud;s.start()}return!!R}
 }
 // a WAV file, for films
 export function wav(d,rate=44100){const b=new DataView(new ArrayBuffer(44+d.length*2)),s=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));s(0,'RIFF');b.setUint32(4,36+d.length*2,true);s(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,rate,true);b.setUint32(28,rate*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);s(36,'data');b.setUint32(40,d.length*2,true);d.forEach((v,i)=>b.setInt16(44+i*2,max(-1,min(1,v))*32767,true));return new Uint8Array(b.buffer)}
