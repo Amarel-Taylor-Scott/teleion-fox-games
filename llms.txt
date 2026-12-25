@@ -1,0 +1,41 @@
+# teleion-fox-games
+
+> Free fox games in the browser, on one small graph-based engine. Story, party board, land of the day, and more. Play now: games.teleionlabs.com Free, in your browser, no account. On a phone, open a game and choose "Add to home screen": Lantern Rows and Fox Trails then work without a network too.
+
+## Start here
+
+- [README](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/README.md): what it is and how to use it
+
+## On the front page
+
+- [All games](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/README.md#all-games): This is a beta. Some parts are still rough, and docs/CONTINUITY.md and docs/EXTRAS_REPORT.md say openly which.
+- [Start it yourself](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/README.md#start-it-yourself): docker build -t teleion-games . && docker run -p 8080:8080 teleion-games
+- [Everything is data](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/README.md#everything-is-data): A pack is one JSON file. src/packs/giants.json is the shortest: it makes every other animal grow. A realm is a place. A dimension is a set of laws for a place.
+- [The workshop](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/README.md#the-workshop): works/ makes levels, small games, ideas and shot lists, proves them and repairs them. A small model, a person or nobody at all can drive it. Start with works/README.md.
+- [Guides](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/README.md#guides): AGENTS.md lists ten short guides in .claude/skills: make trails and match levels, add an obstacle, a land or a small game, find faults, make films, write for players.
+- [Checks](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/README.md#checks): npm test for the quick ones, tools/audit/run.sh for all auditors: bodies inside bodies, paws that slide, links, newcomers, every land to its end. See docs/AUDITORS.md.
+
+## Parts
+
+- [a-new-land](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/.claude/skills/a-new-land/SKILL.md): Add a new land to Fox Trails with its own light, plants, letters and 25 trails. Use when somebody wants a new world, season or place in the runner.
+- [film-the-game](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/.claude/skills/film-the-game/SKILL.md): Make short films or pictures from the games, picture by picture, and check them before anybody sees them. Use for clips, trailers, previews and screenshots.
+- [find-faults](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/.claude/skills/find-faults/SKILL.md): Look for what is broken in the games: strange visits, bodies inside bodies, places nobody can finish, pages that do not fit.
+- [make-match-levels](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/.claude/skills/make-match-levels/SKILL.md): Make, repair or replace levels of Lantern Rows, the match game, or add a new board shape or animal power.
+- [make-trails](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/.claude/skills/make-trails/SKILL.md): Make, repair or replace levels of Fox Trails, the runner, with the five engines. Use when somebody wants more trails, an easier or harder trail, or one trail looks wrong.
+- [new-obstacle](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/.claude/skills/new-obstacle/SKILL.md): Add a new obstacle or pattern to Fox Trails. Use when somebody has an idea for something to jump over, slide under, ride on or run around.
+- [new-small-game](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/.claude/skills/new-small-game/SKILL.md): Turn an idea into a playable small game without code, prove it over five rounds and add it to the game.
+- [new-workshop](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/.claude/skills/new-workshop/SKILL.md): Teach the five engines to make a new kind of thing: puzzles, songs, recipes, quests. Use when something should be made many times and can be tried out by a program.
+
+## Papers and notebooks
+
+- [letter-paper.pdf](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/src/paper/letter-paper.pdf): The file src/paper/letter-paper.pdf of teleion-fox-games. PDF: letter paper.
+- [paper-lantern.pdf](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/src/paper/paper-lantern.pdf): The file src/paper/paper-lantern.pdf of teleion-fox-games. PDF: paper lantern.
+
+## Related
+
+- [awesome-ai-game-dev-skills-and-frameworks](https://github.com/Amarel-Taylor-Scott/awesome-ai-game-dev-skills-and-frameworks)
+
+## As data
+
+- [graph/items.jsonl](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/graph/items.jsonl): everything above, one JSON object a line
+- [graph/connections.jsonl](https://github.com/Amarel-Taylor-Scott/teleion-fox-games/blob/main/graph/connections.jsonl): what belongs to what
